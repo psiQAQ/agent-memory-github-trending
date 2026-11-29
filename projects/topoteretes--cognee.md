@@ -66,3 +66,11 @@ v1.6.11 已发布。未显式配置嵌入、没有可用 LLM API key 且启用�
 发行时间 2026-11-26T17:05:51Z，本项最后一条来源回执 2026-11-27T16:03:37.386Z，证据等级 `code_inspected`。
 
 [发行说明](https://github.com/topoteretes/cognee/releases/tag/v1.6.11) · [配置](https://github.com/topoteretes/cognee/blob/c78a56ff4a705a6f46090a1fe6a3a9737f45e17b/cognee/infrastructure/databases/vector/embeddings/config.py#L229-L242) · [迁移条件与失败处理](https://github.com/topoteretes/cognee/blob/c78a56ff4a705a6f46090a1fe6a3a9737f45e17b/cognee/modules/migrations/versions/reembed_local_default_embedding_model.py) · [自动迁移入口](https://github.com/topoteretes/cognee/blob/c78a56ff4a705a6f46090a1fe6a3a9737f45e17b/cognee/modules/migrations/startup.py#L400-L456) · [本轮简报](../reports/briefs/20261127T155901Z-local.md)
+
+### 2026-11-30 · Cognee MCP 手动发布接纳 dev 分支
+
+已合并，实际分发待核实。`release_mcp.yml` 仍需手动触发，只接受 `main` 或 `dev`。两个分支使用同一个 PyPI 项目 `cognee-mcp` 和标签命名空间 `cognee-mcp-v*`。流程在构建前检查版本、标签和锁文件，生成构建溯源证明后上传，并在上传成功后打标签。上传使用发布 token 或已注册的 Trusted Publishing。实际上传和分发产物仍待核实。
+
+合并于 2026-11-28T20:56:50Z，源码和提交观测截至 2026-11-29T16:01:39.881Z，证据等级为 `code_inspected`。
+
+[合并提交](https://github.com/topoteretes/cognee/commit/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805) · [触发与重复版本拒绝](https://github.com/topoteretes/cognee/blob/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/.github/workflows/release_mcp.yml#L23-L25) · [分支与版本检查](https://github.com/topoteretes/cognee/blob/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/.github/workflows/release_mcp.yml#L59-L93) · [上传及标签顺序](https://github.com/topoteretes/cognee/blob/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/.github/workflows/release_mcp.yml#L138-L177) · [上游发布说明](https://github.com/topoteretes/cognee/blob/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/docs/supply_chain_provenance.md#L59-L79) · [本轮简报](../reports/briefs/20261129T155837Z-local.md)

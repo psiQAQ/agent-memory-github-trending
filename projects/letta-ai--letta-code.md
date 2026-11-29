@@ -261,3 +261,11 @@ v0.34.71 已发布。Letta Cloud API 分支为非默认会话写入子代理生�
 该版本的标签直接指向 `e8a2d05ecc6615f7fe1f8475a463ca61bc1103e1`，其父提交包含本次修复。监听器在 provider 重试退避后、重新发送前可把一批追加消息合入当前请求。部署中断恢复与 `noCoalesce` 跳过合并，取消可终止重试。识别为流超时的错误最多重试一次，其余可重试 provider 错误的上限为三次。发行时间为 2026-11-27T21:32:53Z，源码最后观察于 2026-11-28T16:08:17.071Z。证据等级为 `code_inspected`。
 
 [发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.72) · [退避、合并与上限](https://github.com/letta-ai/letta-code/blob/e8a2d05ecc6615f7fe1f8475a463ca61bc1103e1/src/websocket/listener/turn-send.ts#L113-L229)
+
+### 2026-11-30 · 远程 MemFS 能力关闭时跳过共享技能的云端查找
+
+已合并，发行包含关系待核实。没有显式提供附属仓库清单时，客户端先检查后端的 `remoteMemfs` 能力，再走 Letta Cloud 判断。能力关闭、Cloud 判断为假或该判断抛错时，返回空的共享技能目录。传入仓库清单时仍按该清单走本地挂载发现。本地代理继续提前跳过共享发现。通过能力检查但查询仓库失败时，沿用上次成功清单并保留错误。
+
+合并于 2026-11-28T16:21:51Z，源码观测截至 2026-11-29T16:02:48.159Z，证据等级为 `code_inspected`。
+
+[合并提交](https://github.com/letta-ai/letta-code/commit/120685984d8f132acc1fd93656a6b715a9e44a85) · [技能入口](https://github.com/letta-ai/letta-code/blob/ac7f6962fecd5dd3af9d39c5827b87451b3bc53e/src/agent/client-skills.ts#L583-L590) · [能力检查与回退](https://github.com/letta-ai/letta-code/blob/ac7f6962fecd5dd3af9d39c5827b87451b3bc53e/src/agent/shared-memory-skills.ts#L116-L153) · [Cloud 判断](https://github.com/letta-ai/letta-code/blob/ac7f6962fecd5dd3af9d39c5827b87451b3bc53e/src/agent/memory-filesystem.ts#L539-L548) · [上游回归用例设计](https://github.com/letta-ai/letta-code/blob/ac7f6962fecd5dd3af9d39c5827b87451b3bc53e/src/agent/client-skills-shared-memory.test.ts#L345-L365) · [此前已观测发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.72) · [本轮简报](../reports/briefs/20261129T155837Z-local.md)
