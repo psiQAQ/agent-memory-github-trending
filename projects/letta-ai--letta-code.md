@@ -269,3 +269,7 @@ v0.34.71 已发布。Letta Cloud API 分支为非默认会话写入子代理生�
 合并于 2026-11-28T16:21:51Z，源码观测截至 2026-11-29T16:02:48.159Z，证据等级为 `code_inspected`。
 
 [合并提交](https://github.com/letta-ai/letta-code/commit/120685984d8f132acc1fd93656a6b715a9e44a85) · [技能入口](https://github.com/letta-ai/letta-code/blob/ac7f6962fecd5dd3af9d39c5827b87451b3bc53e/src/agent/client-skills.ts#L583-L590) · [能力检查与回退](https://github.com/letta-ai/letta-code/blob/ac7f6962fecd5dd3af9d39c5827b87451b3bc53e/src/agent/shared-memory-skills.ts#L116-L153) · [Cloud 判断](https://github.com/letta-ai/letta-code/blob/ac7f6962fecd5dd3af9d39c5827b87451b3bc53e/src/agent/memory-filesystem.ts#L539-L548) · [上游回归用例设计](https://github.com/letta-ai/letta-code/blob/ac7f6962fecd5dd3af9d39c5827b87451b3bc53e/src/agent/client-skills-shared-memory.test.ts#L345-L365) · [此前已观测发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.72) · [本轮简报](../reports/briefs/20261129T155837Z-local.md)
+
+### 2026-12-01 · v0.34.73 包含共享技能发现修复
+
+v0.34.73 发布于 2026-11-29T20:35:51Z，标签指向 `70b7b2b594c372f92be07462c49a4a97a9b39324`。标签源码已包含远程 MemFS 能力检查。显式传入附属仓库清单时按清单发现。隐式查找在能力关闭、Cloud 判断为假或判断报错时返回空目录。通过能力检查后，仓库查询失败时复用已有的成功清单并返回错误信息。源码观测截至 2026-11-30T16:04:15.435Z，证据等级为 `code_inspected`。[发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.73) · [客户端入口](https://github.com/letta-ai/letta-code/blob/70b7b2b594c372f92be07462c49a4a97a9b39324/src/agent/client-skills.ts#L583-L587) · [能力检查与回退](https://github.com/letta-ai/letta-code/blob/70b7b2b594c372f92be07462c49a4a97a9b39324/src/agent/shared-memory-skills.ts#L111-L153)
