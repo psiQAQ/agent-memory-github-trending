@@ -765,7 +765,7 @@
       "pages": 2,
       "pagination_complete": false,
       "queries": 2,
-      "returned": 40
+      "returned": 25
     },
     "head": {
       "expected": 24,
@@ -777,10 +777,10 @@
       "ok": 24
     },
     "pr_change_review": {
-      "completed": 2,
-      "due": 2,
+      "completed": 3,
+      "due": 3,
       "full_change_ranges_reviewed": false,
-      "note": "元数据、HEAD、完整增量 Release 各 24/24。两处 HEAD 变化中各选一项完成静态审读。十个补充响应均已核验。两条无 Star 门槛的搜索各仅第一页，共 40 条。三条候选仅作搜索描述初筛。W48 周报使用七批同组快照。"
+      "note": "元数据、HEAD、完整增量 Release 各 24/24。三个项目完成预选静态审读，24 个补充响应均通过提取校验。两个 compare 文件列表达 300 条上限。无 Star 门槛的两条查询各读首页，共 25 条，三条搜索线索仅初筛。"
     },
     "releases": {
       "expected": 24,
@@ -791,8 +791,8 @@
       "partial": 0,
       "scope": "incremental_from_previous_success_release_id_or_collection_exhaustion"
     },
-    "semantic_review": "元数据、HEAD、完整增量 Release 各 24/24。两处 HEAD 变化中各选一项完成静态审读。十个补充响应均已核验。两条无 Star 门槛的搜索各仅第一页，共 40 条。三条候选仅作搜索描述初筛。W48 周报使用七批同组快照。",
-    "source_run_id": "20261129T155837Z-local",
+    "semantic_review": "元数据、HEAD、完整增量 Release 各 24/24。三个项目完成预选静态审读，24 个补充响应均通过提取校验。两个 compare 文件列表达 300 条上限。无 Star 门槛的两条查询各读首页，共 25 条，三条搜索线索仅初筛。",
+    "source_run_id": "20261130T160021Z-local",
     "total_observation_pool": 50,
     "tracked": 23,
     "unreviewed_candidates": 26
@@ -1468,10 +1468,10 @@
     "technical_events": 0,
     "unit_tests": 25
   },
-  "last_completed_run_id": "20261129T155837Z-local",
-  "last_successful_collection_at": "2026-11-29T16:00:44.335Z",
-  "last_verified_collection_at": "2026-11-29T16:00:44.335Z",
-  "last_verified_data_commit_sha": "0c0bb5d8896ea2af777a219332e7d95a1df2c7d7",
+  "last_completed_run_id": "20261130T160021Z-local",
+  "last_successful_collection_at": "2026-11-30T16:02:56.160Z",
+  "last_verified_collection_at": "2026-11-30T16:02:56.160Z",
+  "last_verified_data_commit_sha": "25ca9f5f5839e01d353ac91c70eb4398848d56c2",
   "latest_interactive_run": {
     "data_commit_sha": "4b8c330688dd7815eb945e10710749bba7d5b080",
     "data_readback": "passed",
@@ -1551,8 +1551,8 @@
     }
   },
   "latest_local_run": {
-    "observed_at": "2026-11-29T16:00:44.335Z",
-    "run_id": "20261129T155837Z-local",
+    "observed_at": "2026-11-30T16:02:56.160Z",
+    "run_id": "20261130T160021Z-local",
     "runtime_mode": "local_git",
     "scope": "owner_collection_agent_review",
     "trigger_verification": "unverified"
@@ -1679,15 +1679,15 @@
       "instrumentation_complete": false,
       "unit": "observable_github_connector_invocations"
     },
-    "data_commit_sha": "0c0bb5d8896ea2af777a219332e7d95a1df2c7d7",
+    "data_commit_sha": "25ca9f5f5839e01d353ac91c70eb4398848d56c2",
     "data_readback": {
       "expected_paths": 8,
       "status": "passed",
       "verified_paths": 8
     },
     "deep_review": {
-      "completed": 2,
-      "due": 2,
+      "completed": 3,
+      "due": 3,
       "rate": 1.0
     },
     "local_transport": {
@@ -1697,10 +1697,10 @@
       "instrumentation_complete": false,
       "unit": "observable_gh_and_git_network_invocations"
     },
-    "measured_at": "2026-11-29T16:06:14.241Z",
+    "measured_at": "2026-11-30T16:09:44.706Z",
     "measurement_scope": "bootstrap_through_data_readback",
-    "path": "state/run-metrics/2026/11/20261129T155837Z-local.json",
-    "run_id": "20261129T155837Z-local",
+    "path": "state/run-metrics/2026/11/20261130T160021Z-local.json",
+    "run_id": "20261130T160021Z-local",
     "run_type": "interactive",
     "schema_version": "1.0",
     "source_coverage": {
@@ -1721,8 +1721,8 @@
       }
     },
     "trigger_evidence": {
-      "capture_id": "20261129T155837Z-local-owner-handoff",
-      "captured_at": "2026-11-29T15:59:04.585Z",
+      "capture_id": "20261130T160021Z-local-owner-handoff",
+      "captured_at": "2026-11-30T16:00:58.627Z",
       "conflicts": [],
       "identity_presence": {
         "automation_id": false,
@@ -1771,7 +1771,7 @@
     "structured_events_queued": 3,
     "technical_events": 0
   },
-  "latest_snapshot_path": "data/snapshots/2026/11/20261129T155837Z-local.json",
+  "latest_snapshot_path": "data/snapshots/2026/11/20261130T160021Z-local.json",
   "manual_end_to_end_verification": {
     "changed_data_blobs_verified": 3,
     "data_commit_sha": "e356a9c8225e293a411674bd071e9390bdbc1763",
@@ -6098,6 +6098,48 @@
       "reason": "首页有下一页。LongMemOS Benchmarks 的数据许可、拆分及复核入口待审。",
       "returned": 20,
       "run_id": "20261129T155837Z-local",
+      "type": "bounded_discovery_followup"
+    },
+    {
+      "full_name": "volcengine/OpenViking",
+      "reason": "长查询已审，OpenClaw 插件发行包含关系及此范围其他变化待核实。",
+      "repository_id": 1128123594,
+      "run_id": "20261130T160021Z-local",
+      "source_url": "https://github.com/volcengine/OpenViking/commit/2ddcfc340fda0c83149eecbcaeec722063bacd63",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "thedotmack/claude-mem",
+      "reason": "导入静态审读通过，v17.1.1 后的发行包含关系及本范围其他发行变化待核实。",
+      "repository_id": 1048065319,
+      "run_id": "20261130T160021Z-local",
+      "source_url": "https://github.com/thedotmack/claude-mem/commit/4c71a74495ff699b2cd82cd083024d250d75dab8",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "letta-ai/letta-code",
+      "reason": "前轮共享技能修复已核对 v0.34.73，v0.34.74–v0.34.76 的其他变化待逐项审读。",
+      "repository_id": 1082960574,
+      "run_id": "20261130T160021Z-local",
+      "source_url": "https://github.com/letta-ai/letta-code/releases/tag/v0.34.73",
+      "type": "head_change_followup"
+    },
+    {
+      "observed_at": "2026-11-30T16:02:54.475Z",
+      "page": 1,
+      "query": "\"memory benchmark\" in:name,description archived:false fork:false",
+      "reason": "该查询还有下一页。两条评测线索的公开资产与协议待审。",
+      "returned": 20,
+      "run_id": "20261130T160021Z-local",
+      "type": "bounded_discovery_followup"
+    },
+    {
+      "observed_at": "2026-11-30T16:02:56.160Z",
+      "page": 1,
+      "query": "\"记忆 智能体\" in:name,description created:>=2026-10-31 archived:false fork:false",
+      "reason": "当前查询首屏已返回全部 5 条；桌宠线索的记忆实现和许可待审。",
+      "returned": 5,
+      "run_id": "20261130T160021Z-local",
       "type": "bounded_discovery_followup"
     }
   ],
