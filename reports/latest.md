@@ -1,52 +1,52 @@
-# Agent Memory 简报｜2026-12-01
+# Agent Memory 简报｜2026-12-02
 
-Letta Code v0.34.73 已包含共享技能发现修复。后端关闭远程 MemFS 时，客户端跳过隐式云端查找。
-OpenClaw 长提示词使用 OpenViking 自动召回时可保留查询末尾。Claude-Mem 的历史聊天导入仍处于源码试用阶段。
-依赖共享技能的团队可核对 Letta Code 版本。等 OpenViking 插件的发行包含关系明确后，再用长提示词验证召回。
+Claude-Mem v17.1.2 已把语义召回和关键词召回合并排序，精确标识符可以通过关键词排名进入结果。
+Graphiti 修复了多组时间过滤共享参数的问题。Hindsight 和 Agent Memory Benchmark 已迁到 hindsightai，仓库 ID 均未变。
+依赖精确标识符检索的 Claude-Mem 用户可核对版本。Graphiti 用户可关注包含该修复的发行版本。
 
 ## 已确认合并/发布的变更
 
 | 项目 | 变化 | 状态 | 影响与行动 |
 | --- | --- | --- | --- |
-| [Letta Code](https://github.com/letta-ai/letta-code/releases/tag/v0.34.73) | 共享技能的隐式云端查找先检查远程 MemFS 能力 | 已发布，v0.34.73 标签源码已核对 | 检查当前版本、后端能力以及调用方是否显式传入附属仓库清单。 |
-| [OpenViking OpenClaw 插件](https://github.com/volcengine/OpenViking/commit/2ddcfc340fda0c83149eecbcaeec722063bacd63) | 长查询截断时保留首尾 | 已合并，插件发行包含关系待核实 | 使用自动召回且常在长上下文末尾提问的 OpenClaw 用户受影响。 |
-| [Claude-Mem](https://github.com/thedotmack/claude-mem/commit/4c71a74495ff699b2cd82cd083024d250d75dab8) | 将近期聊天回放为保留原日期的项目观察记录 | 已合并，核对的 v17.1.1 标签不含该提交 | 有历史导入需求时先预览范围。实际写入需要本机 SQLite worker 和本地 Ollama 模型。 |
+| [Claude-Mem](https://github.com/thedotmack/claude-mem/releases/tag/v17.1.2) | 按相关性搜索时合并 Chroma 与 SQLite FTS5 排名 | 已发布，已核对 v17.1.2 标签和源码 | 检索文件名、标识符和精确术语时，可核对生产使用的版本与排序参数。 |
+| [Graphiti](https://github.com/getzep/graphiti/commit/912de012ebe64c737b325f2d942584aa4956105d) | 为各组边时间条件分配独立参数 | 已合并，发行包含关系待核实 | 使用多组 OR 时间条件的查询受影响，可按固定版本检查。 |
 
-### 适用条件
+Claude-Mem 的 worker 在查询有文本、Chroma 可用且按相关性排序时，按结果类型融合两路排名，再分页。默认相关性排序和显式相关性排序都可进入该分支。Chroma 未初始化或查询失败时使用 FTS5，纯条件查询走 SQLite。按日期排序有独立路径。每次提示自动注入可对关键词候选使用时间窗口，主动输入的关键词查询可匹配更早记录。
 
-**Letta Code**。未传附属仓库清单时，客户端先检查后端的 `remoteMemfs` 能力，再判断是否使用 Letta Cloud。能力关闭、Cloud 判断为假或判断报错时，返回空的共享技能目录。显式清单继续走挂载目录发现。实际查询仓库报错时，有上次成功清单就复用并保留此次错误。本地代理分支会提前退出。
+Graphiti 的边查询按外层条件组及组内条件编号生成参数名，覆盖 `valid_at`、`invalid_at`、`created_at` 和 `expired_at`。需要绑定日期的多组 OR 条件可各用自己的日期，空值判断沿用原分支。上游回归用例针对 Neo4j 的查询文本与参数映射。
 
-**OpenViking OpenClaw 插件**。自动召回默认开启，可显式关闭。获准读取对话时用 `before_prompt_build`，否则从上下文组装路径召回。清理后的查询超过 4,000 个 UTF-16 代码单元时，从中间省略文本并保留两端。短于 5 个代码单元的查询和失败的预检会跳过检索。此次改动作用于发给检索的查询，尚无运行结果可判断召回质量。
+## 仓库迁移
 
-**Claude-Mem**。导入入口可扫描当前工作区的 Claude Code 或 Codex 历史，也可读取显式提供的导出文件。默认预览 30 天范围，显式启用写入才逐轮用本机 Ollama 生成观察。写入沿用已有 Cloud Sync 设置。已完成且源内容一致的轮次复用回执，内容变化会保留旧记录并报错，未验证轮次可重试。
+[Hindsight](../projects/vectorize-io--hindsight.md) 和 [Agent Memory Benchmark](../projects/vectorize-io--agent-memory-benchmark.md) 的 GitHub 规范名称现分别为 `hindsightai/hindsight` 和 `hindsightai/agent-memory-benchmark`。跟踪继续使用原有 ID 1086419061 和 1179100197，保留同一 Star 序列。迁移的具体发生时间未核实。
 
 ## Star 变化
 
-以下时间为 UTC。相邻观测约相隔 24.03–24.04 小时。三个项目最接近 7 日目标的基线实际相隔约 6.456 日，已超出 ±6 小时容差。
+时间均为 UTC。相邻观测相隔约 24.06 小时，7 日基线间隔约 6.996 日。四个项目最接近 30 日的基线相隔约 31 日，超出 ±6 小时容差。
 
-| 项目 | 前次观测 | 本次观测 | 本次 Stars | 相邻净变化 | 7 日净变化 | 30 日基线与净变化 |
+| 项目 | 前次观测 | 本次观测 | 本次 Stars | 相邻净变化 | 7 日基线及净变化 | 30 日净变化 |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| Letta Code | 11-29 15:59:53 | 11-30 16:01:59 | 3,939 | +8 | — | 10-31 16:06:44，29.997 日，+191 |
-| OpenViking | 11-29 16:00:14 | 11-30 16:02:21 | 43,060 | +51 | — | 10-31 16:08:20，29.996 日，+1,815 |
-| Claude-Mem | 11-29 15:59:45 | 11-30 16:01:50 | 120,808 | +227 | — | 10-31 16:06:24，29.997 日，+13,496 |
+| Claude-Mem | 11-30 16:01:50 | 12-01 16:05:35 | 121,088 | +280 | 11-24 16:11:43，+1,613 | — |
+| Graphiti | 11-30 16:01:44 | 12-01 16:05:27 | 33,225 | +25 | 11-24 16:11:37，+168 | — |
+| Hindsight | 11-30 16:02:03 | 12-01 16:05:49 | 64,432 | +181 | 11-24 16:11:55，+1,332 | — |
+| Agent Memory Benchmark | 11-30 16:02:25 | 12-01 16:06:17 | 173 | 0 | 11-24 16:12:17，+3 | — |
 
 ## 新候选线索对比
 
 | 线索 | 搜索描述所列方向 | 许可证（搜索元数据） | 待核实 |
 | --- | --- | --- | --- |
-| [Open Agent Memory Benchmark](https://github.com/rocke2020/open-agent-memory-benchmark) | 比较记忆系统的答案准确率、模型可见上下文和索引开销 | Apache-2.0 | 样本拆分、统一模型与适配器 |
-| [Agent Memory Benchmark](https://github.com/HenghanDong/agent-memory-benchmark) | 用归档轨迹和离线回放评估记忆对行动及任务恢复的影响 | 未核实 | 轨迹来源、评分规则和公开复核入口 |
-| [鲸鱼娘桌宠](https://github.com/Yifan-Chang-Jerry/dsh-whale-companion) | DeepSeek Harness 桌面应用，描述中包括长期记忆 | 未核实 | 可读的记忆持久化与检索实现、宿主依赖 |
+| [memory-pr](https://github.com/himanshu748/memory-pr) | 把共享记忆组织为 Git 中的 Markdown 图，并审查提交的关系 | MIT | 写入约束、事实合并与审查实现 |
+| [memory-manager](https://github.com/almightie0214/memory-manager) | 本地 MCP 服务，提供嵌入检索和笔记导出 | MIT | 索引持久化、嵌入依赖与更新机制 |
+| [Thaladex](https://github.com/Gavinbombay/Thaladex) | 情节与双时间事实分层，描述列有图检索 | Apache-2.0 | 公开实现、宿主接入和评测资产 |
 
-本轮覆盖 24 个项目的元数据、HEAD 和完整增量 Release，完成三项静态审读。两条无 Star 门槛的查询各取首页，共 25 条结果。候选仅根据搜索描述初筛，未新增收录。
+固定观测覆盖 24 个项目的元数据、HEAD 和完整增量 Release。两条无 Star 门槛的查询各取首页，共 37 条结果。两项实现经静态审读，候选仅按搜索描述初筛，本轮没有新增收录。Star 变化反映 GitHub 关注度。上游代码、测试和评测均未执行。
 
 <details markdown="1"><summary>证据与时间</summary>
 
-批次 `20261130T160021Z-local`。来源观测截至 2026-11-30T16:02:56.160Z。三项实现结论为 `code_inspected`。
+批次 `20261201T160412Z-local`，原始来源观测截至 2026-12-01T16:06:52.812Z。
 
-- **Letta Code**。v0.34.73 发布于 2026-11-29T20:35:51Z，标签直接指向 `70b7b2b594c372f92be07462c49a4a97a9b39324`。标签及源码观测截至 2026-11-30T16:04:15.435Z。[发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.73) · [客户端入口](https://github.com/letta-ai/letta-code/blob/70b7b2b594c372f92be07462c49a4a97a9b39324/src/agent/client-skills.ts#L583-L587) · [能力判定与回退](https://github.com/letta-ai/letta-code/blob/70b7b2b594c372f92be07462c49a4a97a9b39324/src/agent/shared-memory-skills.ts#L111-L153)
-- **OpenViking OpenClaw 插件**。该提交合入于 2026-11-30T11:41:43Z，补充证据观测截至 2026-11-30T16:06:34.609Z。[合入提交](https://github.com/volcengine/OpenViking/commit/2ddcfc340fda0c83149eecbcaeec722063bacd63) · [截断实现](https://github.com/volcengine/OpenViking/blob/2ddcfc340fda0c83149eecbcaeec722063bacd63/examples/openclaw-plugin/auto-recall.ts#L63-L84) · [默认开关](https://github.com/volcengine/OpenViking/blob/2ddcfc340fda0c83149eecbcaeec722063bacd63/examples/openclaw-plugin/config.ts#L669-L674) · [两种入口](https://github.com/volcengine/OpenViking/blob/2ddcfc340fda0c83149eecbcaeec722063bacd63/examples/openclaw-plugin/index.ts#L395-L413) · [回归用例设计](https://github.com/volcengine/OpenViking/blob/2ddcfc340fda0c83149eecbcaeec722063bacd63/examples/openclaw-plugin/tests/ut/prompt-recall-hook.test.ts#L176-L179)。同批观察到的 React 0.3.0 与 SuperAgent 0.5.7-preview 属于不同发行组件。该插件在审读提交的包版本为 `2026.11.19`，尚未核实含修复的插件产物。
-- **Claude-Mem**。导入提交合入于 2026-11-30T00:43:09Z，补充证据观测截至 2026-11-30T16:06:37.222Z。剥离 v17.1.1 注释标签后得到 `8d3bd1f57a8e52e977ebbe86a0a00571f34e12fc`，留存提交父链显示它是导入提交的祖先。[发行](https://github.com/thedotmack/claude-mem/releases/tag/v17.1.1) · [导入提交](https://github.com/thedotmack/claude-mem/commit/4c71a74495ff699b2cd82cd083024d250d75dab8) · [预览与写入](https://github.com/thedotmack/claude-mem/blob/4c71a74495ff699b2cd82cd083024d250d75dab8/src/services/history-import/cli.ts#L34-L80) · [本机模型约束](https://github.com/thedotmack/claude-mem/blob/4c71a74495ff699b2cd82cd083024d250d75dab8/src/services/history-import/local-observer.ts#L41-L53) · [回放与未验证轮次](https://github.com/thedotmack/claude-mem/blob/4c71a74495ff699b2cd82cd083024d250d75dab8/src/services/history-import/replay.ts#L213-L240) · [事务和回执](https://github.com/thedotmack/claude-mem/blob/4c71a74495ff699b2cd82cd083024d250d75dab8/src/services/history-import/store.ts#L16-L77)
-- 两条搜索于 2026-11-30T16:02:54.475Z 和 16:02:56.160Z 返回。第一条返回 20 条且有下一页。第二条返回 5 条，当前查询无下一页。Claude-Mem 和 OpenViking 的 compare 文件清单均达到 300 条，本轮只审读表内变化。
+- **Claude-Mem**。融合提交于 2026-11-30T21:09:29Z 合入，v17.1.2 于 2026-11-30T22:41:31Z 发布。注释标签剥离至 `8f9f7649fca8e7991056053a476b74a7355d6c5e`，其父链包含融合提交。标签源码观测截至 2026-12-01T17:11:51.626Z。[合入提交](https://github.com/thedotmack/claude-mem/commit/72637708600961837e28fd08f0aec2feed653bf0) · [worker 入口](https://github.com/thedotmack/claude-mem/blob/8f9f7649fca8e7991056053a476b74a7355d6c5e/src/services/worker/SearchManager.ts#L564-L645) · [融合与参数](https://github.com/thedotmack/claude-mem/blob/8f9f7649fca8e7991056053a476b74a7355d6c5e/src/services/worker/search/SearchOrchestrator.ts#L162-L212) · [回归用例设计](https://github.com/thedotmack/claude-mem/blob/170de9d6b1d6df27d0cd6affccb950ef4c100dbb/tests/worker/search/relevance-fusion.test.ts#L81-L149)。证据等级 `code_inspected`。
+- **Graphiti**。修复合入于 2026-11-30T20:08:41Z，补充观测截至 2026-12-01T17:10:12.182Z。增量观测未见新的 GitHub Release。[时间条件](https://github.com/getzep/graphiti/blob/912de012ebe64c737b325f2d942584aa4956105d/graphiti_core/search/search_filters.py#L156-L281) · [Neo4j 查询构造用例](https://github.com/getzep/graphiti/blob/912de012ebe64c737b325f2d942584aa4956105d/tests/utils/search/test_temporal_filter_collision.py#L19-L90)。证据等级 `code_inspected`。
+- **迁移**。GitHub 通过原登记地址回传相同仓库 ID 和新名称。Hindsight 观察于 2026-12-01T16:05:49.795Z，Agent Memory Benchmark 观察于 2026-12-01T16:06:17.516Z。[Hindsight 元数据](https://api.github.com/repos/hindsightai/hindsight) · [AMB 元数据](https://api.github.com/repos/hindsightai/agent-memory-benchmark)。
+- 两条搜索分别返回 17 和 20 条，第二条还有下一页。六个 HEAD 变化范围取得 compare，Memorax Code 的文件清单达到 300 条。其余变化留待审读。
 
 </details>

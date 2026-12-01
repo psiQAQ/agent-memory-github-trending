@@ -1,4 +1,4 @@
-# vectorize-io/hindsight
+# hindsightai/hindsight
 
 通过 retain、recall、reflect 接口保存、查询和使用 Agent 记忆。
 
@@ -260,3 +260,7 @@ v1.3.0 标签解析到固定发行提交。`HINDSIGHT_API_ENABLE_KB` 默认开�
 已剥离 `integrations/coding-agents/v0.9.0` 的注释标签，指向 `bd3ecdde448909a1b8af02a69c81618991a4c3f3`。固定版本的会话启动入口会读取配置的指定页面和 mental model。客户端须实现相应的读取方法，单条失败或为空时略过。该源码树也包含真实 Claude Code 系统评测，使用两套隔离工作目录与同一 bank 来判读回答和代码差异。用例限定 macOS 和可用 Claude Code，本轮未执行评测。标签时间为 2026-11-27T17:17:00Z，剥离回执时间为 2026-11-28T16:07:33.505Z。证据等级为 `code_inspected`。软件包分发待核实。
 
 [标签](https://github.com/vectorize-io/hindsight/tree/integrations/coding-agents/v0.9.0) · [会话启动](https://github.com/vectorize-io/hindsight/blob/bd3ecdde448909a1b8af02a69c81618991a4c3f3/hindsight-integrations/coding-agents/src/core/session-start.ts#L438-L445) · [系统评测](https://github.com/vectorize-io/hindsight/blob/bd3ecdde448909a1b8af02a69c81618991a4c3f3/hindsight-system-evals/evals/coding_agents/test_coding_agents.py#L243-L281)
+
+## 2026-12-02｜仓库迁移
+
+GitHub 于 2026-12-01T16:05:49.795Z 通过原登记地址回传规范名称 `hindsightai/hindsight`。稳定仓库 ID 为 1086419061，保留原项目卡入口和历史观测。实际迁移时间未核实。[GitHub 仓库元数据](https://api.github.com/repos/hindsightai/hindsight)

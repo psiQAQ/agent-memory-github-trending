@@ -111,3 +111,7 @@ MCP 1.1.5 已发布。1.1.5 的发行说明说上一版发行作业未生成 Doc
 变更或发行 UTC 2026-11-25T20:00:00Z，固定来源观测截至 2026-11-26T16:38:01.625Z。证据等级 `code_inspected`。
 
 [变更记录](https://github.com/getzep/graphiti/commit/c685bab084d9ce40bae52dac5f0531f10506f7d7) · [Neo4j 全文条件与过滤入口](https://github.com/getzep/graphiti/blob/c685bab084d9ce40bae52dac5f0531f10506f7d7/graphiti_core/driver/neo4j/operations/search_ops.py#L54-L98) · [通用构造入口](https://github.com/getzep/graphiti/blob/c685bab084d9ce40bae52dac5f0531f10506f7d7/graphiti_core/search/search_utils.py#L85-L107) · [本轮简报](../reports/briefs/20261126T163301Z-local.md)
+
+## 2026-12-02｜多组时间条件使用独立参数
+
+提交 [`912de01`](https://github.com/getzep/graphiti/commit/912de012ebe64c737b325f2d942584aa4956105d) 修复边检索的时间条件参数覆盖。多组 OR 条件从相同的组内序号起步，原先可能让后组日期覆盖前组。实现为每个输入日期绑定外层组号和组内序号，覆盖有效、失效、创建与过期时间。空值判断不绑定日期。已检查 [查询构造](https://github.com/getzep/graphiti/blob/912de012ebe64c737b325f2d942584aa4956105d/graphiti_core/search/search_filters.py#L156-L281) 和 [Neo4j 回归用例](https://github.com/getzep/graphiti/blob/912de012ebe64c737b325f2d942584aa4956105d/tests/utils/search/test_temporal_filter_collision.py#L19-L90)，未运行测试。合并于 2026-11-30T20:08:41Z，补充证据观测截至 2026-12-01T17:10:12.182Z。发行包含关系待核实。

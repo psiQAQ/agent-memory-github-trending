@@ -1,4 +1,4 @@
-# vectorize-io/agent-memory-benchmark
+# hindsightai/agent-memory-benchmark
 
 面向现代长上下文 Agent Memory 的开放评测框架，分别观察准确率、检索/摄取耗时和 token 成本。
 
@@ -52,3 +52,7 @@ Hindsight 知识库检索评测显式请求重排。 这条变化位于 AMB 的 
 本轮核对请求实现及固定默认分支提交，未测量检索分数或延迟。 提交记录日期 2026-11-23T09:01:32Z，来源读取于 2026-11-24T09:40:27.736Z。证据等级 `code_inspected`。
 
 [固定提交](https://github.com/vectorize-io/agent-memory-benchmark/commit/01bd83f3fa5245d6be3986cfab81fdd828f26acd) · [请求参数](https://github.com/vectorize-io/agent-memory-benchmark/blob/01bd83f3fa5245d6be3986cfab81fdd828f26acd/src/memory_bench/memory/hindsight_knowledge.py#L157-L170) · [检索调用方](https://github.com/vectorize-io/agent-memory-benchmark/blob/01bd83f3fa5245d6be3986cfab81fdd828f26acd/src/memory_bench/memory/hindsight_knowledge.py#L281-L293)
+
+## 2026-12-02｜仓库迁移
+
+GitHub 于 2026-12-01T16:06:17.516Z 通过原登记地址回传规范名称 `hindsightai/agent-memory-benchmark`。稳定仓库 ID 为 1179100197，保留原项目卡入口和历史观测。实际迁移时间未核实。[GitHub 仓库元数据](https://api.github.com/repos/hindsightai/agent-memory-benchmark)
