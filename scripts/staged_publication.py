@@ -120,9 +120,13 @@ def prepare_receipt(root, run_id):
     core.require(local.pin(root, "HEAD") == plan["commit_sha"], "Receipt parent moved")
     core.require(not local.git(root, "status", "--porcelain=v1", "--untracked-files=all"), "preserve dirty worktree")
     decisions = core.load(stage / "agent-decisions.json"); check_review(decisions, run_id)
+    published = stage / "data-remote"
+    # The published tree can contain a renamed project while source evidence is bound to the old registry.
+    registry = (published if "data/projects.json" in plan["changed_blobs"] else fixed) / "data/projects.json"
+    readme = (published if "README.md" in plan["changed_blobs"] else fixed) / "README.md"
     checkpoints = mv.receipt_manifest(core, stage / "receipt-stage", batch, plan["commit_sha"], proof["commit_sha"],
-        stage / "data-remote-manifest.json", stage / "data-remote/state/validation-index.json", fixed / "config/tracker.json",
-        fixed / "data/projects.json", fixed / "README.md", fixed / "state/checkpoints.json")
+        stage / "data-remote-manifest.json", published / "state/validation-index.json", fixed / "config/tracker.json",
+        registry, readme, fixed / "state/checkpoints.json")
     prior = core.load(fixed / "state/checkpoints.json")
     pages = core.load(stage / "release-pages.json")
     for obs in batch["observations"]:

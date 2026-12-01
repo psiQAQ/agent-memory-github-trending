@@ -309,8 +309,12 @@ class OwnerPipelineTests(unittest.TestCase):
                 self.assertEqual(packet['source_coverage'],dict(metadata=1,head=1,releases=1))
                 review_dir=run/'agent-review';review_dir.mkdir()
                 (review_dir/'latest.md').write_text('# Fixture\n\nOne\nTwo\nThree\n\n## 已确认合并/发布的变更\n\n'+rid+'\n',encoding='utf-8',newline='\n')
+                registry = tracker.load(stage / "fixed/data/projects.json")
+                registry["projects"][0]["full_name"] = "test/memory-moved"
+                owner.save(review_dir / "projects.json", registry)
                 review=dict(repository=tracker.TARGET,run_id=rid,agent_reviewed=True,selected_change_reviews=[1],
-                    completed_change_reviews=[1],candidate_reviews=0,pending_work=[],coverage_note='synthetic only',files={'reports/latest.md':'latest.md'})
+                    completed_change_reviews=[1],candidate_reviews=0,pending_work=[],coverage_note='synthetic only',
+                    files={'reports/latest.md':'latest.md','data/projects.json':'projects.json'})
                 owner.save(review_dir/'decisions.json',review)
                 prepared=publication.prepare_data(root,rid,review_dir/'decisions.json')
                 self.assertEqual(prepared['status'],'prepared')
