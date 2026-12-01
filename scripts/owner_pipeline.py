@@ -324,7 +324,7 @@ def build_batch(transport, fixed, base):
     prior = tracker.load(fixed / "state/checkpoints.json")["sources"]
     observations, pages_by_id = [], {}
     for project in registry["projects"]:
-        rid, name = project["repository_id"], project["full_name"]
+        rid, registered_name = project["repository_id"], project["full_name"]
         rows = [r for r in transport.rows if r.get("repository_id") == rid]
         met, = [r for r in rows if r["kind"] == "metadata"]
         head, = [r for r in rows if r["kind"] == "head"]
@@ -354,7 +354,10 @@ def build_batch(transport, fixed, base):
         meta = dict(stars=m["stargazers_count"], forks=m["forks_count"], archived=m["archived"],
                     default_branch=m["default_branch"], created_at=m["created_at"], pushed_at=m["pushed_at"],
                     license_spdx=(m.get("license") or {}).get("spdx_id"))
-        observations.append(dict(repository_id=rid, full_name=name, metadata=source_value(transport, met, meta),
+        metadata = source_value(transport, met, meta)
+        if name != registered_name:
+            metadata["requested_full_name"] = registered_name
+        observations.append(dict(repository_id=rid, full_name=name, metadata=metadata,
                                  head=source_value(transport, head, h["object"]["sha"]), releases=rel))
         pages_by_id[str(rid)] = pages
     discovery = []
@@ -382,7 +385,8 @@ def build_batch(transport, fixed, base):
         identity_presence=dict(automation_id=False, platform_run_id=False, current_invocation=False, binding=False),
         unknown_reasons=["Owner collection does not authenticate the native automation trigger."], conflicts=[])
     tracker.validate_batch(batch, tracker.validate_registry(registry))
-    source_check.verify(batch, transport.run / "results", tracker.load(fixed / "state/checkpoints.json"))
+    source_check.verify(batch, transport.run / "results", tracker.load(fixed / "state/checkpoints.json"),
+                        registry=registry)
     return batch, pages_by_id
 
 
@@ -584,8 +588,9 @@ def verify_package(root, run):
     fixed = run / "owner-pipeline/fixed"
     batch = tracker.load(run / "owner-pipeline/batch.json")
     tracker.require(batch["run_id"] == run.name and batch["base_commit_sha"] == packet["base_commit_sha"], "package batch/base mismatch")
-    tracker.validate_batch(batch, tracker.validate_registry(tracker.load(fixed / "data/projects.json")))
-    source_check.verify(batch, run / "results", tracker.load(fixed / "state/checkpoints.json"))
+    registry = tracker.load(fixed / "data/projects.json")
+    tracker.validate_batch(batch, tracker.validate_registry(registry))
+    source_check.verify(batch, run / "results", tracker.load(fixed / "state/checkpoints.json"), registry=registry)
     return dict(status="Passed", scope="offline_package_consistency_not_trigger_authentication", run_id=run.name)
 
 

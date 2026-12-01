@@ -104,7 +104,14 @@ def validate_batch(batch: dict, ids: set[int]) -> None:
             require(stamp(source["observed_at"]) <= end, "source observed after batch")
             url(source["source_url"])
             prefix = f"https://api.github.com/repos/{obs['full_name']}"
-            require(source["source_url"] == prefix or source["source_url"].startswith(prefix + "/") or source["source_url"].startswith(prefix + "?"), "source repository mismatch")
+            if "requested_full_name" in source:
+                requested = source["requested_full_name"]
+                require(name == "metadata" and source["status"] == "ok"
+                        and isinstance(requested, str) and NAME.fullmatch(requested)
+                        and requested != obs["full_name"], "invalid metadata request name")
+                require(source["source_url"] == f"https://api.github.com/repos/{requested}", "source repository mismatch")
+            else:
+                require(source["source_url"] == prefix or source["source_url"].startswith(prefix + "/") or source["source_url"].startswith(prefix + "?"), "source repository mismatch")
             if source["status"] != "ok":
                 require(source["value"] is None and bool(source.get("reason")), "failed source must be null with reason")
                 continue

@@ -163,6 +163,46 @@ class OwnerPipelineTests(unittest.TestCase):
         self.assertEqual(pages["1"][1]["source_url"], "https://api.github.com/repos/test/memory/releases?per_page=30&page=2")
         self.assertEqual(b["trigger_evidence"]["verification_status"], "unverified")
 
+    def test_moved_repository_requires_same_id_and_preserves_requested_url(self):
+        from test_manifest_validation import registry
+
+        fixed = self.run / "owner-pipeline/fixed"
+        pinned = registry()
+        previous = dict(sources={})
+        owner.save(fixed / "data/projects.json", pinned)
+        owner.save(fixed / "state/checkpoints.json", previous)
+        owner.save(self.run / "owner-pipeline/preparation.json", dict(prepared_at="2026-11-18T15:59:00Z"))
+        request = ["api", "--method", "GET", "--include"]
+        old_endpoint = "repos/test/memory"
+        canonical = "new-owner/memory"
+        new_endpoint = "repos/" + canonical
+        metadata = dict(id=1, private=False, full_name=canonical, stargazers_count=12, forks_count=2,
+                        archived=False, default_branch="main", created_at="2025-01-01T00:00:00Z",
+                        pushed_at=None, license=None)
+        self.capture("meta", request + [old_endpoint], payload=metadata)
+        self.capture("head", request + [new_endpoint + "/git/ref/heads/main"], "head",
+                     dict(ref="refs/heads/main", object=dict(type="commit", sha="a" * 40)))
+        self.capture("release", request + [new_endpoint + "/releases?per_page=30&page=1"], "releases", [])
+
+        batch, _ = owner.build_batch(owner.Transport(self.root, self.run), fixed, "b" * 40)
+        obs = batch["observations"][0]
+        self.assertEqual(obs["full_name"], canonical)
+        self.assertEqual(obs["metadata"]["requested_full_name"], "test/memory")
+        self.assertEqual(obs["metadata"]["source_url"], "https://api.github.com/" + old_endpoint)
+        self.assertTrue(obs["head"]["source_url"].startswith("https://api.github.com/" + new_endpoint + "/"))
+        mismatched = copy.deepcopy(pinned)
+        mismatched["projects"][0]["full_name"] = "unrelated/memory"
+        for untrusted_registry in (None, mismatched):
+            with self.subTest(registry=untrusted_registry):
+                with self.assertRaisesRegex(ValueError, "pinned registry"):
+                    owner.source_check.verify(batch, self.run / "results", previous, registry=untrusted_registry)
+
+        for patch in (dict(id=2), dict(private=True), dict(full_name="unrelated/memory")):
+            with self.subTest(metadata=patch):
+                self.capture("meta", request + [old_endpoint], payload=metadata | patch)
+                with self.assertRaisesRegex(ValueError, "metadata identity mismatch"):
+                    owner.source_check.verify(batch, self.run / "results", previous, registry=pinned)
+
     def test_remote_bad_bytes_never_create_readback_proof(self):
         t = owner.Transport(self.root, self.run)
         p = dict(phase="data", commit_sha="a"*40, parent_sha="b"*40, tree_sha="c"*40,

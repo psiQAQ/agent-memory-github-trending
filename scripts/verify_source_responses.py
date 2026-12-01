@@ -95,7 +95,8 @@ def release_projection(name: str, source: dict, captures: list, previous: dict) 
                 stop_reason=page_specs["stop_reason"])
 
 
-def validate_observations(batch: dict, captures: dict, prior: dict, checkpoints: dict | None) -> int:
+def validate_observations(batch: dict, captures: dict, prior: dict, checkpoints: dict | None,
+                          registered_names: dict[int, str]) -> int:
     release_count = 0
     for observation in batch["observations"]:
         ident, name = observation["repository_id"], observation["full_name"]
@@ -122,6 +123,11 @@ def validate_observations(batch: dict, captures: dict, prior: dict, checkpoints:
                 if kind == "metadata":
                     tracker.require(obj["id"] == ident and obj["full_name"] == name and obj["private"] is False,
                                     f"{name}: metadata identity mismatch")
+                    if "requested_full_name" in source:
+                        registered = registered_names.get(ident)
+                        tracker.require(registered is not None and registered == source["requested_full_name"],
+                                        f"{name}: metadata request name must match the pinned registry")
+                        expected_url = API + "repos/" + registered
                     actual = dict(stars=obj["stargazers_count"], forks=obj["forks_count"],
                                   archived=obj["archived"], default_branch=obj["default_branch"],
                                   created_at=obj["created_at"], pushed_at=obj["pushed_at"],
@@ -167,8 +173,9 @@ def validate_discovery(queries: list, captures: dict) -> None:
 
 
 def verify(batch: dict, results: Path, previous: dict, checkpoints: dict | None = None,
-           evidence: dict | None = None, allow_legacy_text: bool = False) -> dict:
+           evidence: dict | None = None, allow_legacy_text: bool = False, *, registry: dict | None = None) -> dict:
     tracker.validate_batch(batch, set(batch["expected_repository_ids"]))
+    registered_names = {} if registry is None else {p["repository_id"]: p["full_name"] for p in registry["projects"]}
     tracker.require(results.is_dir(), "response directory is missing")
     prior = previous["sources"]
     frozen = None if evidence is None else {
@@ -207,7 +214,8 @@ def verify(batch: dict, results: Path, previous: dict, checkpoints: dict | None 
     if checkpoints is not None:
         tracker.require(checkpoints["last_completed_run_id"] == batch["run_id"], "checkpoint run ID mismatch")
         local.validate_receipt_release_pages(batch, checkpoints)
-    release_count = validate_observations(batch, sources, prior, None if checkpoints is None else checkpoints["sources"])
+    release_count = validate_observations(batch, sources, prior,
+                                          None if checkpoints is None else checkpoints["sources"], registered_names)
     validate_discovery(batch["discovery"], discovery)
     return dict(status="passed", run_id=batch["run_id"], source_responses=counts, total_responses=len(seen),
                 release_entries=release_count, receipt_pages_checked=checkpoints is not None,
@@ -219,6 +227,7 @@ def main() -> None:
     parser.add_argument("--batch", type=Path, required=True)
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--previous-checkpoints", type=Path, required=True)
+    parser.add_argument("--registry", type=Path, help="Pinned base registry required for migrated repositories")
     parser.add_argument("--checkpoints", type=Path)
     parser.add_argument("--receipt-evidence", type=Path)
     parser.add_argument("--allow-legacy-text", action="store_true")
@@ -227,7 +236,7 @@ def main() -> None:
         result = verify(tracker.load(args.batch), args.results, tracker.load(args.previous_checkpoints),
                         tracker.load(args.checkpoints) if args.checkpoints else None,
                         tracker.load(args.receipt_evidence) if args.receipt_evidence else None,
-                        args.allow_legacy_text)
+                        args.allow_legacy_text, registry=tracker.load(args.registry) if args.registry else None)
     except (ValueError, OSError, KeyError, IndexError, TypeError, AttributeError) as error:
         parser.exit(1, f"Source response verification failed: {error}\n")
     print(tracker.encoded(result), end="")

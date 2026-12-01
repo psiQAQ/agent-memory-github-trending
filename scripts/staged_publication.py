@@ -48,7 +48,8 @@ def prepare_data(root, run_id, review_path):
     review = core.load(review_path); check_review(review, run_id)
     core.require(local.pin(root, "HEAD") == batch["base_commit_sha"], "publication base moved; reconcile once first")
     core.require(not local.git(root, "status", "--porcelain=v1", "--untracked-files=all"), "preserve dirty worktree")
-    responses.verify(batch, run / "results", core.load(fixed / "state/checkpoints.json"))
+    pinned_registry = core.load(fixed / "data/projects.json")
+    responses.verify(batch, run / "results", core.load(fixed / "state/checkpoints.json"), registry=pinned_registry)
     files = {}
     for path, rel in review["files"].items():
         core.safe_path(path)
@@ -61,10 +62,10 @@ def prepare_data(root, run_id, review_path):
         if path.startswith("reports/weekly/"):
             core.require(not (root / path).exists(), "preserve closed weekly archive")
         files[path] = raw
-    registry = json.loads(files["data/projects.json"]) if "data/projects.json" in files else core.load(fixed / "data/projects.json")
+    registry = json.loads(files["data/projects.json"]) if "data/projects.json" in files else pinned_registry
     candidates = json.loads(files["data/candidates.json"]) if "data/candidates.json" in files else core.load(fixed / "data/candidates.json")
     ids = core.validate_registry(registry)
-    old_ids = core.validate_registry(core.load(fixed / "data/projects.json"))
+    old_ids = core.validate_registry(pinned_registry)
     core.require(len(ids) + len(candidates["candidates"]) <= 50, "combined project/candidate pool exceeds 50")
     core.require(len(ids - old_ids) <= review["candidate_reviews"], "new admissions exceed actual candidate review count")
     core.require("reports/latest.md" in files, "Agent must author the brief")
@@ -139,7 +140,8 @@ def prepare_receipt(root, run_id):
                   if x.get("tool") == "gh" or x.get("tool") == "git" and x.get("args", [None])[0] in ("ls-remote", "fetch", "push")])
     if recovery := handoff_support.recovered_review_plan(owner, run):
         evidence["review_plan_recovery"] = recovery
-    responses.verify(batch, run / "results", prior, checkpoints, evidence)
+    responses.verify(batch, run / "results", prior, checkpoints, evidence,
+                     registry=core.load(fixed / "data/projects.json"))
     total = len(batch["observations"])
     coverage = {k:dict(expected=total, ok=sum(o[k]["status"] == "ok" and (k != "releases" or o[k]["complete"])
                       for o in batch["observations"])) for k in core.SOURCES}
