@@ -36,7 +36,7 @@ python -B scripts/owner_pipeline.py resume-draft --run-id <run_id> --resume-comm
 .\collect-owner.bat collect --run-id <run_id> --resume-evidence ".cache/<run_id>/agent-review/resume-evidence.json"
 ```
 
-原锁还存在时，仍需另行满足本地锁恢复证据和 `--clearance`；`--resume-evidence` 不能代替它。恢复采集会复用成功的 fetch/ff-only 和来源回执，并在同一固定基线下作一次新的远端 HEAD 核对；远端移动就停。已存在且一致的 batch/pages/线索直接复用，不覆盖不同内容。失败、未知或被拒的工具请求不在这个恢复范围；Git 写结果不明仍走 `readback`，不能重新 `publish`。
+原锁还存在时，仍需另行满足本地锁恢复证据和 `--clearance`；`--resume-evidence` 不能代替它。固定入口会重新读取远端 HEAD。如果远端是已核对的工程快进，先查 `owner-pipeline/base-reconciliation-<新SHA>.json`，再查原 `base-reconciliation.json`，验证新旧 SHA、快进关系、工程改动范围、固定输入及已留存的字节。旧树清单保留，重新验证新树和本轮提交父级。此前成功的相同来源请求继续复用。缺少有效对账、固定输入改动或 HEAD 再次移动时停止。原采集失败可在恢复成功后随正常 Receipt 留证，后续失败仍要求单独核对。Git 写结果不明仍走 `readback`。
 
 首次失败如果是已登记公开仓库的一条 PR 详情请求，且留存字节证实 GitHub 返回 HTTP 404，可经所有者批准继续同一批次的其他补充来源。先运行 `resume-draft --resume-command review-fetch`，核对原进程、写入、锁和固定基线，再提供 `--resume-evidence` 与修订后的 `--plan`。保留原计划、原 404 和首次失败。新计划排除该 PR 详情及其文件列表。缺失的 PR 记为待核实，不计入已完成审读。其他请求完成后固定脚本记录 `review-recovery.json`。后续阶段复用已验证的采集包，正常 Receipt 保留原请求的失败结果。后续新故障仍需对账，认证、权限、传输或不明结果继续触发原停止条件。
 

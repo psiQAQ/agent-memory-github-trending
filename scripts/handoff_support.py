@@ -9,6 +9,7 @@ from pathlib import Path
 
 REVIEW_ENDPOINT_ERROR = "review GET endpoint not allowed"
 REVIEW_PLAN_RECOVERY = "owner-pipeline/review-plan-recovery.json"
+COLLECTION_RECOVERY = "owner-pipeline/collection-recovery.json"
 
 
 def original_review_not_found(owner, run):
@@ -107,6 +108,44 @@ def validate_resume(owner, root, run, command, path):
         batch = owner.tracker.load(run / "owner-pipeline/batch.json")
         owner.tracker.require(batch["base_commit_sha"] == value["local_head_sha"], "review recovery base differs")
     return value
+
+
+def collection_failures(owner, run):
+    stage = run / "owner-pipeline"
+    paths = [stage / "FAILED.json", *sorted((stage / "failures").glob("*.json"))]
+    failures = {}
+    for path in paths:
+        value = owner.tracker.load(path)
+        owner.tracker.require(value.get("repository") == owner.REPO and value.get("run_id") == run.name
+                              and value.get("status") == "Failed" and value.get("action") == "collect",
+                              "later or unrelated failure requires separate reconciliation")
+        failures[path.relative_to(run).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return failures
+
+
+def confirm_collection(owner, run, result, continuation):
+    check_resume_confirmation(owner, run, "collect", continuation)
+    failures = collection_failures(owner, run)
+    first = owner.tracker.load(run / "owner-pipeline/FAILED.json")
+    first_error = first.get("error")
+    public_reason = "source repository mismatch" if first_error == "source repository mismatch" else None
+    value = dict(run_id=run.name, base_commit_sha=result["base_commit_sha"], failures=failures,
+                 failure_count=len(failures), first_failure_reason=public_reason)
+    owner.save_consistent(run / COLLECTION_RECOVERY, value)
+
+
+def recovered_collection(owner, root, run):
+    path = run / COLLECTION_RECOVERY
+    if not path.exists():
+        return None
+    owner.verify_package(root, run)
+    result = owner.tracker.load(path)
+    summary = owner.tracker.load(run / "owner-pipeline/SUMMARY.json")
+    owner.tracker.require(COLLECTION_RECOVERY in summary["artifacts"] and result["run_id"] == run.name
+                          and result["base_commit_sha"] == summary["base_commit_sha"]
+                          and result["failures"] == collection_failures(owner, run),
+                          "collection recovery differs or a new failure needs reconciliation")
+    return {key: result[key] for key in ("base_commit_sha", "failure_count", "first_failure_reason")}
 
 
 def recovered_review(owner, run):

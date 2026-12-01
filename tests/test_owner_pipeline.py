@@ -245,6 +245,7 @@ class OwnerPipelineTests(unittest.TestCase):
             owner.save(run/"owner-pipeline/preparation.json",dict(prepared_at="2026-09-17T00:00:00Z"))
             lock=owner.local.acquire(root,rid)
             real_popen = subprocess.Popen
+            upstream_requests = []
             def fake_popen(argv, **kwargs):
                 if argv[0]=="git":
                     if argv[1]=="ls-remote": raw=("ref: refs/heads/main\tHEAD\n"+base+"\tHEAD\n").encode()
@@ -252,6 +253,8 @@ class OwnerPipelineTests(unittest.TestCase):
                     else: return real_popen(argv,**kwargs)
                 else:
                     endpoint=argv[5]
+                    if not endpoint.startswith("repos/" + owner.REPO + "/") and "/compare/" not in endpoint:
+                        upstream_requests.append(endpoint)
                     if "/git/commits/" in endpoint:
                         sha=endpoint.rsplit('/',1)[1];parent=fixture.g('show','-s','--format=%P',sha)
                         obj=dict(sha=sha,tree=dict(sha=fixture.g('rev-parse',sha+'^{tree}')),parents=[dict(sha=p) for p in parent.split()])
@@ -275,7 +278,34 @@ class OwnerPipelineTests(unittest.TestCase):
                     raw=b'HTTP/2.0 200 OK\r\n\r\n'+json.dumps(obj).encode()
                 child=unittest.mock.Mock(pid=123,returncode=0);child.communicate.return_value=(raw,b'');return child
             with patch.object(subprocess,'Popen',side_effect=fake_popen), patch.object(owner,'now',return_value='2026-09-17T00:00:00Z'),contextlib.redirect_stdout(io.StringIO()):
-                t=owner.Transport(root,run);packet=owner.collect(t,None)
+                from handoff_support import confirm_collection, recovered_collection, resume_draft
+                stage = run / "owner-pipeline"
+                with patch.object(owner, "build_batch", side_effect=ValueError("source repository mismatch")):
+                    with self.assertRaisesRegex(ValueError, "source repository mismatch"):
+                        owner.collect(owner.Transport(root, run), None)
+                old = base
+                original_manifest = (stage / "base-manifest.json").read_bytes()
+                source_requests = tuple(upstream_requests)
+                owner.save(stage / "FAILED.json", dict(repository=owner.REPO, run_id=rid, status="Failed",
+                           action="collect", error="source repository mismatch"))
+                fixture.write("scripts/engineering.txt", b"engineering-only fast-forward\n")
+                base = fixture.commit()
+                fixture.g("update-ref", "refs/remotes/origin/main", base)
+                with self.assertRaisesRegex(ValueError, "Agent reconciliation required"):
+                    owner.reconcile_base(root, run, old, base)
+                owner.save(stage / ("base-reconciliation-" + base + ".json"),
+                           dict(run_id=rid, old_base_sha=old, new_base_sha=base, reuse_sources=True))
+                evidence = tracker.load(Path(resume_draft(owner, root, run, "collect")["path"]))
+                evidence.update(original_writer_stopped=True, single_writer_confirmed=True,
+                                writes_reconciled=True, source_refs=["fixture"])
+                packet = owner.collect(owner.Transport(root,run),None)
+                confirm_collection(owner, run, packet, evidence)
+                packet.update(artifacts=owner.artifacts(run))
+                owner.save(stage / "SUMMARY.json", packet)
+                self.assertEqual(packet["base_commit_sha"], base)
+                self.assertEqual((stage / ("base-manifest-" + old + ".json")).read_bytes(), original_manifest)
+                self.assertEqual(tuple(upstream_requests), source_requests)
+                self.assertEqual(recovered_collection(owner, root, run)["failure_count"], 1)
                 self.assertEqual(packet['source_coverage'],dict(metadata=1,head=1,releases=1))
                 review_dir=run/'agent-review';review_dir.mkdir()
                 (review_dir/'latest.md').write_text('# Fixture\n\nOne\nTwo\nThree\n\n## 已确认合并/发布的变更\n\n'+rid+'\n',encoding='utf-8',newline='\n')
@@ -292,6 +322,10 @@ class OwnerPipelineTests(unittest.TestCase):
                 receipt=publication.commit(root,rid,'receipt')
                 result=owner.readback(owner.Transport(root,run),receipt)
                 self.assertEqual(result['status'],'passed')
+                owner.save(stage / "failures/later.json", dict(repository=owner.REPO, run_id=rid,
+                           status="Failed", action="publish"))
+                with self.assertRaisesRegex(ValueError, "later or unrelated failure"):
+                    recovered_collection(owner, root, run)
                 owner.local.release(root,rid,lock['owner_token'])
                 accepted=dict(status='Passed',run_id=rid,data_sha=data['commit_sha'],receipt_sha=receipt['commit_sha'])
                 owner.save(run/'owner-pipeline/pages-readback.json',accepted)

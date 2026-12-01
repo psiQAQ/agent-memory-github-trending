@@ -294,12 +294,37 @@ def acquire(root, run, clearance):
     return local.resume(root, run.name, tracker.load(owner_path)["owner_token"], clearance)
 
 
+FIXED_INPUTS = (*local.REQUIRED, "config/local-runtime.json", "docs/local-maintenance.md",
+                "docs/local-scheduled-task-prompt.md")
+
+
+def reconcile_base(root, run, original, current):
+    stage = run / "owner-pipeline"
+    record = stage / ("base-reconciliation-" + current + ".json")
+    if not record.exists():
+        record = stage / "base-reconciliation.json"
+    tracker.require(record.is_file(), "remote moved since interrupted bootstrap; Agent reconciliation required")
+    reconciliation = tracker.load(record)
+    tracker.require(reconciliation["run_id"] == run.name and reconciliation["old_base_sha"] == original
+                    and reconciliation["new_base_sha"] == current and reconciliation["reuse_sources"] is True,
+                    "Agent must explicitly reconcile changed base; preserve original entry")
+    local.git(root, "merge-base", "--is-ancestor", original, current)
+    changed = local.git(root, "diff", "--no-renames", "--name-only", "-z", original, current, "--").decode("utf-8").split("\0")
+    tracker.require(all(path.startswith(("scripts/", "tests/", "docs/")) for path in changed if path),
+                    "changed base includes non-engineering paths")
+    for path in FIXED_INPUTS:
+        raw = local.git(root, "show", original + ":" + path)
+        tracker.require(raw == local.git(root, "show", current + ":" + path),
+                        "base contract changed; Agent must reconcile sources: " + path)
+        frozen = stage / "fixed" / path
+        if frozen.exists():
+            tracker.require(frozen.read_bytes() == raw, "fixed baseline changed: " + path)
+
+
 def frozen_inputs(root, run, base):
     _, blobs, index = local.inspect(root, base)
     fixed = run / "owner-pipeline/fixed"
-    paths = (*local.REQUIRED, "config/local-runtime.json", "docs/local-maintenance.md",
-             "docs/local-scheduled-task-prompt.md")
-    for path in paths:
+    for path in FIXED_INPUTS:
         target = fixed / path
         target.parent.mkdir(parents=True, exist_ok=True)
         raw = local.read_blob(root, blobs, path)
@@ -307,10 +332,25 @@ def frozen_inputs(root, run, base):
             tracker.require(target.read_bytes() == raw, "fixed baseline changed; Agent reconciliation required")
         else:
             target.write_bytes(raw)
-    save(run / "owner-pipeline/base-manifest.json", local.manifest(root, base))
+    manifest_path = run / "owner-pipeline/base-manifest.json"
+    current_manifest = local.manifest(root, base)
+    if manifest_path.exists():
+        previous = tracker.load(manifest_path)
+        if previous["base_commit_sha"] != base:
+            archived = manifest_path.with_name("base-manifest-" + previous["base_commit_sha"] + ".json")
+            save_consistent(archived, previous)
+            save(manifest_path, current_manifest)
+        else:
+            save_consistent(manifest_path, current_manifest)
+    else:
+        save(manifest_path, current_manifest, exclusive=True)
     if index["snapshots"]:
         prior = local.read_blob(root, blobs, index["snapshots"][-1]["path"])
-        (run / "owner-pipeline/previous-batch.json").write_bytes(prior)
+        previous_batch = run / "owner-pipeline/previous-batch.json"
+        if previous_batch.exists():
+            tracker.require(previous_batch.read_bytes() == prior, "previous observation bytes changed")
+        else:
+            previous_batch.write_bytes(prior)
     return fixed
 
 
@@ -394,25 +434,24 @@ def collect(transport, base):
     root, run = transport.root, transport.run
     tracker.require(not local.git(root, "status", "--porcelain=v1", "--untracked-files=all"), "preserve dirty worktree")
     resuming = any(x.get("kind") == "owner-bootstrap-head" for x in transport.rows)
-    fresh = remote_head(transport, "owner-bootstrap-head", reuse=True)
-    if resuming:
-        tracker.require(remote_head(transport, "owner-resume-bootstrap-head-" + str(len(transport.rows))) == fresh,
-                        "remote moved since interrupted bootstrap; Agent reconciliation required")
-    transport.call("git", ["fetch", "--no-tags", "origin", "main"], "owner-fetch")
-    transport.call("git", ["merge", "--ff-only", "origin/main"], "owner-ff-only")
+    original = remote_head(transport, "owner-bootstrap-head", reuse=True)
+    fresh = remote_head(transport, "owner-resume-bootstrap-head-" + str(len(transport.rows))) if resuming else original
+    old_entry = run / "entry.json"
+    entry_base = tracker.load(old_entry)["base"] if old_entry.exists() else original
+    suffix = ""
+    if original != fresh:
+        tracker.require(entry_base in (original, fresh), "historical entry and bootstrap bases differ")
+        reconcile_base(root, run, original, fresh)
+        suffix = "-" + fresh
+    elif entry_base != fresh:
+        reconcile_base(root, run, entry_base, fresh)
+    transport.call("git", ["fetch", "--no-tags", "origin", "main"], "owner-fetch" + suffix)
+    if suffix:
+        tracker.require(local.git(root, "rev-parse", "refs/remotes/origin/main").decode().strip() == fresh,
+                        "remote main moved again during the reconciled fetch")
+    transport.call("git", ["merge", "--ff-only", "origin/main"], "owner-ff-only" + suffix)
     local.preflight(root, fresh, active=True)
     base = fresh
-    old_entry = run / "entry.json"
-    if old_entry.exists() and tracker.load(old_entry)["base"] != base:
-        original = tracker.load(old_entry)["base"]
-        reconciliation = tracker.load(run / "owner-pipeline/base-reconciliation.json")
-        tracker.require(reconciliation["run_id"] == run.name and reconciliation["old_base_sha"] == original
-                        and reconciliation["new_base_sha"] == base and reconciliation["reuse_sources"] is True,
-                        "Agent must explicitly reconcile changed base; preserve original entry")
-        for path in ("config/tracker.json", "data/projects.json", "data/candidates.json",
-                     "state/checkpoints.json", "state/validation-index.json"):
-            tracker.require(local.git(root, "show", original + ":" + path) == local.git(root, "show", base + ":" + path),
-                            "base contract changed; Agent must reconcile sources: " + path)
     fixed = frozen_inputs(root, run, base)
     index = tracker.load(fixed / "state/validation-index.json")
     tracker.require(not any(x["run_id"] == run.name for x in index["snapshots"]),
@@ -668,7 +707,8 @@ def main(*, default_collect=False):
         recovered = recovered_review(run)
         continuation = None
         plan_recovery = args.command == "publish" and support.recovered_review_plan(sys.modules[__name__], run)
-        if (run / "owner-pipeline/FAILED.json").exists() and args.command != "readback" and not (recovered or plan_recovery):
+        collection_recovery = args.command in ("review-fetch", "publish") and support.recovered_collection(sys.modules[__name__], root, run)
+        if (run / "owner-pipeline/FAILED.json").exists() and args.command != "readback" and not (recovered or plan_recovery or collection_recovery):
             tracker.require(args.resume_evidence, "prior failure retained; reviewed --resume-evidence required")
             tracker.require(args.command in ("collect", "review-fetch"), "published/uncertain writes require explicit readback, not replay")
             continuation = support.validate_resume(sys.modules[__name__], root, run, args.command, args.resume_evidence)
@@ -707,6 +747,8 @@ def main(*, default_collect=False):
             local.release(root, run.name, owner["owner_token"])
             tracker.require(local.lock_status(root)["state"] == "unlocked", "release readback failed")
         if args.command == "collect":
+            if continuation:
+                support.confirm_collection(sys.modules[__name__], run, result, continuation)
             result.update(lock_released=True, artifacts=artifacts(run))
             save(summary, result, exclusive=True)
         elif args.command == "review-fetch":

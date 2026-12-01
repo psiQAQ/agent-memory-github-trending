@@ -140,6 +140,8 @@ def prepare_receipt(root, run_id):
                   if x.get("tool") == "gh" or x.get("tool") == "git" and x.get("args", [None])[0] in ("ls-remote", "fetch", "push")])
     if recovery := handoff_support.recovered_review_plan(owner, run):
         evidence["review_plan_recovery"] = recovery
+    if recovery := handoff_support.recovered_collection(owner, root, run):
+        evidence["collection_recovery"] = recovery
     responses.verify(batch, run / "results", prior, checkpoints, evidence,
                      registry=core.load(fixed / "data/projects.json"))
     total = len(batch["observations"])
