@@ -273,3 +273,11 @@ v0.34.71 已发布。Letta Cloud API 分支为非默认会话写入子代理生�
 ### 2026-12-01 · v0.34.73 包含共享技能发现修复
 
 v0.34.73 发布于 2026-11-29T20:35:51Z，标签指向 `70b7b2b594c372f92be07462c49a4a97a9b39324`。标签源码已包含远程 MemFS 能力检查。显式传入附属仓库清单时按清单发现。隐式查找在能力关闭、Cloud 判断为假或判断报错时返回空目录。通过能力检查后，仓库查询失败时复用已有的成功清单并返回错误信息。源码观测截至 2026-11-30T16:04:15.435Z，证据等级为 `code_inspected`。[发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.73) · [客户端入口](https://github.com/letta-ai/letta-code/blob/70b7b2b594c372f92be07462c49a4a97a9b39324/src/agent/client-skills.ts#L583-L587) · [能力检查与回退](https://github.com/letta-ai/letta-code/blob/70b7b2b594c372f92be07462c49a4a97a9b39324/src/agent/shared-memory-skills.ts#L111-L153)
+
+## 2026-12-03｜v0.34.79 的记忆工作树同步
+
+Letta Code 的同步需要已初始化的 Git 记忆仓库和后端的远程 MemFS 能力。远端仅领先时仍尝试在原目录快进。可写仓库两端分叉时，先在独立工作树合并并验证，再尝试应用到原目录。原目录有重叠的未提交改动时可能阻塞。合并或校验失败且允许修复时，可交给修复代理。再次整合前会检查剩余冲突和未提交文件。
+
+合并于 2026-12-01T20:54:31Z。v0.34.79 于 2026-12-02T06:57:18Z 发布，标签指向 `20ae344846145f5361e9b30d276acded9555b703`。源码观测截至 2026-12-02T16:01:21.004Z。证据等级 `code_inspected`。[合入提交](https://github.com/letta-ai/letta-code/commit/8f41961dc9dc35e2c2585a4cf817cc515c202345) · [回合后入口](https://github.com/letta-ai/letta-code/blob/20ae344846145f5361e9b30d276acded9555b703/src/agent/memory-post-turn-sync.ts#L167-L231) · [同步及工作树合并](https://github.com/letta-ai/letta-code/blob/20ae344846145f5361e9b30d276acded9555b703/src/agent/memory-sync.ts#L330-L479) · [修复结果检查](https://github.com/letta-ai/letta-code/blob/20ae344846145f5361e9b30d276acded9555b703/src/agent/memory-repair.ts#L224-L327)。
+
+[本轮简报](../reports/briefs/20261202T155708Z-local.md)

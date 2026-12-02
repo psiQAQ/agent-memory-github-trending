@@ -328,3 +328,11 @@ v17.0.2 已发布。`CLAUDE_MEM_FIELD_CONDENSE_ENABLED` 默认开启。对配置
 ## 2026-12-02｜v17.1.2 的两路相关性排序
 
 [发行 v17.1.2](https://github.com/thedotmack/claude-mem/releases/tag/v17.1.2) 包含 [合入提交](https://github.com/thedotmack/claude-mem/commit/72637708600961837e28fd08f0aec2feed653bf0)。标签源码显示，有文本、Chroma 可用且按相关性排序时，worker 对各结果类型分别融合 Chroma 和 SQLite FTS5 排名，分页发生在融合之后。Chroma 未初始化或查询失败时回退到 FTS5，纯条件搜索直接访问 SQLite。主动文本搜索可以匹配窗口外的关键词，自动注入可启用关键词时间窗。发行于 2026-11-30T22:41:31Z，源码观测截至 2026-12-01T17:11:51.626Z。[worker 入口](https://github.com/thedotmack/claude-mem/blob/8f9f7649fca8e7991056053a476b74a7355d6c5e/src/services/worker/SearchManager.ts#L564-L665) · [融合实现](https://github.com/thedotmack/claude-mem/blob/8f9f7649fca8e7991056053a476b74a7355d6c5e/src/services/worker/search/SearchOrchestrator.ts#L162-L212)。
+
+## 2026-12-03｜v17.2.0 的可选语义距离上限
+
+Claude-Mem 的工作进程启动时读取 `CLAUDE_MEM_SEARCH_MAX_DISTANCE`。空值关闭上限，非负有限值生效，非法值会记录警告并关闭上限。启用后，超限或缺少有效距离的 Chroma 候选会被过滤。按相关性排序时，FTS5 的关键词结果仍可参与融合。Chroma 查询失败时回退到 FTS5。
+
+距离上限于 2026-12-01T17:52:42Z 合入。v17.2.0 于 2026-12-02T00:43:18Z 发布，注释标签剥离至 `7cf21292dbd4de396a7d71e8b0ca3daf7623d455`。固定源码观测截至 2026-12-02T16:03:19.714Z。证据等级 `code_inspected`。[合入提交](https://github.com/thedotmack/claude-mem/commit/8722fc8b8ef266fed775bee55df82b949837e749) · [工作进程配置](https://github.com/thedotmack/claude-mem/blob/7cf21292dbd4de396a7d71e8b0ca3daf7623d455/src/services/worker-service.ts#L1379-L1397) · [距离判定](https://github.com/thedotmack/claude-mem/blob/7cf21292dbd4de396a7d71e8b0ca3daf7623d455/src/services/worker/search/types.ts#L42-L53) · [Chroma 候选](https://github.com/thedotmack/claude-mem/blob/7cf21292dbd4de396a7d71e8b0ca3daf7623d455/src/services/worker/search/strategies/ChromaSearchStrategy.ts#L261-L276) · [排序与 FTS5 回退](https://github.com/thedotmack/claude-mem/blob/7cf21292dbd4de396a7d71e8b0ca3daf7623d455/src/services/worker/SearchManager.ts#L590-L655)。
+
+[本轮简报](../reports/briefs/20261202T155708Z-local.md)

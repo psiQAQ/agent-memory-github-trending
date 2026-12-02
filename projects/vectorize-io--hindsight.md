@@ -264,3 +264,11 @@ v1.3.0 标签解析到固定发行提交。`HINDSIGHT_API_ENABLE_KB` 默认开�
 ## 2026-12-02｜仓库迁移
 
 GitHub 于 2026-12-01T16:05:49.795Z 通过原登记地址回传规范名称 `hindsightai/hindsight`。稳定仓库 ID 为 1086419061，保留原项目卡入口和历史观测。实际迁移时间未核实。[GitHub 仓库元数据](https://api.github.com/repos/hindsightai/hindsight)
+
+## 2026-12-03｜v1.3.1 的供应商故障处理
+
+Hindsight 在整理批次缩小到单条事实后，将持续遇到的暂时性错误（例如超时或 HTTP 503）纳入该事实的故障计数。计数低于阈值时保留待整理状态，由 worker 延时重排。达到阈值时，该事实进入失败处理，其余事实可继续。`HINDSIGHT_API_CONSOLIDATION_MAX_OUTAGE_RETRIES` 默认是 5。快速重试在 30 分钟的计数间隔内不会逐次消耗阈值。
+
+供应商故障延后整理的改动于 2026-12-01T18:30:52Z 合入。v1.3.1 于 2026-12-02T14:51:08Z 发布，注释标签剥离至 `931ace5ed911be6e988ed388f115823eb25109f6`，标签源码已包含按事实计数的实现。固定源码观测截至 2026-12-02T16:04:10.163Z。证据等级 `code_inspected`。[合入提交](https://github.com/hindsightai/hindsight/commit/da27ef6c55f486c274d56efd8a26b81c6d052659) · [单条故障判定](https://github.com/hindsightai/hindsight/blob/931ace5ed911be6e988ed388f115823eb25109f6/hindsight-api-slim/hindsight_api/engine/consolidation/consolidator.py#L4335-L4350) · [计数和失败分支](https://github.com/hindsightai/hindsight/blob/931ace5ed911be6e988ed388f115823eb25109f6/hindsight-api-slim/hindsight_api/engine/consolidation/consolidator.py#L2942-L2968) · [配置默认值](https://github.com/hindsightai/hindsight/blob/931ace5ed911be6e988ed388f115823eb25109f6/hindsight-api-slim/hindsight_api/config.py#L2253-L2255) · [任务重新排队](https://github.com/hindsightai/hindsight/blob/931ace5ed911be6e988ed388f115823eb25109f6/hindsight-api-slim/hindsight_api/engine/memory_engine.py#L5515-L5566)。
+
+[本轮简报](../reports/briefs/20261202T155708Z-local.md)
