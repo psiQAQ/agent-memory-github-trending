@@ -276,3 +276,9 @@ Compile 保留被拒绝产物的来源引用，并以实际发布结果判定哪
 ## 2026-12-01｜OpenClaw 长召回查询保留首尾
 
 自动召回默认开启。获准读取对话时通过 `before_prompt_build` 进入，否则在上下文组装阶段召回。清理后的查询超过 4,000 个 UTF-16 代码单元时从中间截断，保留首尾并避免在 UTF-16 代理对中间切开。查询短于 5 个代码单元或预检失败时跳过检索。修复于 2026-11-30T11:41:43Z 合入，插件发行包含关系待核实。源码观测截至 2026-11-30T16:06:34.609Z，证据等级为 `code_inspected`。[合入提交](https://github.com/volcengine/OpenViking/commit/2ddcfc340fda0c83149eecbcaeec722063bacd63) · [截断逻辑](https://github.com/volcengine/OpenViking/blob/2ddcfc340fda0c83149eecbcaeec722063bacd63/examples/openclaw-plugin/auto-recall.ts#L63-L84) · [入口选择](https://github.com/volcengine/OpenViking/blob/2ddcfc340fda0c83149eecbcaeec722063bacd63/examples/openclaw-plugin/index.ts#L395-L413) · [默认开关](https://github.com/volcengine/OpenViking/blob/2ddcfc340fda0c83149eecbcaeec722063bacd63/examples/openclaw-plugin/config.ts#L669-L674) · [回归用例设计](https://github.com/volcengine/OpenViking/blob/2ddcfc340fda0c83149eecbcaeec722063bacd63/examples/openclaw-plugin/tests/ut/prompt-recall-hook.test.ts#L176-L179)
+
+## 2026-12-04｜Item Search 限定 VikingDB
+
+默认分支已包含本项变化，发行包含关系待核实。OpenViking 的 `search_as_item` 默认关闭，需要列表模式，且与读取正文、返回来源和事件时间衰减选项互斥。VikingDB 路径还要求相应的账号分区集合和账号过滤条件。上游测试代码断言本地索引在 Item 请求时返回 HTTP 501，普通搜索返回 HTTP 200。
+
+Item Search 于 2026-12-03T12:53:01Z 合入，后端限制于同日 13:47:23Z 合入。固定源码观测截至 2026-12-03T16:05:12.935Z，证据 `code_inspected`。[功能提交](https://github.com/volcengine/OpenViking/commit/468f9282e58cd82be01f06036feef6c88dd42205) · [后端限制](https://github.com/volcengine/OpenViking/commit/ed367d762ddb2fed535f58291487a25cf6d68004) · [参数条件](https://github.com/volcengine/OpenViking/blob/ed367d762ddb2fed535f58291487a25cf6d68004/openviking/core/item_search.py#L8-L26) · [集合要求](https://github.com/volcengine/OpenViking/blob/ed367d762ddb2fed535f58291487a25cf6d68004/openviking/storage/vectordb/collection/vikingdb_item_collection.py#L88-L118) · [回归断言](https://github.com/volcengine/OpenViking/blob/ed367d762ddb2fed535f58291487a25cf6d68004/tests/server/test_api_item_search.py#L20-L42)。

@@ -336,3 +336,9 @@ Claude-Mem 的工作进程启动时读取 `CLAUDE_MEM_SEARCH_MAX_DISTANCE`。空
 距离上限于 2026-12-01T17:52:42Z 合入。v17.2.0 于 2026-12-02T00:43:18Z 发布，注释标签剥离至 `7cf21292dbd4de396a7d71e8b0ca3daf7623d455`。固定源码观测截至 2026-12-02T16:03:19.714Z。证据等级 `code_inspected`。[合入提交](https://github.com/thedotmack/claude-mem/commit/8722fc8b8ef266fed775bee55df82b949837e749) · [工作进程配置](https://github.com/thedotmack/claude-mem/blob/7cf21292dbd4de396a7d71e8b0ca3daf7623d455/src/services/worker-service.ts#L1379-L1397) · [距离判定](https://github.com/thedotmack/claude-mem/blob/7cf21292dbd4de396a7d71e8b0ca3daf7623d455/src/services/worker/search/types.ts#L42-L53) · [Chroma 候选](https://github.com/thedotmack/claude-mem/blob/7cf21292dbd4de396a7d71e8b0ca3daf7623d455/src/services/worker/search/strategies/ChromaSearchStrategy.ts#L261-L276) · [排序与 FTS5 回退](https://github.com/thedotmack/claude-mem/blob/7cf21292dbd4de396a7d71e8b0ca3daf7623d455/src/services/worker/SearchManager.ts#L590-L655)。
 
 [本轮简报](../reports/briefs/20261202T155708Z-local.md)
+
+## 2026-12-04｜限制同一来源会话的语义注入条数
+
+默认分支已包含本项变化，发行包含关系待核实。Claude-Mem 的 `CLAUDE_MEM_SEMANTIC_INJECT_MAX_PER_SESSION` 默认是 `0`。正整数启用上限。工作进程扩大候选池时仍受全局上限约束，随后按 `memory_session_id` 限制条目，再应用单次请求数量。筛选后可能少于请求数量。实验性的语义注入本身默认关闭。
+
+会话上限于 2026-12-02T17:20:56Z 合入，固定源码观测于 2026-12-03，证据 `code_inspected`。[合入提交](https://github.com/thedotmack/claude-mem/commit/d03b63b9af95e171c05ea535cdd153aeb613829c) · [默认值](https://github.com/thedotmack/claude-mem/blob/d03b63b9af95e171c05ea535cdd153aeb613829c/src/shared/SettingsDefaultsManager.ts#L726-L731) · [注入路径](https://github.com/thedotmack/claude-mem/blob/d03b63b9af95e171c05ea535cdd153aeb613829c/src/services/worker/http/routes/SearchRoutes.ts#L656-L739)。

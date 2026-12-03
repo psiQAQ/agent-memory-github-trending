@@ -56,3 +56,9 @@ Hindsight 知识库检索评测显式请求重排。 这条变化位于 AMB 的 
 ## 2026-12-02｜仓库迁移
 
 GitHub 于 2026-12-01T16:06:17.516Z 通过原登记地址回传规范名称 `hindsightai/agent-memory-benchmark`。稳定仓库 ID 为 1179100197，保留原项目卡入口和历史观测。实际迁移时间未核实。[GitHub 仓库元数据](https://api.github.com/repos/hindsightai/agent-memory-benchmark)
+
+## 2026-12-04｜DolphinBench 的 Hermes + Hindsight 接入
+
+默认分支已包含本项变化，发行包含关系待核实。AMB 先向 Hindsight bank 装载指定角色的历史，再让 Hermes 用 Hindsight 插件在模拟应用中完成任务。评测读取工具调用，部分检查需要模型裁判。入口仅接收 `hermes-hindsight`，执行失败、无输出或测试出错时会明确报错。当前提交提供评测入口，已有对照结果采用不同插件和环境。
+
+DolphinBench 接入于 2026-12-03T11:50:53Z 合入，固定源码观测截至 2026-12-03T16:04:29.274Z，证据 `code_inspected`。[合入提交](https://github.com/hindsightai/agent-memory-benchmark/commit/7ac44ddfbbcafffab39af736cc91b40be33dc17c) · [固定配置和说明](https://github.com/hindsightai/agent-memory-benchmark/blob/7ac44ddfbbcafffab39af736cc91b40be33dc17c/dolphinbench/README.md) · [运行入口](https://github.com/hindsightai/agent-memory-benchmark/blob/7ac44ddfbbcafffab39af736cc91b40be33dc17c/dolphinbench/harness/run.py#L83-L105) · [错误判定](https://github.com/hindsightai/agent-memory-benchmark/blob/7ac44ddfbbcafffab39af736cc91b40be33dc17c/src/memory_bench/modes/dolphinbench.py#L37-L60)。
