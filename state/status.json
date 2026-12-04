@@ -780,7 +780,7 @@
       "completed": 4,
       "due": 4,
       "full_change_ranges_reviewed": false,
-      "note": "元数据、HEAD、完整增量 Release 各 24/24。21 个补充响应支持 4/4 项固定源码审读，一份缺正文的 Contents 通过相同 Git blob 补齐。五个 compare 中两个达到 300 文件上限。两条无 Star 门槛查询共 40 条首页结果，三个候选按搜索描述筛选，无新增准入。"
+      "note": "元数据、HEAD 和完整增量 Release 分别为 24/24。13 条补充响应支持 4/4 项固定源码核对。七项 compare 已取得，Cognee 和 Letta Code 达到 300 文件上限。两条无 Star 门槛查询共 40 条首页结果，三条候选只按搜索元数据筛选，未准入。"
     },
     "releases": {
       "expected": 24,
@@ -791,8 +791,8 @@
       "partial": 0,
       "scope": "incremental_from_previous_success_release_id_or_collection_exhaustion"
     },
-    "semantic_review": "元数据、HEAD、完整增量 Release 各 24/24。21 个补充响应支持 4/4 项固定源码审读，一份缺正文的 Contents 通过相同 Git blob 补齐。五个 compare 中两个达到 300 文件上限。两条无 Star 门槛查询共 40 条首页结果，三个候选按搜索描述筛选，无新增准入。",
-    "source_run_id": "20261203T155733Z-local",
+    "semantic_review": "元数据、HEAD 和完整增量 Release 分别为 24/24。13 条补充响应支持 4/4 项固定源码核对。七项 compare 已取得，Cognee 和 Letta Code 达到 300 文件上限。两条无 Star 门槛查询共 40 条首页结果，三条候选只按搜索元数据筛选，未准入。",
+    "source_run_id": "20261204T171935Z-local",
     "total_observation_pool": 50,
     "tracked": 23,
     "unreviewed_candidates": 26
@@ -1468,10 +1468,10 @@
     "technical_events": 0,
     "unit_tests": 25
   },
-  "last_completed_run_id": "20261203T155733Z-local",
-  "last_successful_collection_at": "2026-12-03T16:00:57.573Z",
-  "last_verified_collection_at": "2026-12-03T16:00:57.573Z",
-  "last_verified_data_commit_sha": "2581c49ee7892a0815df3f1ec3362753db63f537",
+  "last_completed_run_id": "20261204T171935Z-local",
+  "last_successful_collection_at": "2026-12-04T17:21:16.755Z",
+  "last_verified_collection_at": "2026-12-04T17:21:16.755Z",
+  "last_verified_data_commit_sha": "b2de53d1b18fc1c0fd7b8d79e0007b94521a1e61",
   "latest_interactive_run": {
     "data_commit_sha": "4b8c330688dd7815eb945e10710749bba7d5b080",
     "data_readback": "passed",
@@ -1551,8 +1551,8 @@
     }
   },
   "latest_local_run": {
-    "observed_at": "2026-12-03T16:00:57.573Z",
-    "run_id": "20261203T155733Z-local",
+    "observed_at": "2026-12-04T17:21:16.755Z",
+    "run_id": "20261204T171935Z-local",
     "runtime_mode": "local_git",
     "scope": "owner_collection_agent_review",
     "trigger_verification": "unverified"
@@ -1679,7 +1679,7 @@
       "instrumentation_complete": false,
       "unit": "observable_github_connector_invocations"
     },
-    "data_commit_sha": "2581c49ee7892a0815df3f1ec3362753db63f537",
+    "data_commit_sha": "b2de53d1b18fc1c0fd7b8d79e0007b94521a1e61",
     "data_readback": {
       "expected_paths": 9,
       "status": "passed",
@@ -1697,10 +1697,10 @@
       "instrumentation_complete": false,
       "unit": "observable_gh_and_git_network_invocations"
     },
-    "measured_at": "2026-12-03T16:10:31.648Z",
+    "measured_at": "2026-12-04T17:32:19.531Z",
     "measurement_scope": "bootstrap_through_data_readback",
-    "path": "state/run-metrics/2026/12/20261203T155733Z-local.json",
-    "run_id": "20261203T155733Z-local",
+    "path": "state/run-metrics/2026/12/20261204T171935Z-local.json",
+    "run_id": "20261204T171935Z-local",
     "run_type": "interactive",
     "schema_version": "1.0",
     "source_coverage": {
@@ -1721,8 +1721,8 @@
       }
     },
     "trigger_evidence": {
-      "capture_id": "20261203T155733Z-local-owner-handoff",
-      "captured_at": "2026-12-03T15:59:00.510Z",
+      "capture_id": "20261204T171935Z-local-owner-handoff",
+      "captured_at": "2026-12-04T17:19:35.731Z",
       "conflicts": [],
       "identity_presence": {
         "automation_id": false,
@@ -1771,7 +1771,7 @@
     "structured_events_queued": 3,
     "technical_events": 0
   },
-  "latest_snapshot_path": "data/snapshots/2026/12/20261203T155733Z-local.json",
+  "latest_snapshot_path": "data/snapshots/2026/12/20261204T171935Z-local.json",
   "manual_end_to_end_verification": {
     "changed_data_blobs_verified": 3,
     "data_commit_sha": "e356a9c8225e293a411674bd071e9390bdbc1763",
@@ -6386,6 +6386,64 @@
       "reason": "仅首屏。候选按搜索描述初筛，公开实现及依赖未深读。",
       "returned": 20,
       "run_id": "20261203T155733Z-local",
+      "type": "bounded_discovery_followup"
+    },
+    {
+      "full_name": "topoteretes/cognee",
+      "reason": "HEAD 变化较大，文件清单达到 300 条，续审运行时变化。",
+      "repository_id": 679343504,
+      "run_id": "20261204T171935Z-local",
+      "source_url": "https://github.com/topoteretes/cognee/compare/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805...ceca6179974e606842d07c1c8f3d09a676303f78",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "hindsightai/agent-memory-benchmark",
+      "reason": "按代理和评测项拆分展示的评分口径待审读。",
+      "repository_id": 1179100197,
+      "run_id": "20261204T171935Z-local",
+      "source_url": "https://github.com/hindsightai/agent-memory-benchmark/commit/8e44b88173ed4d88868a11f1ae3567b9b9c7747e",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "memorax-ai/memorax-code",
+      "reason": "本批仅取得 compare，运行时与 CI 验收变化待核实。",
+      "repository_id": 1318893208,
+      "run_id": "20261204T171935Z-local",
+      "source_url": "https://github.com/memorax-ai/memorax-code/commit/72c4abf8b9281bbcdda092814df6635b88bbdf84",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "letta-ai/letta-code",
+      "reason": "本轮深读限定在 v0.34.89 的记忆同步提示，其他发布与比较项待审读。",
+      "repository_id": 1082960574,
+      "run_id": "20261204T171935Z-local",
+      "source_url": "https://github.com/letta-ai/letta-code/releases/tag/v0.34.88",
+      "type": "release_followup"
+    },
+    {
+      "full_name": "thedotmack/claude-mem",
+      "reason": "本轮固定确认 v17.2.1 的会话上限；v17.2.2 的其余修复待核。",
+      "repository_id": 1048065319,
+      "run_id": "20261204T171935Z-local",
+      "source_url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.2.2",
+      "type": "release_followup"
+    },
+    {
+      "observed_at": "2026-12-04T17:21:15.091Z",
+      "page": 1,
+      "query": "\"episodic memory\" in:name,description archived:false fork:false",
+      "reason": "按有界搜索预算保留首批 20 条，后续页与候选实现未深读。",
+      "returned": 20,
+      "run_id": "20261204T171935Z-local",
+      "type": "bounded_discovery_followup"
+    },
+    {
+      "observed_at": "2026-12-04T17:21:16.755Z",
+      "page": 1,
+      "query": "\"agentic memory\" in:name,description created:>=2026-11-04 archived:false fork:false",
+      "reason": "按有界搜索预算保留首批 20 条，后续页与候选实现未深读。",
+      "returned": 20,
+      "run_id": "20261204T171935Z-local",
       "type": "bounded_discovery_followup"
     }
   ],
