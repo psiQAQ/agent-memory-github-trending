@@ -342,3 +342,11 @@ Claude-Mem 的工作进程启动时读取 `CLAUDE_MEM_SEARCH_MAX_DISTANCE`。空
 默认分支已包含本项变化，发行包含关系待核实。Claude-Mem 的 `CLAUDE_MEM_SEMANTIC_INJECT_MAX_PER_SESSION` 默认是 `0`。正整数启用上限。工作进程扩大候选池时仍受全局上限约束，随后按 `memory_session_id` 限制条目，再应用单次请求数量。筛选后可能少于请求数量。实验性的语义注入本身默认关闭。
 
 会话上限于 2026-12-02T17:20:56Z 合入，固定源码观测于 2026-12-03，证据 `code_inspected`。[合入提交](https://github.com/thedotmack/claude-mem/commit/d03b63b9af95e171c05ea535cdd153aeb613829c) · [默认值](https://github.com/thedotmack/claude-mem/blob/d03b63b9af95e171c05ea535cdd153aeb613829c/src/shared/SettingsDefaultsManager.ts#L726-L731) · [注入路径](https://github.com/thedotmack/claude-mem/blob/d03b63b9af95e171c05ea535cdd153aeb613829c/src/services/worker/http/routes/SearchRoutes.ts#L656-L739)。
+
+## 2026-12-05｜v17.2.1 包含语义注入的会话上限
+
+Claude-Mem v17.2.1 的发行标签已固定。`CLAUDE_MEM_SEMANTIC_INJECT_MAX_PER_SESSION` 默认是 `0`，设为正整数才按 `memory_session_id` 裁剪已启用的语义注入候选。候选池受全局上限约束，筛选后可能少于请求数量。
+
+的 v17.2.1 于 2026-12-03T18:04:59Z 发布。附注标签对象在 2026-12-04T17:27:33.358Z 确认为提交 `c0a7710afb38b0faba2c97ce81c2b3eaa0751f80`，证据 `code_inspected`。[发行](https://github.com/thedotmack/claude-mem/releases/tag/v17.2.1) · [版本默认值](https://github.com/thedotmack/claude-mem/blob/c0a7710afb38b0faba2c97ce81c2b3eaa0751f80/src/shared/SettingsDefaultsManager.ts#L724-L730) · [版本注入路径](https://github.com/thedotmack/claude-mem/blob/c0a7710afb38b0faba2c97ce81c2b3eaa0751f80/src/services/worker/http/routes/SearchRoutes.ts#L684-L740)。
+
+[本轮简报](../reports/briefs/20261204T171935Z-local.md)

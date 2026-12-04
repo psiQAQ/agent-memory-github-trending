@@ -281,3 +281,11 @@ Letta Code 的同步需要已初始化的 Git 记忆仓库和后端的远程 Mem
 合并于 2026-12-01T20:54:31Z。v0.34.79 于 2026-12-02T06:57:18Z 发布，标签指向 `20ae344846145f5361e9b30d276acded9555b703`。源码观测截至 2026-12-02T16:01:21.004Z。证据等级 `code_inspected`。[合入提交](https://github.com/letta-ai/letta-code/commit/8f41961dc9dc35e2c2585a4cf817cc515c202345) · [回合后入口](https://github.com/letta-ai/letta-code/blob/20ae344846145f5361e9b30d276acded9555b703/src/agent/memory-post-turn-sync.ts#L167-L231) · [同步及工作树合并](https://github.com/letta-ai/letta-code/blob/20ae344846145f5361e9b30d276acded9555b703/src/agent/memory-sync.ts#L330-L479) · [修复结果检查](https://github.com/letta-ai/letta-code/blob/20ae344846145f5361e9b30d276acded9555b703/src/agent/memory-repair.ts#L224-L327)。
 
 [本轮简报](../reports/briefs/20261202T155708Z-local.md)
+
+## 2026-12-05｜v0.34.89 的记忆同步失败提示
+
+Letta Code 针对推送失败或自动修复放弃生成简短提示。它先对 Git 错误文本做凭据脱敏，优先选取远端或认证原因；同一仓库的重复失败状态会去重。同步是否成功仍由原有结果判断。
+
+的 v0.34.89 于 2026-12-04T04:33:39Z 发布，标签于 2026-12-04T17:26:40.949Z 读到提交 `9958d38164fd838f83bdf0af4ff0713626004bf4`，证据 `code_inspected`。[发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.89) · [合入提交](https://github.com/letta-ai/letta-code/commit/d93623d43e07d80423633022af6c0b2d62bad46e) · [通知条件](https://github.com/letta-ai/letta-code/blob/9958d38164fd838f83bdf0af4ff0713626004bf4/src/agent/memory-post-turn-sync.ts#L108-L175) · [错误摘要](https://github.com/letta-ai/letta-code/blob/9958d38164fd838f83bdf0af4ff0713626004bf4/src/agent/memory-sync-summary.ts#L7-L27)。
+
+[本轮简报](../reports/briefs/20261204T171935Z-local.md)

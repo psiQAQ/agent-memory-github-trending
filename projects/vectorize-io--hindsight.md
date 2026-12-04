@@ -278,3 +278,11 @@ Hindsight 在整理批次缩小到单条事实后，将持续遇到的暂时性�
 默认分支已包含本项变化，发行包含关系待核实。Hindsight 的 `update_mode="append"` 要求 `document_id` 和文档原文存储。增量路径核对存量块序号、内容哈希及文档尾部。核对通过时保留前序块，只重切尾块及追加文本。核对失败时走普通重切逻辑。并发冲突会触发重新读取和尝试，达到重试上限后报错。 PostgreSQL 路径在校验时读取旧尾块及其相邻块，文档由存储扩展接管时读取整组。
 
 追加修复于 2026-12-03T14:40:03Z 合入，固定源码观测截至 2026-12-03T16:05:11.972Z，证据 `code_inspected`。[合入提交](https://github.com/hindsightai/hindsight/commit/d8d03e044ce172437dfa99079791947adc7781b4) · [入口检查](https://github.com/hindsightai/hindsight/blob/d8d03e044ce172437dfa99079791947adc7781b4/hindsight-api-slim/hindsight_api/engine/memory_engine.py#L24448-L24468) · [尾块重切](https://github.com/hindsightai/hindsight/blob/d8d03e044ce172437dfa99079791947adc7781b4/hindsight-api-slim/hindsight_api/engine/retain/orchestrator.py#L5088-L5135) · [回退](https://github.com/hindsightai/hindsight/blob/d8d03e044ce172437dfa99079791947adc7781b4/hindsight-api-slim/hindsight_api/engine/retain/orchestrator.py#L4196-L4242) · [并发处理](https://github.com/hindsightai/hindsight/blob/d8d03e044ce172437dfa99079791947adc7781b4/hindsight-api-slim/hindsight_api/engine/memory_engine.py#L8581-L8616)。
+
+## 2026-12-05｜Reflect 提示与调用提供的召回工具一致
+
+Hindsight 将 `include_recall` 同时传给 Reflect 的工具表和提示生成器。关闭该选项时，提示按可用范围指向 observation 或 mental model 检索，工具描述也会去掉要求调用 `recall` 的句子。该修复适用于本次调用不提供原始事实召回的场景。
+
+于 2026-12-04T09:39:38Z 合入，固定源码观测截至 2026-12-04T17:26:31.787Z，证据 `code_inspected`。[提交](https://github.com/hindsightai/hindsight/commit/4b8dfb644c7ec568645fa58878c8b78424276189) · [调用入口](https://github.com/hindsightai/hindsight/blob/4b8dfb644c7ec568645fa58878c8b78424276189/hindsight-api-slim/hindsight_api/engine/reflect/agent.py#L674-L703) · [提示选择](https://github.com/hindsightai/hindsight/blob/4b8dfb644c7ec568645fa58878c8b78424276189/hindsight-api-slim/hindsight_api/engine/reflect/prompts.py#L244-L257) · [工具表](https://github.com/hindsightai/hindsight/blob/4b8dfb644c7ec568645fa58878c8b78424276189/hindsight-api-slim/hindsight_api/engine/reflect/tools_schema.py#L470-L483)。
+
+[本轮简报](../reports/briefs/20261204T171935Z-local.md)

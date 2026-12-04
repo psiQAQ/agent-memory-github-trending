@@ -282,3 +282,11 @@ Compile 保留被拒绝产物的来源引用，并以实际发布结果判定哪
 默认分支已包含本项变化，发行包含关系待核实。OpenViking 的 `search_as_item` 默认关闭，需要列表模式，且与读取正文、返回来源和事件时间衰减选项互斥。VikingDB 路径还要求相应的账号分区集合和账号过滤条件。上游测试代码断言本地索引在 Item 请求时返回 HTTP 501，普通搜索返回 HTTP 200。
 
 Item Search 于 2026-12-03T12:53:01Z 合入，后端限制于同日 13:47:23Z 合入。固定源码观测截至 2026-12-03T16:05:12.935Z，证据 `code_inspected`。[功能提交](https://github.com/volcengine/OpenViking/commit/468f9282e58cd82be01f06036feef6c88dd42205) · [后端限制](https://github.com/volcengine/OpenViking/commit/ed367d762ddb2fed535f58291487a25cf6d68004) · [参数条件](https://github.com/volcengine/OpenViking/blob/ed367d762ddb2fed535f58291487a25cf6d68004/openviking/core/item_search.py#L8-L26) · [集合要求](https://github.com/volcengine/OpenViking/blob/ed367d762ddb2fed535f58291487a25cf6d68004/openviking/storage/vectordb/collection/vikingdb_item_collection.py#L88-L118) · [回归断言](https://github.com/volcengine/OpenViking/blob/ed367d762ddb2fed535f58291487a25cf6d68004/tests/server/test_api_item_search.py#L20-L42)。
+
+## 2026-12-05｜已有会话安装策略时检查自动提交积压
+
+OpenViking 更新会话的 `auto_commit_policy` 后，按消息写入的条件检查旧积压。仍需有待提交内容、超过 token 或消息数阈值，并满足最短提交间隔。显式设为 `null` 会关闭自动提交。调度发现已有任务或遇到异常时跳过此次尝试。
+
+于 2026-12-04T04:28:33Z 合入，固定源码观测截至 2026-12-04T17:27:35.262Z，证据 `code_inspected`。[提交](https://github.com/volcengine/OpenViking/commit/a2f7d3f0f48ae897fcbb2beaca6097cdb2c5703a) · [配置入口](https://github.com/volcengine/OpenViking/blob/a2f7d3f0f48ae897fcbb2beaca6097cdb2c5703a/openviking/server/routers/sessions.py#L443-L476) · [调度路径](https://github.com/volcengine/OpenViking/blob/a2f7d3f0f48ae897fcbb2beaca6097cdb2c5703a/openviking/service/session_service.py#L641-L703) · [触发阈值](https://github.com/volcengine/OpenViking/blob/a2f7d3f0f48ae897fcbb2beaca6097cdb2c5703a/openviking/service/session_service.py#L776-L815)。
+
+[本轮简报](../reports/briefs/20261204T171935Z-local.md)
