@@ -74,3 +74,11 @@ v1.6.11 已发布。未显式配置嵌入、没有可用 LLM API key 且启用�
 合并于 2026-11-28T20:56:50Z，源码和提交观测截至 2026-11-29T16:01:39.881Z，证据等级为 `code_inspected`。
 
 [合并提交](https://github.com/topoteretes/cognee/commit/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805) · [触发与重复版本拒绝](https://github.com/topoteretes/cognee/blob/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/.github/workflows/release_mcp.yml#L23-L25) · [分支与版本检查](https://github.com/topoteretes/cognee/blob/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/.github/workflows/release_mcp.yml#L59-L93) · [上传及标签顺序](https://github.com/topoteretes/cognee/blob/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/.github/workflows/release_mcp.yml#L138-L177) · [上游发布说明](https://github.com/topoteretes/cognee/blob/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/docs/supply_chain_provenance.md#L59-L79) · [本轮简报](../reports/briefs/20261129T155837Z-local.md)
+
+## 2026-12-06｜MCP 固定 Cognee 1.6.12
+
+Cognee MCP 的 `pyproject.toml` 和 `uv.lock` 都固定依赖 Cognee 1.6.12。使用该提交从源码安装的用户受此约束，清单要求 Python 3.10 至 3.13。核心库的 v1.6.12 已发行，包含这次锁定的 MCP 包仍待确认。
+
+**Cognee MCP** 于 2026-12-04T20:21:23Z 合入依赖固定，锁文件正文通过 Git blob 取得，观测截至 2026-12-05T16:01:27.261Z，证据 `code_inspected`。[合入提交](https://github.com/topoteretes/cognee/commit/351fc3274bd7697307e5caec3cd487fdcac62329) · [依赖清单](https://github.com/topoteretes/cognee/blob/351fc3274bd7697307e5caec3cd487fdcac62329/cognee-mcp/pyproject.toml#L1-L19) · [锁文件版本](https://github.com/topoteretes/cognee/blob/351fc3274bd7697307e5caec3cd487fdcac62329/cognee-mcp/uv.lock#L990-L994) · [核心库发行](https://github.com/topoteretes/cognee/releases/tag/v1.6.12)。
+
+[本轮简报](../reports/briefs/20261205T155736Z-local.md)

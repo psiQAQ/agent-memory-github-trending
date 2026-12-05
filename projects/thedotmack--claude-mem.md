@@ -350,3 +350,11 @@ Claude-Mem v17.2.1 的发行标签已固定。`CLAUDE_MEM_SEMANTIC_INJECT_MAX_PE
 的 v17.2.1 于 2026-12-03T18:04:59Z 发布。附注标签对象在 2026-12-04T17:27:33.358Z 确认为提交 `c0a7710afb38b0faba2c97ce81c2b3eaa0751f80`，证据 `code_inspected`。[发行](https://github.com/thedotmack/claude-mem/releases/tag/v17.2.1) · [版本默认值](https://github.com/thedotmack/claude-mem/blob/c0a7710afb38b0faba2c97ce81c2b3eaa0751f80/src/shared/SettingsDefaultsManager.ts#L724-L730) · [版本注入路径](https://github.com/thedotmack/claude-mem/blob/c0a7710afb38b0faba2c97ce81c2b3eaa0751f80/src/services/worker/http/routes/SearchRoutes.ts#L684-L740)。
 
 [本轮简报](../reports/briefs/20261204T171935Z-local.md)
+
+## 2026-12-06｜v17.2.4 手动搜索的近期窗口
+
+Claude-Mem v17.2.4 中，带查询文本的手动相关性搜索在 Chroma 可用时跳过默认近期窗口，较旧记录可以参与排序。提示词自动注入仍沿用配置的近期窗口，默认 90 天，设为 0 时关闭。Chroma 查询失败时，手动搜索回退到 FTS5。
+
+**Claude-Mem** v17.2.4 于 2026-12-04T19:34:44Z 发布。附注标签指向提交 `3717fbc32edd8ec0a3bc54f39ece6de21b0190a5`，固定源码观测截至 2026-12-05T16:02:52.529Z，证据 `code_inspected`。[发行](https://github.com/thedotmack/claude-mem/releases/tag/v17.2.4) · [时间窗修复](https://github.com/thedotmack/claude-mem/commit/5f7c82586a3786777dfb79141a4d7d2491d813ef) · [手动搜索分支](https://github.com/thedotmack/claude-mem/blob/3717fbc32edd8ec0a3bc54f39ece6de21b0190a5/src/services/worker/SearchManager.ts#L576-L615) · [注入入口](https://github.com/thedotmack/claude-mem/blob/3717fbc32edd8ec0a3bc54f39ece6de21b0190a5/src/services/worker/http/routes/SearchRoutes.ts#L702-L720) · [关键词融合](https://github.com/thedotmack/claude-mem/blob/3717fbc32edd8ec0a3bc54f39ece6de21b0190a5/src/services/worker/search/SearchOrchestrator.ts#L175-L198)。
+
+[本轮简报](../reports/briefs/20261205T155736Z-local.md)

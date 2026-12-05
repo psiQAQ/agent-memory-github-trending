@@ -290,3 +290,11 @@ OpenViking 更新会话的 `auto_commit_policy` 后，按消息写入的条件�
 于 2026-12-04T04:28:33Z 合入，固定源码观测截至 2026-12-04T17:27:35.262Z，证据 `code_inspected`。[提交](https://github.com/volcengine/OpenViking/commit/a2f7d3f0f48ae897fcbb2beaca6097cdb2c5703a) · [配置入口](https://github.com/volcengine/OpenViking/blob/a2f7d3f0f48ae897fcbb2beaca6097cdb2c5703a/openviking/server/routers/sessions.py#L443-L476) · [调度路径](https://github.com/volcengine/OpenViking/blob/a2f7d3f0f48ae897fcbb2beaca6097cdb2c5703a/openviking/service/session_service.py#L641-L703) · [触发阈值](https://github.com/volcengine/OpenViking/blob/a2f7d3f0f48ae897fcbb2beaca6097cdb2c5703a/openviking/service/session_service.py#L776-L815)。
 
 [本轮简报](../reports/briefs/20261204T171935Z-local.md)
+
+## 2026-12-06｜React 0.4.0 的每周编译排程参数
+
+`@openviking/react` 0.4.0 从 `/client` 子路径导出 `resolveCompileScheduleWeekday`。宿主调用这个每周编译排程辅助函数时，`null` 或 `undefined` 回到数值 `1`，显式传入的数值原样返回。
+
+**OpenViking React** 的 `react@0.4.0` 于 2026-12-04T23:34:13Z 发布，标签直接指向提交 `2b68740280312dd372c7a4ca1708aca20a8ab658`，固定源码观测截至 2026-12-05T16:01:28.867Z，证据 `code_inspected`。[发行](https://github.com/volcengine/OpenViking/releases/tag/react%400.4.0) · [包入口](https://github.com/volcengine/OpenViking/blob/2b68740280312dd372c7a4ca1708aca20a8ab658/frontend/packages/react/package.json) · [客户端导出](https://github.com/volcengine/OpenViking/blob/2b68740280312dd372c7a4ca1708aca20a8ab658/frontend/packages/react/src/client/index.ts#L1-L2) · [默认值实现](https://github.com/volcengine/OpenViking/blob/2b68740280312dd372c7a4ca1708aca20a8ab658/frontend/packages/react/src/client/compile-schedule.ts#L1-L6)。
+
+[本轮简报](../reports/briefs/20261205T155736Z-local.md)
