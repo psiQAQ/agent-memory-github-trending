@@ -289,3 +289,11 @@ Letta Code 针对推送失败或自动修复放弃生成简短提示。它先对
 的 v0.34.89 于 2026-12-04T04:33:39Z 发布，标签于 2026-12-04T17:26:40.949Z 读到提交 `9958d38164fd838f83bdf0af4ff0713626004bf4`，证据 `code_inspected`。[发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.89) · [合入提交](https://github.com/letta-ai/letta-code/commit/d93623d43e07d80423633022af6c0b2d62bad46e) · [通知条件](https://github.com/letta-ai/letta-code/blob/9958d38164fd838f83bdf0af4ff0713626004bf4/src/agent/memory-post-turn-sync.ts#L108-L175) · [错误摘要](https://github.com/letta-ai/letta-code/blob/9958d38164fd838f83bdf0af4ff0713626004bf4/src/agent/memory-sync-summary.ts#L7-L27)。
 
 [本轮简报](../reports/briefs/20261204T171935Z-local.md)
+
+## 2026-12-07｜v0.34.93 提醒核对记忆内容的时效性
+
+Letta Code v0.34.93 读取 MemFS v2 的子目录文件时，会提示代理核对笔记中的陈旧信息。 成功读取文件时，工具在正文末尾附加核对提醒。目录浏览走独立分支。根级核心记忆已经在上下文中，直接请求会报错。CLI 摘要先移除末尾提醒，再统计正文。 缺失路径仍走原错误和路径建议。
+
+改动于 2026-12-05T22:59:12Z 合入。v0.34.93 于 2026-12-06T09:18:11Z 发布，标签直接指向 `b644248009b968dc7460c0c1065465f5c132bfe8`。固定源码观测截至 2026-12-06T16:03:44.695Z，证据为 `code_inspected`。[发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.93) · [PR](https://github.com/letta-ai/letta-code/pull/6165) · [文件与目录分支](https://github.com/letta-ai/letta-code/blob/b644248009b968dc7460c0c1065465f5c132bfe8/src/tools/impl/memory.ts#L288-L387) · [终端摘要](https://github.com/letta-ai/letta-code/blob/b644248009b968dc7460c0c1065465f5c132bfe8/src/cli/helpers/memory-read-summary.ts#L11-L35)。
+
+[本轮简报](../reports/briefs/20261206T155823Z-local.md)
