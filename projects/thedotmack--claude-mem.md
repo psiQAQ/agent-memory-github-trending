@@ -358,3 +358,11 @@ Claude-Mem v17.2.4 中，带查询文本的手动相关性搜索在 Chroma 可�
 **Claude-Mem** v17.2.4 于 2026-12-04T19:34:44Z 发布。附注标签指向提交 `3717fbc32edd8ec0a3bc54f39ece6de21b0190a5`，固定源码观测截至 2026-12-05T16:02:52.529Z，证据 `code_inspected`。[发行](https://github.com/thedotmack/claude-mem/releases/tag/v17.2.4) · [时间窗修复](https://github.com/thedotmack/claude-mem/commit/5f7c82586a3786777dfb79141a4d7d2491d813ef) · [手动搜索分支](https://github.com/thedotmack/claude-mem/blob/3717fbc32edd8ec0a3bc54f39ece6de21b0190a5/src/services/worker/SearchManager.ts#L576-L615) · [注入入口](https://github.com/thedotmack/claude-mem/blob/3717fbc32edd8ec0a3bc54f39ece6de21b0190a5/src/services/worker/http/routes/SearchRoutes.ts#L702-L720) · [关键词融合](https://github.com/thedotmack/claude-mem/blob/3717fbc32edd8ec0a3bc54f39ece6de21b0190a5/src/services/worker/search/SearchOrchestrator.ts#L175-L198)。
 
 [本轮简报](../reports/briefs/20261205T155736Z-local.md)
+
+## 2026-12-08｜v17.2.5 独立开通 Cloud Sync 月度试用
+
+Claude-Mem 安装器启动设备配对失败时，仅在月度 Cloud Sync 试用分支打开独立注册页，并报告设备尚未连接。浏览器设置中，符合试用条件的页面在 `paid` 状态前提供入口。 安装器仅在遥测获准时随独立入口传递设置流程标识。设备绑定仍需在后续设置中完成。
+
+PR #6869 于 2026-12-07T14:06:40Z 合入。v17.2.5 于 2026-12-07T15:06:10Z 发布，注释标签指向 `a09f84e3015bcf00fcfb190c4c1dbad216f7e082`。固定源码观测截至 2026-12-07T16:03:49.773Z，证据 `code_inspected`。[发行](https://github.com/thedotmack/claude-mem/releases/tag/v17.2.5) · [PR](https://github.com/thedotmack/claude-mem/pull/6869) · [安装器回退](https://github.com/thedotmack/claude-mem/blob/a09f84e3015bcf00fcfb190c4c1dbad216f7e082/src/npx-cli/commands/install.ts#L3343-L3367) · [浏览器入口](https://github.com/thedotmack/claude-mem/blob/a09f84e3015bcf00fcfb190c4c1dbad216f7e082/src/ui/my-work/src/setup/screens/checkout-screen.tsx#L156-L163)
+
+[本轮简报](../reports/briefs/20261207T160001Z-local.md)

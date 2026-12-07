@@ -62,3 +62,11 @@ GitHub 于 2026-12-01T16:06:17.516Z 通过原登记地址回传规范名称 `hin
 默认分支已包含本项变化，发行包含关系待核实。AMB 先向 Hindsight bank 装载指定角色的历史，再让 Hermes 用 Hindsight 插件在模拟应用中完成任务。评测读取工具调用，部分检查需要模型裁判。入口仅接收 `hermes-hindsight`，执行失败、无输出或测试出错时会明确报错。当前提交提供评测入口，已有对照结果采用不同插件和环境。
 
 DolphinBench 接入于 2026-12-03T11:50:53Z 合入，固定源码观测截至 2026-12-03T16:04:29.274Z，证据 `code_inspected`。[合入提交](https://github.com/hindsightai/agent-memory-benchmark/commit/7ac44ddfbbcafffab39af736cc91b40be33dc17c) · [固定配置和说明](https://github.com/hindsightai/agent-memory-benchmark/blob/7ac44ddfbbcafffab39af736cc91b40be33dc17c/dolphinbench/README.md) · [运行入口](https://github.com/hindsightai/agent-memory-benchmark/blob/7ac44ddfbbcafffab39af736cc91b40be33dc17c/dolphinbench/harness/run.py#L83-L105) · [错误判定](https://github.com/hindsightai/agent-memory-benchmark/blob/7ac44ddfbbcafffab39af736cc91b40be33dc17c/src/memory_bench/modes/dolphinbench.py#L37-L60)。
+
+## 2026-12-08｜CL-Bench 与 TriageBench 的 Hermes 记忆对照
+
+CL-Bench 的 Hermes 对照可选无记忆、原始会话日志、内置记忆及 Hindsight 的上下文注入或混合模式。默认模型为 `gpt-6-luna`，推理档位为 `high`。混合组允许覆盖插件参数和提示词。TriageBench 用独立的工单序列，并在每张工单评分后反馈正确处理方式。比较结果时应固定模型、组别、提示词和数据集。 CL-Bench 执行失败且重试耗尽时会报错，避免将无输出的运行计为零分。本轮审读未复核评测得分。
+
+默认分支提交 `86023a61c12023fcb11abc8ffb86911e7bfa0ded` 及其固定源码于 2026-12-07T16:03:51.809Z 前观测到，证据 `code_inspected`。当轮完整增量查询未观察到 GitHub Release。[默认分支提交](https://github.com/hindsightai/agent-memory-benchmark/commit/86023a61c12023fcb11abc8ffb86911e7bfa0ded) · [CL-Bench 配置映射](https://github.com/hindsightai/agent-memory-benchmark/blob/86023a61c12023fcb11abc8ffb86911e7bfa0ded/src/memory_bench/modes/clbench.py#L28-L85) · [Hermes 对照配置](https://github.com/hindsightai/agent-memory-benchmark/blob/86023a61c12023fcb11abc8ffb86911e7bfa0ded/clbench/systems/_amb/hermes.py#L512-L579) · [TriageBench 评分与反馈](https://github.com/hindsightai/agent-memory-benchmark/blob/86023a61c12023fcb11abc8ffb86911e7bfa0ded/src/memory_bench/modes/triage.py#L1-L35)
+
+[本轮简报](../reports/briefs/20261207T160001Z-local.md)

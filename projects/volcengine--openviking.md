@@ -298,3 +298,11 @@ OpenViking 更新会话的 `auto_commit_policy` 后，按消息写入的条件�
 **OpenViking React** 的 `react@0.4.0` 于 2026-12-04T23:34:13Z 发布，标签直接指向提交 `2b68740280312dd372c7a4ca1708aca20a8ab658`，固定源码观测截至 2026-12-05T16:01:28.867Z，证据 `code_inspected`。[发行](https://github.com/volcengine/OpenViking/releases/tag/react%400.4.0) · [包入口](https://github.com/volcengine/OpenViking/blob/2b68740280312dd372c7a4ca1708aca20a8ab658/frontend/packages/react/package.json) · [客户端导出](https://github.com/volcengine/OpenViking/blob/2b68740280312dd372c7a4ca1708aca20a8ab658/frontend/packages/react/src/client/index.ts#L1-L2) · [默认值实现](https://github.com/volcengine/OpenViking/blob/2b68740280312dd372c7a4ca1708aca20a8ab658/frontend/packages/react/src/client/compile-schedule.ts#L1-L6)。
 
 [本轮简报](../reports/briefs/20261205T155736Z-local.md)
+
+## 2026-12-08｜OVPack 流式传输和多文件分片
+
+OpenViking v0.5.8 支持将大型 OVPack 导出和备份分片，导入和恢复可读取完整的分片目录。 单文件打包超过服务端上限时会拒绝。传入 `--max-part-size` 可生成 `manifest.json` 和分片，超过分片阈值的单个业务文件会独占一片。备份按文件在线读取，要求同一时点一致性的部署应在备份窗口暂停写入。 全量备份包由 `restore` 恢复。[官方指南](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/docs/zh/guides/09-ovpack.md#L134-L157)
+
+PR #8816 于 2026-12-03T07:50:26Z 合入。v0.5.8 于 2026-12-07T06:03:13Z 发布，标签直接指向 `f3c0d54902086a38d07e45b0aec04404026c65e4`。对应 CLI 和服务端源码观测截至 2026-12-07T16:03:45.324Z，证据 `code_inspected`。[发行](https://github.com/volcengine/OpenViking/releases/tag/v0.5.8) · [PR](https://github.com/volcengine/OpenViking/pull/8816) · [CLI 入口](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/crates/ov_cli/src/commands/pack.rs#L17-L119) · [服务端输入与下载](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/openviking/server/routers/pack.py#L235-L389) · [分片与恢复指南](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/docs/zh/guides/09-ovpack.md#L134-L157)
+
+[本轮简报](../reports/briefs/20261207T160001Z-local.md)
