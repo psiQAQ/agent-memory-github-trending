@@ -306,3 +306,9 @@ OpenViking v0.5.8 支持将大型 OVPack 导出和备份分片，导入和恢复
 PR #8816 于 2026-12-03T07:50:26Z 合入。v0.5.8 于 2026-12-07T06:03:13Z 发布，标签直接指向 `f3c0d54902086a38d07e45b0aec04404026c65e4`。对应 CLI 和服务端源码观测截至 2026-12-07T16:03:45.324Z，证据 `code_inspected`。[发行](https://github.com/volcengine/OpenViking/releases/tag/v0.5.8) · [PR](https://github.com/volcengine/OpenViking/pull/8816) · [CLI 入口](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/crates/ov_cli/src/commands/pack.rs#L17-L119) · [服务端输入与下载](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/openviking/server/routers/pack.py#L235-L389) · [分片与恢复指南](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/docs/zh/guides/09-ovpack.md#L134-L157)
 
 [本轮简报](../reports/briefs/20261207T160001Z-local.md)
+
+## 2026-12-09 · OVPack 覆盖恢复
+
+单文件和分卷导入或恢复会先检查包完整性和向量兼容性，再按冲突策略处理。默认 `fail`，需显式选择 `overwrite`。在该分支中，替换可跳过内容相同的文件，清理已替换范围内包里没有的旧路径。写入中断可能同时影响文件和索引，需从同一包重新发起覆盖。向已有账户恢复整包时需要 ROOT 或 ADMIN。
+
+- OpenViking · `code_inspected` · 合入 2026-12-08 09:53:38 UTC，源码观测 2026-12-08 16:09:03 至 16:09:58 UTC。 [路由](https://github.com/volcengine/OpenViking/blob/c603ed3a424dd3c8ec19593368b1f3e7d629618b/openviking/server/routers/pack.py) · [冲突默认值](https://github.com/volcengine/OpenViking/blob/c603ed3a424dd3c8ec19593368b1f3e7d629618b/openviking/storage/ovpack/format.py#L187) · [覆盖实现](https://github.com/volcengine/OpenViking/blob/c603ed3a424dd3c8ec19593368b1f3e7d629618b/openviking/storage/ovpack/overwrite.py#L221) · [恢复指南](https://github.com/volcengine/OpenViking/blob/c603ed3a424dd3c8ec19593368b1f3e7d629618b/docs/zh/guides/09-ovpack.md#L351)

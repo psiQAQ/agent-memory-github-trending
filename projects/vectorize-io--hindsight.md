@@ -286,3 +286,9 @@ Hindsight 将 `include_recall` 同时传给 Reflect 的工具表和提示生成�
 于 2026-12-04T09:39:38Z 合入，固定源码观测截至 2026-12-04T17:26:31.787Z，证据 `code_inspected`。[提交](https://github.com/hindsightai/hindsight/commit/4b8dfb644c7ec568645fa58878c8b78424276189) · [调用入口](https://github.com/hindsightai/hindsight/blob/4b8dfb644c7ec568645fa58878c8b78424276189/hindsight-api-slim/hindsight_api/engine/reflect/agent.py#L674-L703) · [提示选择](https://github.com/hindsightai/hindsight/blob/4b8dfb644c7ec568645fa58878c8b78424276189/hindsight-api-slim/hindsight_api/engine/reflect/prompts.py#L244-L257) · [工具表](https://github.com/hindsightai/hindsight/blob/4b8dfb644c7ec568645fa58878c8b78424276189/hindsight-api-slim/hindsight_api/engine/reflect/tools_schema.py#L470-L483)。
 
 [本轮简报](../reports/briefs/20261204T171935Z-local.md)
+
+## 2026-12-09 · 时间窗召回
+
+PostgreSQL 的时序召回在查询得到时间窗且该分支启用时计算这一分数。窗内任意时刻得 1 分，窗外从最近边界线性衰减，到半个窗长降至 0。无日期的种子和邻居分别保留 0.5 和 0.3 的回退分，邻居最终时序分还会考虑传播分。
+
+- Hindsight · `code_inspected` · 合入 2026-12-08 10:42:54 UTC，源码观测 2026-12-08 16:08:16 至 16:10:43 UTC。 [调用入口](https://github.com/hindsightai/hindsight/blob/3685ffa086bd806a5ca9423961a6db782da72707/hindsight-api-slim/hindsight_api/engine/memory_engine.py#L10486) · [距离函数](https://github.com/hindsightai/hindsight/blob/3685ffa086bd806a5ca9423961a6db782da72707/hindsight-api-slim/hindsight_api/engine/memories/pg/recall.py#L330) · [回归用例](https://github.com/hindsightai/hindsight/blob/3685ffa086bd806a5ca9423961a6db782da72707/hindsight-api-slim/tests/test_temporal_window_proximity.py)

@@ -1,53 +1,50 @@
-# Agent Memory 简报｜2026-12-08
+# Agent Memory 简报｜2026-12-09
 
-OpenViking v0.5.8 支持将大型 OVPack 导出和备份分片，导入和恢复可读取完整的分片目录。
-Claude-Mem v17.2.5 给 Cloud Sync 月度试用增加了独立开通入口。Hindsight 的 AMB 增加了可单独选择的记忆对照配置。
-迁移 OpenViking 数据前，保留清单和全部分片，并用目标版本做一次隔离恢复。
+OpenViking 合入了 OVPack 覆盖恢复修复。写入开始后若中断，目标可能只恢复了一部分，可以用原包重跑。
+Hindsight 调整了时间窗召回的评分。Claude-Mem v17.2.6 在 OpenCode V2 压缩完成后提醒保存工作状态。
+覆盖重要 OpenViking 数据前先备份目标，恢复后等索引任务完成再恢复业务写入。
 
 ## 已确认合并/发布的变更
 
 | 项目 | 变化 | 状态 | 影响与行动 |
 | --- | --- | --- | --- |
-| [OpenViking](https://github.com/volcengine/OpenViking/releases/tag/v0.5.8) | OVPack 支持流式传输和多文件分片 | 已发布 v0.5.8 | 大包迁移时保留清单和全部分片。全量备份用 restore 恢复。 |
-| [Claude-Mem](https://github.com/thedotmack/claude-mem/releases/tag/v17.2.5) | Cloud Sync 月度试用可先于设备绑定开通 | 已发布 v17.2.5 | 安装时无法连接设备的试用用户可在浏览器开通，随后返回设置连接。 |
-| [Hindsight AMB](https://github.com/hindsightai/agent-memory-benchmark/commit/86023a61c12023fcb11abc8ffb86911e7bfa0ded) | CL-Bench 和 TriageBench 增加可查阅的 Hermes 记忆对照 | 已合并，发行待核实 | 阅读评测结果时核对模型、组别、提示词和数据集。 |
+| [OpenViking](https://github.com/volcengine/OpenViking/commit/c603ed3a424dd3c8ec19593368b1f3e7d629618b) | OVPack 校验后再覆盖，写入中断可用原包重跑 | 已合并，发行待核实 | 已有数据的目标在覆盖前需要独立备份。恢复后确认索引任务也已成功。 |
+| [Hindsight](https://github.com/hindsightai/hindsight/commit/3685ffa086bd806a5ca9423961a6db782da72707) | 按事实日期到时间窗的距离计算时序分 | 已合并，发行待核实 | 日期事实与当天的其他事实获得相同的时间匹配分。升级后可用相同的日期查询检查排序。 |
+| [Claude-Mem](https://github.com/thedotmack/claude-mem/releases/tag/v17.2.6) | OpenCode V2 压缩完成后提醒保存工作状态 | 已发布 v17.2.6 | 依赖工作状态连续性的用户可检查下一次请求里写工具是否成功。 |
 
-单文件打包超过服务端上限时会拒绝。传入 `--max-part-size` 可生成 `manifest.json` 和分片，超过分片阈值的单个业务文件会独占一片。备份按文件在线读取，要求同一时点一致性的部署应在备份窗口暂停写入。
+单文件和分卷导入或恢复会先检查包完整性和向量兼容性，再按冲突策略处理。默认 `fail`，需显式选择 `overwrite`。在该分支中，替换可跳过内容相同的文件，清理已替换范围内包里没有的旧路径。写入中断可能同时影响文件和索引，需从同一包重新发起覆盖。向已有账户恢复整包时需要 ROOT 或 ADMIN。
 
-Claude-Mem 安装器启动设备配对失败时，仅在月度 Cloud Sync 试用分支打开独立注册页，并报告设备尚未连接。浏览器设置中，符合试用条件的页面在 `paid` 状态前提供入口。
+PostgreSQL 的时序召回在查询得到时间窗且该分支启用时计算这一分数。窗内任意时刻得 1 分，窗外从最近边界线性衰减，到半个窗长降至 0。无日期的种子和邻居分别保留 0.5 和 0.3 的回退分，邻居最终时序分还会考虑传播分。
 
-CL-Bench 的 Hermes 对照可选无记忆、原始会话日志、内置记忆及 Hindsight 的上下文注入或混合模式。默认模型为 `gpt-6-luna`，推理档位为 `high`。混合组允许覆盖插件参数和提示词。TriageBench 用独立的工单序列，并在每张工单评分后反馈正确处理方式。比较结果时应固定模型、组别、提示词和数据集。
+OpenCode V2 插件收到成功压缩事件后，在后续请求的上下文中提醒调用 `work_state_write`。`CLAUDE_MEM_WORK_STATE_ENABLED` 默认开启。一次压缩最多给两次提醒，观察到写工具返回非错误时清除待提醒状态。工作状态仍取决于后续工具执行；压缩期间只生成摘要。
 
 ## Star 变化
 
-观测时刻为 UTC，表中列出本轮审读的三个仓库。相邻区间约 24.026 至 24.027 小时，7 日实际跨度约 6.9992 日，30 日实际跨度约 29.9904 至 29.9906 日。
+观测时刻均为 UTC。相邻两次观测相距约 24.07 小时，7 日基线的实际跨度约 167.99 小时，30 日基线约 719.78 小时。表中只列本轮审读的项目。
 
 | 项目 | 前次观测 | 本次观测 | 本次 Stars | 相邻净变化 | 7 日基线及净变化 | 30 日基线及净变化 |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| OpenViking | 12-06 15:59:34 | 12-07 16:01:09 | 43,315 | +49 | 11-30 16:02:21，+255 | 11-07 16:14:58，+1,575 |
-| Claude-Mem | 12-06 15:59:05 | 12-07 16:00:38 | 122,108 | +144 | 11-30 16:01:50，+1,300 | 11-07 16:14:12，+7,788 |
-| Hindsight AMB | 12-06 15:59:37 | 12-07 16:01:12 | 174 | 0 | 11-30 16:02:25，+1 | 11-07 16:15:06，+9 |
+| OpenViking | 12-07 16:01:09 | 12-08 16:05:21 | 43,382 | +67 | 12-01 16:06:13，+280 | 11-08 16:18:28，+1,591 |
+| Hindsight | 12-07 16:00:50 | 12-08 16:05:02 | 66,767 | +1,422 | 12-01 16:05:49，+2,335 | 11-08 16:18:02，+6,909 |
+| Claude-Mem | 12-07 16:00:38 | 12-08 16:04:50 | 122,220 | +112 | 12-01 16:05:35，+1,132 | 11-08 16:17:49，+7,466 |
 
 ## 新候选线索对比
 
 | 线索 | 搜索描述所列方向 | 许可证（搜索元数据） | 待核实 |
 | --- | --- | --- | --- |
-| [dream-skill](https://github.com/timoncool/dream-skill) | Claude Code 记忆整理，可先只读检查 | MIT | 何时进入自动写入，快照支持的回滚范围 |
-| [Xermes](https://github.com/jordanmrash/Xermes) | Hermes 记忆整理提案及 SQLite 记忆图 | MIT | 证据检查及提案应用如何衔接 |
-| [Dhakira](https://github.com/noah-hayes-dev/dhakira) | 面向 LLM Agent 的阿拉伯语记忆评测 | MIT | 评测样本、评分及检查器 |
-| [LongMemOS benchmarks](https://github.com/LongmemOS/longmemos-benchmarks) | 汇总公开长期记忆评测的逐题验证材料 | 未核实 | 数据集拆分、材料可读性与授权 |
-| [memory-bench](https://github.com/XnneHangLab/memory-bench) | 面向长期数字陪伴的记忆评测设计 | 未核实 | 公开数据、基线及评分实现 |
-| [LF3551 benchmark](https://github.com/LF3551/agent-memory-benchmark) | 比较 FTS5、pgvector 和混合时序检索 | 未核实 | 测试事件构造及各后端比较条件 |
+| [Agent Memory Benchmarks](https://github.com/RonsenbergVI/agent-memory-benchmarks) | 开放的 Agent 记忆评测及参考 | MIT | 数据、评分实现及可复现配置 |
+| [Alexein Agent Memory Bench](https://github.com/Alexein-AI/agent-memory-bench-alexein) | 公开答卷和评测运行入口，声明使用 NVIDIA 的评分工具 | MIT | 评分器版本、数据边界及 API 依赖 |
+| [AgenticMemoryBenchmarkLab](https://github.com/nacmonad/AgenticMemoryBenchmarkLab) | 面向编码 Agent 的 Pi 与 LongMemEval-V2 评测 | MIT | 比较组、模型配置及费用约束 |
+| [Group Chat Memory Benchmark](https://github.com/agentmsgr/group-chat-memory-benchmark) | 一人和多个 Agent 的群聊记忆评测 | MIT | 数据划分、评分规则及榜单可复核性 |
+| [琅嬛分层记忆](https://github.com/tanbopiao/langhuan-memory) | 工作窗、会话史、语义摘要与检索四层会话记忆，描述称无第三方依赖 | MIT | 持久化、摘要生成及检索实际依赖 |
 
-元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两项无 Star 门槛的查询只取第一页，分别返回 19 和 20 条。六条候选按描述初筛，登记池共 50 项。三项变化经过固定源码审读，上游代码与评测均未运行。
+元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询分别返回 20 条和 4 条，前一条只查了第一页。五条候选按描述初筛，登记池共 50 项。源码审读未运行上游程序或评测，Star 变化只记录关注度。
 
 <details markdown="1"><summary>证据与时间</summary>
 
-批次 `20261207T160001Z-local`，来源观测截至 2026-12-07T16:01:42.196Z。
-
-- **OpenViking**。PR #8816 于 2026-12-03T07:50:26Z 合入。v0.5.8 于 2026-12-07T06:03:13Z 发布，标签直接指向 `f3c0d54902086a38d07e45b0aec04404026c65e4`。对应 CLI 和服务端源码观测截至 2026-12-07T16:03:45.324Z，证据 `code_inspected`。[发行](https://github.com/volcengine/OpenViking/releases/tag/v0.5.8) · [PR](https://github.com/volcengine/OpenViking/pull/8816) · [CLI 入口](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/crates/ov_cli/src/commands/pack.rs#L17-L119) · [服务端输入与下载](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/openviking/server/routers/pack.py#L235-L389) · [分片与恢复指南](https://github.com/volcengine/OpenViking/blob/f3c0d54902086a38d07e45b0aec04404026c65e4/docs/zh/guides/09-ovpack.md#L134-L157)
-- **Claude-Mem**。PR #6869 于 2026-12-07T14:06:40Z 合入。v17.2.5 于 2026-12-07T15:06:10Z 发布，注释标签指向 `a09f84e3015bcf00fcfb190c4c1dbad216f7e082`。固定源码观测截至 2026-12-07T16:03:49.773Z，证据 `code_inspected`。[发行](https://github.com/thedotmack/claude-mem/releases/tag/v17.2.5) · [PR](https://github.com/thedotmack/claude-mem/pull/6869) · [安装器回退](https://github.com/thedotmack/claude-mem/blob/a09f84e3015bcf00fcfb190c4c1dbad216f7e082/src/npx-cli/commands/install.ts#L3343-L3367) · [浏览器入口](https://github.com/thedotmack/claude-mem/blob/a09f84e3015bcf00fcfb190c4c1dbad216f7e082/src/ui/my-work/src/setup/screens/checkout-screen.tsx#L156-L163)
-- **Hindsight AMB**。默认分支提交 `86023a61c12023fcb11abc8ffb86911e7bfa0ded` 及其固定源码于 2026-12-07T16:03:51.809Z 前观测到，证据 `code_inspected`。当轮完整增量查询未观察到 GitHub Release。[默认分支提交](https://github.com/hindsightai/agent-memory-benchmark/commit/86023a61c12023fcb11abc8ffb86911e7bfa0ded) · [CL-Bench 配置映射](https://github.com/hindsightai/agent-memory-benchmark/blob/86023a61c12023fcb11abc8ffb86911e7bfa0ded/src/memory_bench/modes/clbench.py#L28-L85) · [Hermes 对照配置](https://github.com/hindsightai/agent-memory-benchmark/blob/86023a61c12023fcb11abc8ffb86911e7bfa0ded/clbench/systems/_amb/hermes.py#L512-L579) · [TriageBench 评分与反馈](https://github.com/hindsightai/agent-memory-benchmark/blob/86023a61c12023fcb11abc8ffb86911e7bfa0ded/src/memory_bench/modes/triage.py#L1-L35)
-- 本轮取得五个变动 HEAD 的比较。Letta Code 的后台容量范围变更、TencentDB Agent Memory 的中文说明更新，以及 OpenViking v0.5.8 的其他改动均留待审读。
+- 批次 `20261208T160411Z-local`，观测截止 2026-12-08 16:05:54.094 UTC。 [本轮快照](../data/snapshots/2026/12/20261208T160411Z-local.json)
+- OpenViking · `code_inspected` · 合入 2026-12-08 09:53:38 UTC，源码观测 2026-12-08 16:09:03 至 16:09:58 UTC。 [路由](https://github.com/volcengine/OpenViking/blob/c603ed3a424dd3c8ec19593368b1f3e7d629618b/openviking/server/routers/pack.py) · [冲突默认值](https://github.com/volcengine/OpenViking/blob/c603ed3a424dd3c8ec19593368b1f3e7d629618b/openviking/storage/ovpack/format.py#L187) · [覆盖实现](https://github.com/volcengine/OpenViking/blob/c603ed3a424dd3c8ec19593368b1f3e7d629618b/openviking/storage/ovpack/overwrite.py#L221) · [恢复指南](https://github.com/volcengine/OpenViking/blob/c603ed3a424dd3c8ec19593368b1f3e7d629618b/docs/zh/guides/09-ovpack.md#L351)
+- Hindsight · `code_inspected` · 合入 2026-12-08 10:42:54 UTC，源码观测 2026-12-08 16:08:16 至 16:10:43 UTC。 [调用入口](https://github.com/hindsightai/hindsight/blob/3685ffa086bd806a5ca9423961a6db782da72707/hindsight-api-slim/hindsight_api/engine/memory_engine.py#L10486) · [距离函数](https://github.com/hindsightai/hindsight/blob/3685ffa086bd806a5ca9423961a6db782da72707/hindsight-api-slim/hindsight_api/engine/memories/pg/recall.py#L330) · [回归用例](https://github.com/hindsightai/hindsight/blob/3685ffa086bd806a5ca9423961a6db782da72707/hindsight-api-slim/tests/test_temporal_window_proximity.py)
+- Claude-Mem · `code_inspected` · 发布 2026-12-07 19:10:42 UTC，剥离发行 tag 并读取固定源码于 2026-12-08 16:09:07 至 16:10:01 UTC。 [事件与提醒入口](https://github.com/thedotmack/claude-mem/blob/e84edc8b6a02eefe1faf6d7323d117b4bea5b62a/src/integrations/opencode-plugin/v2.ts) · [提醒次数](https://github.com/thedotmack/claude-mem/blob/e84edc8b6a02eefe1faf6d7323d117b4bea5b62a/src/integrations/opencode-plugin/compaction-save.ts) · [开关](https://github.com/thedotmack/claude-mem/blob/e84edc8b6a02eefe1faf6d7323d117b4bea5b62a/src/shared/work-state-setting.ts)
 
 </details>

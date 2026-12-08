@@ -366,3 +366,9 @@ Claude-Mem 安装器启动设备配对失败时，仅在月度 Cloud Sync 试用
 PR #6869 于 2026-12-07T14:06:40Z 合入。v17.2.5 于 2026-12-07T15:06:10Z 发布，注释标签指向 `a09f84e3015bcf00fcfb190c4c1dbad216f7e082`。固定源码观测截至 2026-12-07T16:03:49.773Z，证据 `code_inspected`。[发行](https://github.com/thedotmack/claude-mem/releases/tag/v17.2.5) · [PR](https://github.com/thedotmack/claude-mem/pull/6869) · [安装器回退](https://github.com/thedotmack/claude-mem/blob/a09f84e3015bcf00fcfb190c4c1dbad216f7e082/src/npx-cli/commands/install.ts#L3343-L3367) · [浏览器入口](https://github.com/thedotmack/claude-mem/blob/a09f84e3015bcf00fcfb190c4c1dbad216f7e082/src/ui/my-work/src/setup/screens/checkout-screen.tsx#L156-L163)
 
 [本轮简报](../reports/briefs/20261207T160001Z-local.md)
+
+## 2026-12-09 · OpenCode V2 压缩后的工作状态提醒
+
+OpenCode V2 插件收到成功压缩事件后，在后续请求的上下文中提醒调用 `work_state_write`。`CLAUDE_MEM_WORK_STATE_ENABLED` 默认开启。一次压缩最多给两次提醒，观察到写工具返回非错误时清除待提醒状态。工作状态仍取决于后续工具执行；压缩期间只生成摘要。
+
+- Claude-Mem · `code_inspected` · 发布 2026-12-07 19:10:42 UTC，剥离发行 tag 并读取固定源码于 2026-12-08 16:09:07 至 16:10:01 UTC。 [事件与提醒入口](https://github.com/thedotmack/claude-mem/blob/e84edc8b6a02eefe1faf6d7323d117b4bea5b62a/src/integrations/opencode-plugin/v2.ts) · [提醒次数](https://github.com/thedotmack/claude-mem/blob/e84edc8b6a02eefe1faf6d7323d117b4bea5b62a/src/integrations/opencode-plugin/compaction-save.ts) · [开关](https://github.com/thedotmack/claude-mem/blob/e84edc8b6a02eefe1faf6d7323d117b4bea5b62a/src/shared/work-state-setting.ts)
