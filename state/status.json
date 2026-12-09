@@ -765,7 +765,7 @@
       "pages": 2,
       "pagination_complete": false,
       "queries": 2,
-      "returned": 24
+      "returned": 39
     },
     "head": {
       "expected": 24,
@@ -780,7 +780,7 @@
       "completed": 3,
       "due": 3,
       "full_change_ranges_reviewed": false,
-      "note": "三项固定源码审读。两条无 Star 门槛查询取第一页，返回 20 与 4 条。五条候选按搜索描述初筛，八个变动 HEAD 取得比较。"
+      "note": "元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询分别返回 19 条和 20 条，新项目查询只读取第一页。六条线索按搜索元数据初筛，登记池保持 50 项。技术结论来自三项固定源码审读，运行效果尚未独立复现。 七个变动 HEAD 已获取有界比较，待审变化已列入待办。"
     },
     "releases": {
       "expected": 24,
@@ -791,8 +791,8 @@
       "partial": 0,
       "scope": "incremental_from_previous_success_release_id_or_collection_exhaustion"
     },
-    "semantic_review": "三项固定源码审读。两条无 Star 门槛查询取第一页，返回 20 与 4 条。五条候选按搜索描述初筛，八个变动 HEAD 取得比较。",
-    "source_run_id": "20261208T160411Z-local",
+    "semantic_review": "元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询分别返回 19 条和 20 条，新项目查询只读取第一页。六条线索按搜索元数据初筛，登记池保持 50 项。技术结论来自三项固定源码审读，运行效果尚未独立复现。 七个变动 HEAD 已获取有界比较，待审变化已列入待办。",
+    "source_run_id": "20261209T155846Z-local",
     "total_observation_pool": 50,
     "tracked": 23,
     "unreviewed_candidates": 26
@@ -1468,10 +1468,10 @@
     "technical_events": 0,
     "unit_tests": 25
   },
-  "last_completed_run_id": "20261208T160411Z-local",
-  "last_successful_collection_at": "2026-12-08T16:05:54.094Z",
-  "last_verified_collection_at": "2026-12-08T16:05:54.094Z",
-  "last_verified_data_commit_sha": "174f3a4970934d9adc37d595d31dcbb831f67735",
+  "last_completed_run_id": "20261209T155846Z-local",
+  "last_successful_collection_at": "2026-12-09T16:00:41.832Z",
+  "last_verified_collection_at": "2026-12-09T16:00:41.832Z",
+  "last_verified_data_commit_sha": "71c65447e81e6143c4eb08ff26453a862430f0f8",
   "latest_interactive_run": {
     "data_commit_sha": "4b8c330688dd7815eb945e10710749bba7d5b080",
     "data_readback": "passed",
@@ -1551,8 +1551,8 @@
     }
   },
   "latest_local_run": {
-    "observed_at": "2026-12-08T16:05:54.094Z",
-    "run_id": "20261208T160411Z-local",
+    "observed_at": "2026-12-09T16:00:41.832Z",
+    "run_id": "20261209T155846Z-local",
     "runtime_mode": "local_git",
     "scope": "owner_collection_agent_review",
     "trigger_verification": "unverified"
@@ -1679,7 +1679,7 @@
       "instrumentation_complete": false,
       "unit": "observable_github_connector_invocations"
     },
-    "data_commit_sha": "174f3a4970934d9adc37d595d31dcbb831f67735",
+    "data_commit_sha": "71c65447e81e6143c4eb08ff26453a862430f0f8",
     "data_readback": {
       "expected_paths": 8,
       "status": "passed",
@@ -1697,10 +1697,10 @@
       "instrumentation_complete": false,
       "unit": "observable_gh_and_git_network_invocations"
     },
-    "measured_at": "2026-12-08T16:13:36.863Z",
+    "measured_at": "2026-12-09T16:07:45.666Z",
     "measurement_scope": "bootstrap_through_data_readback",
-    "path": "state/run-metrics/2026/12/20261208T160411Z-local.json",
-    "run_id": "20261208T160411Z-local",
+    "path": "state/run-metrics/2026/12/20261209T155846Z-local.json",
+    "run_id": "20261209T155846Z-local",
     "run_type": "interactive",
     "schema_version": "1.0",
     "source_coverage": {
@@ -1721,8 +1721,8 @@
       }
     },
     "trigger_evidence": {
-      "capture_id": "20261208T160411Z-local-owner-handoff",
-      "captured_at": "2026-12-08T16:04:11.973Z",
+      "capture_id": "20261209T155846Z-local-owner-handoff",
+      "captured_at": "2026-12-09T15:58:46.259Z",
       "conflicts": [],
       "identity_presence": {
         "automation_id": false,
@@ -1771,7 +1771,7 @@
     "structured_events_queued": 3,
     "technical_events": 0
   },
-  "latest_snapshot_path": "data/snapshots/2026/12/20261208T160411Z-local.json",
+  "latest_snapshot_path": "data/snapshots/2026/12/20261209T155846Z-local.json",
   "manual_end_to_end_verification": {
     "changed_data_blobs_verified": 3,
     "data_commit_sha": "e356a9c8225e293a411674bd071e9390bdbc1763",
@@ -6644,6 +6644,63 @@
       "returned": 20,
       "run_id": "20261208T160411Z-local",
       "type": "bounded_discovery_followup"
+    },
+    {
+      "full_name": "getzep/graphiti",
+      "reason": "已见 1.0.0rc1 合入提交，待核对发行渠道、迁移影响和已确认版本。",
+      "repository_id": 840056306,
+      "run_id": "20261209T155846Z-local",
+      "source_url": "https://github.com/getzep/graphiti/commit/73499b82056de97cb3359e1bd84c98696c7ef39b",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "thedotmack/claude-mem",
+      "reason": "待核实 OpenCode 工作状态恢复的触发条件，以及与 v17.3.1 的包含关系。",
+      "repository_id": 1048065319,
+      "run_id": "20261209T155846Z-local",
+      "source_url": "https://github.com/thedotmack/claude-mem/commit/798b11e29ac165358d7e114b24d803f9170cff9f",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "volcengine/OpenViking",
+      "reason": "待核实 React 发行包的入口、依赖及与服务端版本的关系。",
+      "repository_id": 1128123594,
+      "run_id": "20261209T155846Z-local",
+      "source_url": "https://github.com/volcengine/OpenViking/releases/tag/react%400.5.0",
+      "type": "release_followup"
+    },
+    {
+      "full_name": "TencentCloud/TencentDB-Agent-Memory",
+      "reason": "已见日志时间格式变动，配置和输出兼容性待审。",
+      "repository_id": 1203558071,
+      "run_id": "20261209T155846Z-local",
+      "source_url": "https://github.com/TencentCloud/TencentDB-Agent-Memory/commit/ab3f56d8c754a1fded62fb57e6d4f465d077caf2",
+      "type": "head_change_followup"
+    },
+    {
+      "observed_at": "2026-12-09T16:00:41.832Z",
+      "page": 1,
+      "query": "\"agent memory\" in:name,description created:>=2026-11-09 archived:false fork:false",
+      "reason": "查询结果只覆盖第一页。六条列出的线索尚需核实公开实现或评测资产。",
+      "returned": 20,
+      "run_id": "20261209T155846Z-local",
+      "type": "bounded_discovery_followup"
+    },
+    {
+      "full_name": "hindsightai/hindsight",
+      "reason": "待核对 consolidation 合并同一主体的提示、调用条件和发行状态。",
+      "repository_id": 1086419061,
+      "run_id": "20261209T155846Z-local",
+      "source_url": "https://github.com/hindsightai/hindsight/commit/e88c9942f3d1b8940f9cdf2b79399bc25ba7a6d6",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "volcengine/OpenViking",
+      "reason": "待审账户状态导出的数据范围、权限及失败行为。",
+      "repository_id": 1128123594,
+      "run_id": "20261209T155846Z-local",
+      "source_url": "https://github.com/volcengine/OpenViking/commit/fa4ce96ec61b3b4529751a24f288f8c269d5913e",
+      "type": "head_change_followup"
     }
   ],
   "phase": "active",
