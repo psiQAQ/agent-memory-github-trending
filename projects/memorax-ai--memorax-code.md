@@ -29,3 +29,9 @@
 | 证据等级 | code_inspected；尚无本仓库运行或评测结果 |
 
 Release 记录用于建立跟踪基线。每日采集将分别记录元数据、默认分支 HEAD 和完整增量 Release。
+
+### 2026-12-10 · Pi 适配接入会话记忆写回
+
+Pi 扩展先核对本机已启用的适配状态与对应版本，npm 包要求 Node.js 20 或更新版本。自动写回要求已保存的会话、唯一匹配的交互或 RPC 输入以及完成的助手输出。临时会话、切换分支和中断的轮次会跳过或以中断状态结束。后端接受排队后，仍需检查最终写回结果。
+
+Memorax Code · code_inspected · 发布 2026-12-09T06:42:46Z，补充证据观测 2026-12-09T16:01:46.553Z 至 2026-12-09T16:03:37.872Z。 [发行](https://github.com/memorax-ai/memorax-code/releases/tag/v0.1.27) · [npm 入口与 Node 要求](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/npm/memorax-code/package.json#L41) · [启停判定](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-pi-adapter/src/runtime-observation.mjs#L7) · [会话入口](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-pi-adapter/src/extension.mjs#L96) · [写回判定](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-pi-adapter/src/extension.mjs#L167) · [后端](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-backend/src/clients/pi/memory-hook-runtime.ts#L128)

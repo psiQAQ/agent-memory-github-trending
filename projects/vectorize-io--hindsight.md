@@ -292,3 +292,9 @@ Hindsight 将 `include_recall` 同时传给 Reflect 的工具表和提示生成�
 PostgreSQL 的时序召回在查询得到时间窗且该分支启用时计算这一分数。窗内任意时刻得 1 分，窗外从最近边界线性衰减，到半个窗长降至 0。无日期的种子和邻居分别保留 0.5 和 0.3 的回退分，邻居最终时序分还会考虑传播分。
 
 - Hindsight · `code_inspected` · 合入 2026-12-08 10:42:54 UTC，源码观测 2026-12-08 16:08:16 至 16:10:43 UTC。 [调用入口](https://github.com/hindsightai/hindsight/blob/3685ffa086bd806a5ca9423961a6db782da72707/hindsight-api-slim/hindsight_api/engine/memory_engine.py#L10486) · [距离函数](https://github.com/hindsightai/hindsight/blob/3685ffa086bd806a5ca9423961a6db782da72707/hindsight-api-slim/hindsight_api/engine/memories/pg/recall.py#L330) · [回归用例](https://github.com/hindsightai/hindsight/blob/3685ffa086bd806a5ca9423961a6db782da72707/hindsight-api-slim/tests/test_temporal_window_proximity.py)
+
+### 2026-12-10 · 事实提取提示标注分块在原文档中的位置
+
+Hindsight 的实时和批量 LLM 提取都在提示中使用分块位置。普通分块按各自文档标为 i/n，追加沿用文档中的既有位置。超大文档分片处理时继续编号，文档总块数未计算时只显示当前块位置。
+
+Hindsight · code_inspected · 合入 2026-12-09T11:13:37Z，补充证据观测 2026-12-09T16:01:42.018Z 至 2026-12-09T16:01:45.733Z。 [合入提交](https://github.com/hindsightai/hindsight/commit/cda8717eafedc6d15b21d83df00055515466399a) · [流式编号](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/hindsight_api/engine/retain/orchestrator.py#L3046) · [追加编号](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/hindsight_api/engine/retain/orchestrator.py#L5206) · [提示格式](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/hindsight_api/engine/retain/fact_extraction.py#L2061) · [批量请求](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/hindsight_api/engine/retain/fact_extraction.py#L3317) · [回归用例](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/tests/test_chunk_position_label.py)

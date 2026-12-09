@@ -297,3 +297,9 @@ Letta Code v0.34.93 读取 MemFS v2 的子目录文件时，会提示代理核�
 改动于 2026-12-05T22:59:12Z 合入。v0.34.93 于 2026-12-06T09:18:11Z 发布，标签直接指向 `b644248009b968dc7460c0c1065465f5c132bfe8`。固定源码观测截至 2026-12-06T16:03:44.695Z，证据为 `code_inspected`。[发行](https://github.com/letta-ai/letta-code/releases/tag/v0.34.93) · [PR](https://github.com/letta-ai/letta-code/pull/6165) · [文件与目录分支](https://github.com/letta-ai/letta-code/blob/b644248009b968dc7460c0c1065465f5c132bfe8/src/tools/impl/memory.ts#L288-L387) · [终端摘要](https://github.com/letta-ai/letta-code/blob/b644248009b968dc7460c0c1065465f5c132bfe8/src/cli/helpers/memory-read-summary.ts#L11-L35)。
 
 [本轮简报](../reports/briefs/20261206T155823Z-local.md)
+
+### 2026-12-10 · Dream 提示引导自动识别轨迹格式并紧凑读取
+
+Letta Code 的 dream 命令将传入目录解析为绝对路径，再把它带入新 Agent 的 headless 提示。trajectory Python 包可用时，模板引导 Agent 自动识别轨迹格式并使用紧凑渲染。包不可用时，模板仍要求先建立文件索引再检查内容。版本依据是 v0.34.98 的 tag 和提交父链。
+
+Letta Code · code_inspected · 合入 2026-12-08T19:21:01Z，补充证据观测 2026-12-09T16:01:40.245Z 至 2026-12-09T16:03:37.077Z。 [合入提交](https://github.com/letta-ai/letta-code/commit/9a60a23ff847e703650e3b2ac29f73e173200f88) · [命令入口](https://github.com/letta-ai/letta-code/blob/9a60a23ff847e703650e3b2ac29f73e173200f88/src/cli/subcommands/dream.ts#L29) · [提示模板](https://github.com/letta-ai/letta-code/blob/9a60a23ff847e703650e3b2ac29f73e173200f88/src/cli/subcommands/dream/dream-prompt.md) · [v0.34.98 的实际提交](https://github.com/letta-ai/letta-code/commit/17026e2fb2f4b04127477230577a0d5ad11e155d) · [版本对比](https://github.com/letta-ai/letta-code/compare/17026e2fb2f4b04127477230577a0d5ad11e155d...9a60a23ff847e703650e3b2ac29f73e173200f88)
