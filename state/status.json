@@ -765,7 +765,7 @@
       "pages": 2,
       "pagination_complete": false,
       "queries": 2,
-      "returned": 39
+      "returned": 40
     },
     "head": {
       "expected": 24,
@@ -780,7 +780,7 @@
       "completed": 3,
       "due": 3,
       "full_change_ranges_reviewed": false,
-      "note": "元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询分别返回 19 条和 20 条，新项目查询只读取第一页。六条线索按搜索元数据初筛，登记池保持 50 项。技术结论来自三项固定源码审读，运行效果尚未独立复现。 七个变动 HEAD 已获取有界比较，待审变化已列入待办。"
+      "note": "元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询各读取第一页、各返回 20 条。六条线索经过搜索元数据初筛，登记池为 50 项。三项技术结论来自固定源码审读，运行效果尚未独立复现。"
     },
     "releases": {
       "expected": 24,
@@ -791,8 +791,8 @@
       "partial": 0,
       "scope": "incremental_from_previous_success_release_id_or_collection_exhaustion"
     },
-    "semantic_review": "元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询分别返回 19 条和 20 条，新项目查询只读取第一页。六条线索按搜索元数据初筛，登记池保持 50 项。技术结论来自三项固定源码审读，运行效果尚未独立复现。 七个变动 HEAD 已获取有界比较，待审变化已列入待办。",
-    "source_run_id": "20261209T155846Z-local",
+    "semantic_review": "元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询各读取第一页、各返回 20 条。六条线索经过搜索元数据初筛，登记池为 50 项。三项技术结论来自固定源码审读，运行效果尚未独立复现。",
+    "source_run_id": "20261210T160600Z-local",
     "total_observation_pool": 50,
     "tracked": 23,
     "unreviewed_candidates": 26
@@ -1468,10 +1468,10 @@
     "technical_events": 0,
     "unit_tests": 25
   },
-  "last_completed_run_id": "20261209T155846Z-local",
-  "last_successful_collection_at": "2026-12-09T16:00:41.832Z",
-  "last_verified_collection_at": "2026-12-09T16:00:41.832Z",
-  "last_verified_data_commit_sha": "71c65447e81e6143c4eb08ff26453a862430f0f8",
+  "last_completed_run_id": "20261210T160600Z-local",
+  "last_successful_collection_at": "2026-12-10T16:07:49.098Z",
+  "last_verified_collection_at": "2026-12-10T16:07:49.098Z",
+  "last_verified_data_commit_sha": "d09e05a62eaf59ec70d9887497b5e865e354b31f",
   "latest_interactive_run": {
     "data_commit_sha": "4b8c330688dd7815eb945e10710749bba7d5b080",
     "data_readback": "passed",
@@ -1551,8 +1551,8 @@
     }
   },
   "latest_local_run": {
-    "observed_at": "2026-12-09T16:00:41.832Z",
-    "run_id": "20261209T155846Z-local",
+    "observed_at": "2026-12-10T16:07:49.098Z",
+    "run_id": "20261210T160600Z-local",
     "runtime_mode": "local_git",
     "scope": "owner_collection_agent_review",
     "trigger_verification": "unverified"
@@ -1679,7 +1679,7 @@
       "instrumentation_complete": false,
       "unit": "observable_github_connector_invocations"
     },
-    "data_commit_sha": "71c65447e81e6143c4eb08ff26453a862430f0f8",
+    "data_commit_sha": "d09e05a62eaf59ec70d9887497b5e865e354b31f",
     "data_readback": {
       "expected_paths": 8,
       "status": "passed",
@@ -1697,10 +1697,10 @@
       "instrumentation_complete": false,
       "unit": "observable_gh_and_git_network_invocations"
     },
-    "measured_at": "2026-12-09T16:07:45.666Z",
+    "measured_at": "2026-12-10T16:24:51.952Z",
     "measurement_scope": "bootstrap_through_data_readback",
-    "path": "state/run-metrics/2026/12/20261209T155846Z-local.json",
-    "run_id": "20261209T155846Z-local",
+    "path": "state/run-metrics/2026/12/20261210T160600Z-local.json",
+    "run_id": "20261210T160600Z-local",
     "run_type": "interactive",
     "schema_version": "1.0",
     "source_coverage": {
@@ -1721,8 +1721,8 @@
       }
     },
     "trigger_evidence": {
-      "capture_id": "20261209T155846Z-local-owner-handoff",
-      "captured_at": "2026-12-09T15:58:46.259Z",
+      "capture_id": "20261210T160600Z-local-owner-handoff",
+      "captured_at": "2026-12-10T16:06:00.646Z",
       "conflicts": [],
       "identity_presence": {
         "automation_id": false,
@@ -1771,7 +1771,7 @@
     "structured_events_queued": 3,
     "technical_events": 0
   },
-  "latest_snapshot_path": "data/snapshots/2026/12/20261209T155846Z-local.json",
+  "latest_snapshot_path": "data/snapshots/2026/12/20261210T160600Z-local.json",
   "manual_end_to_end_verification": {
     "changed_data_blobs_verified": 3,
     "data_commit_sha": "e356a9c8225e293a411674bd071e9390bdbc1763",
@@ -6701,6 +6701,79 @@
       "run_id": "20261209T155846Z-local",
       "source_url": "https://github.com/volcengine/OpenViking/commit/fa4ce96ec61b3b4529751a24f288f8c269d5913e",
       "type": "head_change_followup"
+    },
+    {
+      "full_name": "getzep/graphiti",
+      "reason": "待核实候选版本的发行渠道、迁移条件和影响。",
+      "repository_id": 840056306,
+      "run_id": "20261210T160600Z-local",
+      "source_url": "https://github.com/getzep/graphiti/releases/tag/v1.0.0rc1",
+      "type": "release_followup"
+    },
+    {
+      "full_name": "thedotmack/claude-mem",
+      "reason": "已观测发行，待核对分宿主启用条件和迁移路径。",
+      "repository_id": 1048065319,
+      "run_id": "20261210T160600Z-local",
+      "source_url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.3.2",
+      "type": "release_followup"
+    },
+    {
+      "full_name": "volcengine/OpenViking",
+      "reason": "待核对 MCP 协议版本变更和兼容条件。",
+      "repository_id": 1128123594,
+      "run_id": "20261210T160600Z-local",
+      "source_url": "https://github.com/volcengine/OpenViking/commit/f4ee389f8cd38e5e5cf159216b1e2c52149bf9ae",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "hindsightai/hindsight",
+      "reason": "待核对按 ID 批量获取记忆的 API 形状、错误处理和发行状态。",
+      "repository_id": 1086419061,
+      "run_id": "20261210T160600Z-local",
+      "source_url": "https://github.com/hindsightai/hindsight/commit/d567b4207859e12b6c9a91cb9c10eadab35af2e5",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "TencentCloud/TencentDB-Agent-Memory",
+      "reason": "待核对控制台 Pi 接入口和配置项。",
+      "repository_id": 1203558071,
+      "run_id": "20261210T160600Z-local",
+      "source_url": "https://github.com/TencentCloud/TencentDB-Agent-Memory/commit/5244de7065ff7120d3136984fd65992a78df4013",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "topoteretes/cognee",
+      "reason": "比较中见文档变化，待核对所演示的入口与版本。",
+      "repository_id": 679343504,
+      "run_id": "20261210T160600Z-local",
+      "source_url": "https://github.com/topoteretes/cognee/commit/21d8e0fc61713c499afe37b37310a8527a9de000",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "memorax-ai/memorax-code",
+      "reason": "待核对记忆附件上传的触发、大小限制与失败行为。",
+      "repository_id": 1318893208,
+      "run_id": "20261210T160600Z-local",
+      "source_url": "https://github.com/memorax-ai/memorax-code/commit/ea7f37dc96684ca5e7843bd7d9386b4821bce864",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "neo4j-labs/agent-memory",
+      "reason": "待核对会话蒸馏、评判与上下文组装的实际入口。",
+      "repository_id": 1129311820,
+      "run_id": "20261210T160600Z-local",
+      "source_url": "https://github.com/neo4j-labs/agent-memory/commit/324348fc4b51f61ba720ff9401e79a993ff61c03",
+      "type": "head_change_followup"
+    },
+    {
+      "observed_at": "2026-12-10T16:07:49.098Z",
+      "page": 1,
+      "query": "\"long-term memory\" in:name,description created:>=2026-11-10 archived:false fork:false",
+      "reason": "新项目查询只读第一页。六条线索仍须核实公开实现、评测或依赖后再决定是否收录。",
+      "returned": 20,
+      "run_id": "20261210T160600Z-local",
+      "type": "bounded_discovery_followup"
     }
   ],
   "phase": "active",

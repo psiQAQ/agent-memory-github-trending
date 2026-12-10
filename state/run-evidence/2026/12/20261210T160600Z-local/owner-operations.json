@@ -1,0 +1,2583 @@
+{
+  "collection_recovery": {
+    "base_commit_sha": "207efa7bdf5023fe695cbd666a8a80d328af0ceb",
+    "compare_retry": {
+      "first_call_id": "owner-3fd33e347e88e0f9d086",
+      "first_http_status": 500,
+      "successful_call_id": "owner-fa8fc10b76e42d730035"
+    },
+    "failure_count": 1,
+    "first_failure_reason": null
+  },
+  "note": "Actual retained responses; consistency does not authenticate historical timing or host trigger.",
+  "run_id": "20261210T160600Z-local",
+  "schema_version": "1.0",
+  "scope": "bootstrap_through_data_readback",
+  "segments": [
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/agiresearch/A-mem/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:09.894Z",
+          "exit_code": 0,
+          "id": "owner-02e6accc58651f4ea6e4",
+          "returned_at": "2026-12-10T16:07:10.779Z",
+          "state": "returned",
+          "stdout_bytes": 1427,
+          "stdout_sha256": "7e0de1890da85e8908b2f4aaa3cb2a7cd66d6ef70a075217a86bb011d33e32e0",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-02e6accc58651f4ea6e4"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/topoteretes/cognee/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:26.725Z",
+          "exit_code": 0,
+          "id": "owner-03ba5a06c95a1e977c7d",
+          "returned_at": "2026-12-10T16:07:27.576Z",
+          "state": "returned",
+          "stdout_bytes": 1809,
+          "stdout_sha256": "00b4f91726095e4978922cad02164aaece2927217a9074a9af9932cb8d9db49a",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-03ba5a06c95a1e977c7d"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/TencentCloud/TencentDB-Agent-Memory"
+          ],
+          "dispatch_at": "2026-12-10T16:07:02.343Z",
+          "exit_code": 0,
+          "id": "owner-05fc4fd384c0d06d95cf",
+          "returned_at": "2026-12-10T16:07:03.338Z",
+          "state": "returned",
+          "stdout_bytes": 8932,
+          "stdout_sha256": "85169b6123cb319675a8dc90a366ab1b528d904af823d2b16b88e89d94fe7df2",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-05fc4fd384c0d06d95cf"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/obra/episodic-memory"
+          ],
+          "dispatch_at": "2026-12-10T16:07:31.647Z",
+          "exit_code": 0,
+          "id": "owner-07df3b00cf70f4f37670",
+          "returned_at": "2026-12-10T16:07:32.552Z",
+          "state": "returned",
+          "stdout_bytes": 6727,
+          "stdout_sha256": "e50cd169c4b766e6834a541632ff5d6c1332c446401b63b7b4295931f5a02fe0",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-07df3b00cf70f4f37670"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/blobs/f6b16748c048a5310e9b7921c2025f2e8814360b"
+          ],
+          "dispatch_at": "2026-12-10T16:24:18.426Z",
+          "exit_code": 0,
+          "id": "owner-08ce7c9bd3d1c9f7d9ff",
+          "returned_at": "2026-12-10T16:24:19.264Z",
+          "state": "returned",
+          "stdout_bytes": 9970,
+          "stdout_sha256": "d238eda799ac6e1383af7abb589148269ab49f4287907680af31398ba0c54f95",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-08ce7c9bd3d1c9f7d9ff"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/volcengine/OpenViking/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:18.323Z",
+          "exit_code": 0,
+          "id": "owner-0a46fad15adf37538f29",
+          "returned_at": "2026-12-10T16:07:19.833Z",
+          "state": "returned",
+          "stdout_bytes": 430461,
+          "stdout_sha256": "e8217734e69efb1484302d64f8a2479f6e640608b0a6e65562d6917cb341ac3e",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-0a46fad15adf37538f29"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/MemTensor/MemRL"
+          ],
+          "dispatch_at": "2026-12-10T16:07:28.963Z",
+          "exit_code": 0,
+          "id": "owner-0b9bcd6869f19a9b4f3b",
+          "returned_at": "2026-12-10T16:07:29.956Z",
+          "state": "returned",
+          "stdout_bytes": 7691,
+          "stdout_sha256": "0e54295c3f03452bb92d99bc3dc8467a92c3622e00c9584660c43134399571ca",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-0b9bcd6869f19a9b4f3b"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/volcengine/OpenViking/compare/fa4ce96ec61b3b4529751a24f288f8c269d5913e...f4ee389f8cd38e5e5cf159216b1e2c52149bf9ae"
+          ],
+          "dispatch_at": "2026-12-10T16:18:36.627Z",
+          "exit_code": 0,
+          "id": "owner-0ca81d699e974b1d7eb4",
+          "returned_at": "2026-12-10T16:18:38.832Z",
+          "state": "returned",
+          "stdout_bytes": 1178331,
+          "stdout_sha256": "a0ee1de173ea06cedb960f30a503021c7b9a7090a2f28b280726fc475e729ede",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-0ca81d699e974b1d7eb4"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/redis/agent-memory-server/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:24.626Z",
+          "exit_code": 0,
+          "id": "owner-0d1c07d6be56e4d95dfc",
+          "returned_at": "2026-12-10T16:07:25.669Z",
+          "state": "returned",
+          "stdout_bytes": 71508,
+          "stdout_sha256": "890c1d8ca5c8102ac1379d2dbd5c4f2e0a12a53da0c7cd7df96ac1a946e458e0",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-0d1c07d6be56e4d95dfc"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/xiaowu0162/LongMemEval/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:06:51.575Z",
+          "exit_code": 0,
+          "id": "owner-0d361e67c367457a4abc",
+          "returned_at": "2026-12-10T16:06:52.435Z",
+          "state": "returned",
+          "stdout_bytes": 1426,
+          "stdout_sha256": "c925760585a1fe4079de13fccb36bc5d782fc0e31598aeb7645bdba5b7704aa9",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-0d361e67c367457a4abc"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/getzep/graphiti/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:06:42.528Z",
+          "exit_code": 0,
+          "id": "owner-0e21404b8dfd7fbd7283",
+          "returned_at": "2026-12-10T16:06:43.689Z",
+          "state": "returned",
+          "stdout_bytes": 106776,
+          "stdout_sha256": "716925d9db1dfdfabc5e63c737352945db806f0a755bbf47b6f4aafbfdc089ff",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-0e21404b8dfd7fbd7283"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:39.091Z",
+          "exit_code": 0,
+          "id": "owner-0e3ad7acde6ac07c6212",
+          "returned_at": "2026-12-10T16:07:40.222Z",
+          "state": "returned",
+          "stdout_bytes": 163109,
+          "stdout_sha256": "be94e5d414175f43bedbb0cdfb2c277d5b077ddee75a3cfc45d7cb1a6020d554",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-0e3ad7acde6ac07c6212"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "ls-remote",
+            "--symref",
+            "origin",
+            "HEAD"
+          ],
+          "dispatch_at": "2026-12-10T16:10:00.417Z",
+          "exit_code": 0,
+          "id": "owner-0fc6eccf419afb23ec1c",
+          "returned_at": "2026-12-10T16:10:03.199Z",
+          "state": "returned",
+          "stdout_bytes": 72,
+          "stdout_sha256": "3bc31ef4a09face114ad8d1a66f3dd93a5490ee0a6335ba8b4f55a294cf43d0a",
+          "tool": "git"
+        }
+      ],
+      "id": "owner-0fc6eccf419afb23ec1c"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "search/repositories",
+            "-f",
+            "q=\"agent memory\" in:name,description archived:false fork:false",
+            "-f",
+            "page=1",
+            "-f",
+            "per_page=20",
+            "-f",
+            "sort=updated",
+            "-f",
+            "order=desc"
+          ],
+          "dispatch_at": "2026-12-10T16:07:45.790Z",
+          "exit_code": 0,
+          "id": "owner-13815cec2aa598ad3c5f",
+          "returned_at": "2026-12-10T16:07:47.430Z",
+          "state": "returned",
+          "stdout_bytes": 115840,
+          "stdout_sha256": "8684007c12d7631cc368a9f882481127263a93fbb491dc9b938c1567091cabb5",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-13815cec2aa598ad3c5f"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/volcengine/OpenViking/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:17.469Z",
+          "exit_code": 0,
+          "id": "owner-1486ac8df1e1bc9e188b",
+          "returned_at": "2026-12-10T16:07:18.321Z",
+          "state": "returned",
+          "stdout_bytes": 1816,
+          "stdout_sha256": "1f7ebb43080849f2fb89a8c9d2c727dbac18cba8c14b99c13cc008ba6ee58a6d",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-1486ac8df1e1bc9e188b"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/blobs/3211d781b7bca21ea952e750659d23367ff64259"
+          ],
+          "dispatch_at": "2026-12-10T16:24:17.379Z",
+          "exit_code": 0,
+          "id": "owner-14ee347fbb8345397f00",
+          "returned_at": "2026-12-10T16:24:18.395Z",
+          "state": "returned",
+          "stdout_bytes": 56333,
+          "stdout_sha256": "8002952f1e96a5157f809076980ab347cfc97b30b51c2a41fccdbcdf6df8a403",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-14ee347fbb8345397f00"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "push",
+            "origin",
+            "d09e05a62eaf59ec70d9887497b5e865e354b31f:refs/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:24:10.178Z",
+          "exit_code": 0,
+          "id": "owner-154dc55f405c60f5967e",
+          "returned_at": "2026-12-10T16:24:14.348Z",
+          "state": "returned",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tool": "git"
+        }
+      ],
+      "id": "owner-154dc55f405c60f5967e"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/redis/agent-memory-server/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:23.768Z",
+          "exit_code": 0,
+          "id": "owner-1d319d26f98e1af69a60",
+          "returned_at": "2026-12-10T16:07:24.625Z",
+          "state": "returned",
+          "stdout_bytes": 1824,
+          "stdout_sha256": "40dd7b4ccc6c58beab28947de7caf4ac5b707ff4a2f39c85fffe23f327b2f294",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-1d319d26f98e1af69a60"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/JingxuanC/causal-memory/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:41.126Z",
+          "exit_code": 0,
+          "id": "owner-1e31aeffef963a59934b",
+          "returned_at": "2026-12-10T16:07:41.991Z",
+          "state": "returned",
+          "stdout_bytes": 1819,
+          "stdout_sha256": "ad77d77402d4b3de1a96a132f33d6e72132b0ebfe276411b0a6a2f14dbf1d1ba",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-1e31aeffef963a59934b"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/neo4j-labs/agent-memory/contents/pyproject.toml?ref=ee64edf82050d41af41ee1c0e0b491df37c4112b"
+          ],
+          "dispatch_at": "2026-12-10T16:19:34.610Z",
+          "exit_code": 0,
+          "id": "owner-212cac658757a502ba83",
+          "returned_at": "2026-12-10T16:19:35.670Z",
+          "state": "returned",
+          "stdout_bytes": 29136,
+          "stdout_sha256": "afe60b0dc27e93cfd4b872c7a9325f6be4d7fc2909a772fe493af074e12fb41e",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-212cac658757a502ba83"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/agiresearch/A-mem"
+          ],
+          "dispatch_at": "2026-12-10T16:07:08.058Z",
+          "exit_code": 0,
+          "id": "owner-21b530ab90d6098c3551",
+          "returned_at": "2026-12-10T16:07:09.048Z",
+          "state": "returned",
+          "stdout_bytes": 7747,
+          "stdout_sha256": "ff2daf4e152ac318ed47e7e81e8b24b8baa609963fd772f4667c4047baaff638",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-21b530ab90d6098c3551"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/xiaowu0162/LongMemEval-V2/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:06:54.247Z",
+          "exit_code": 0,
+          "id": "owner-250d9acede8e8b9144be",
+          "returned_at": "2026-12-10T16:06:55.121Z",
+          "state": "returned",
+          "stdout_bytes": 1426,
+          "stdout_sha256": "ef91dbde01c82ef82a337376b7e8eddc155f1c09eac862a88784461a7f704de9",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-250d9acede8e8b9144be"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/topoteretes/cognee/compare/351fc3274bd7697307e5caec3cd487fdcac62329...21d8e0fc61713c499afe37b37310a8527a9de000"
+          ],
+          "dispatch_at": "2026-12-10T16:18:38.834Z",
+          "exit_code": 0,
+          "id": "owner-27cbcbed080d60f1c978",
+          "returned_at": "2026-12-10T16:18:40.601Z",
+          "state": "returned",
+          "stdout_bytes": 517919,
+          "stdout_sha256": "8e21d560ea79783c410ee65c15c82ed7fcf95f79a1dd5fc4304193c3d7a037ca",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-27cbcbed080d60f1c978"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/MemTensor/MemRL/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:29.974Z",
+          "exit_code": 0,
+          "id": "owner-29513032b751d2a4d451",
+          "returned_at": "2026-12-10T16:07:30.787Z",
+          "state": "returned",
+          "stdout_bytes": 1804,
+          "stdout_sha256": "994ab07d77530363a05969eacb97a82eba45b67616aa160e6e9293c496be7d0c",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-29513032b751d2a4d451"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/thedotmack/claude-mem"
+          ],
+          "dispatch_at": "2026-12-10T16:06:46.661Z",
+          "exit_code": 0,
+          "id": "owner-2ce8155aeba8b0ad5286",
+          "returned_at": "2026-12-10T16:06:47.623Z",
+          "state": "returned",
+          "stdout_bytes": 7446,
+          "stdout_sha256": "8dd0848b3ac276ac96cc609560ef75be598489565c7d7269f3b003f9fb4f4e15",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-2ce8155aeba8b0ad5286"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/MemTensor/MemOS/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:06:45.576Z",
+          "exit_code": 0,
+          "id": "owner-2deccb214fa7e6ebdeaf",
+          "returned_at": "2026-12-10T16:06:46.644Z",
+          "state": "returned",
+          "stdout_bytes": 109553,
+          "stdout_sha256": "39ddd87c02aec887667c4d7217dd32da490e2cb6de7db04ecffd532f78e06838",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-2deccb214fa7e6ebdeaf"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code/git/ref/tags/v0.1.28"
+          ],
+          "dispatch_at": "2026-12-10T16:19:41.066Z",
+          "exit_code": 0,
+          "id": "owner-30d9ff613bc2ce0fd5f8",
+          "returned_at": "2026-12-10T16:19:41.956Z",
+          "state": "returned",
+          "stdout_bytes": 1820,
+          "stdout_sha256": "4a6f3ef2a9a4eac9423261e0a0217d506626f66c23bcc2f27a7c2ac2f449f168",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-30d9ff613bc2ce0fd5f8"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/TencentCloud/TencentDB-Agent-Memory/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:04.234Z",
+          "exit_code": 0,
+          "id": "owner-36a5816cdc9bfef313fc",
+          "returned_at": "2026-12-10T16:07:05.351Z",
+          "state": "returned",
+          "stdout_bytes": 104091,
+          "stdout_sha256": "a38bc686ed1fc8dc2f58529dd761c053b284fdf792217bee24ff26acc541cbd9",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-36a5816cdc9bfef313fc"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/hindsightai/hindsight/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:59.159Z",
+          "exit_code": 0,
+          "id": "owner-36ba11aa69ddd7992f9d",
+          "returned_at": "2026-12-10T16:07:00.064Z",
+          "state": "returned",
+          "stdout_bytes": 1815,
+          "stdout_sha256": "ac6ae421471c8863c4aa7349808f4ed173c81cf0b60f19896f03bb1326dc3eed",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-36ba11aa69ddd7992f9d"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/TencentCloud/TencentDB-Agent-Memory/git/ref/heads/feat/server_team"
+          ],
+          "dispatch_at": "2026-12-10T16:07:03.356Z",
+          "exit_code": 0,
+          "id": "owner-38dcec8d6a41e0900b5a",
+          "returned_at": "2026-12-10T16:07:04.233Z",
+          "state": "returned",
+          "stdout_bytes": 1883,
+          "stdout_sha256": "d51e892e29853d72113490e3c89f1600d8ca8617be8e58f073978140c3083a4d",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-38dcec8d6a41e0900b5a"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/mem0ai/mem0/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:35.570Z",
+          "exit_code": 0,
+          "id": "owner-3d8561660c3f9c7256c5",
+          "returned_at": "2026-12-10T16:06:36.437Z",
+          "state": "returned",
+          "stdout_bytes": 1795,
+          "stdout_sha256": "3b6ba802f9f8300a71466127f6b71cfd80d86ce9bded7763e9bca11ca191ea16",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-3d8561660c3f9c7256c5"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/neo4j-labs/agent-memory/compare/9d45af5529ecb5f2fe352013468a11087f3163d4...ee64edf82050d41af41ee1c0e0b491df37c4112b"
+          ],
+          "dispatch_at": "2026-12-10T16:07:56.418Z",
+          "exit_code": 1,
+          "id": "owner-3fd33e347e88e0f9d086",
+          "returned_at": "2026-12-10T16:07:57.950Z",
+          "state": "returned",
+          "stdout_bytes": 1549,
+          "stdout_sha256": "e7aa29719f63d8c14b425f26723d5da2ec88246807205e6193488f854174d57c",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-3fd33e347e88e0f9d086"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "ls-remote",
+            "--symref",
+            "origin",
+            "HEAD"
+          ],
+          "dispatch_at": "2026-12-10T16:06:23.291Z",
+          "exit_code": 0,
+          "id": "owner-404888c9792f760824e8",
+          "returned_at": "2026-12-10T16:06:26.002Z",
+          "state": "returned",
+          "stdout_bytes": 72,
+          "stdout_sha256": "3bc31ef4a09face114ad8d1a66f3dd93a5490ee0a6335ba8b4f55a294cf43d0a",
+          "tool": "git"
+        }
+      ],
+      "id": "owner-404888c9792f760824e8"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/xiaowu0162/LongMemEval"
+          ],
+          "dispatch_at": "2026-12-10T16:06:49.801Z",
+          "exit_code": 0,
+          "id": "owner-425d1717956a35467b07",
+          "returned_at": "2026-12-10T16:06:50.697Z",
+          "state": "returned",
+          "stdout_bytes": 6955,
+          "stdout_sha256": "86950394ce2793c5fd0dfcdb81405c56cfda61f2b6722607c57c8a3fe958797a",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-425d1717956a35467b07"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/neo4j-labs/agent-memory/contents/src/neo4j_agent_memory/cli/main.py?ref=ee64edf82050d41af41ee1c0e0b491df37c4112b"
+          ],
+          "dispatch_at": "2026-12-10T16:20:44.934Z",
+          "exit_code": 0,
+          "id": "owner-440ac1dfa73aa57c4444",
+          "returned_at": "2026-12-10T16:20:45.975Z",
+          "state": "returned",
+          "stdout_bytes": 48525,
+          "stdout_sha256": "4669dbbb367c68df4244452230694920c4ad68d56a98996e10b8281d9a9644f9",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-440ac1dfa73aa57c4444"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/VectorSpaceLab/general-agentic-memory/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:06.338Z",
+          "exit_code": 0,
+          "id": "owner-475ccf5fe93f1a6bd8d8",
+          "returned_at": "2026-12-10T16:07:07.171Z",
+          "state": "returned",
+          "stdout_bytes": 1847,
+          "stdout_sha256": "36e9c36869d1bef02ececa261614876a91fb034fd8992ee2b40333f8018d291d",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-475ccf5fe93f1a6bd8d8"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta-code/contents/src/cli/subcommands/dream.ts?ref=dd46a3c5e3e7b650e9063e66cca5675647fa4fb5"
+          ],
+          "dispatch_at": "2026-12-10T16:19:36.539Z",
+          "exit_code": 0,
+          "id": "owner-477b5775bdd9edfda2f8",
+          "returned_at": "2026-12-10T16:19:37.355Z",
+          "state": "returned",
+          "stdout_bytes": 7899,
+          "stdout_sha256": "30c81bf9e79fe262c651263bffa04c685347a537105550eae30ef7c39264b258",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-477b5775bdd9edfda2f8"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/getzep/graphiti"
+          ],
+          "dispatch_at": "2026-12-10T16:06:40.472Z",
+          "exit_code": 0,
+          "id": "owner-47bea516452397ea27e0",
+          "returned_at": "2026-12-10T16:06:41.537Z",
+          "state": "returned",
+          "stdout_bytes": 7631,
+          "stdout_sha256": "937299614a4ced9ac91a13ab34551572416e16c35d7b3f3b9f95614c884f354e",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-47bea516452397ea27e0"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/hindsightai/hindsight/compare/5375716197b9acc5fcba2a1a19c1dcc67a8bfe9c...97de845d51618308c5ba084223817790a027d650"
+          ],
+          "dispatch_at": "2026-12-10T16:07:52.911Z",
+          "exit_code": 0,
+          "id": "owner-47fba0051f06aae90ed3",
+          "returned_at": "2026-12-10T16:07:54.881Z",
+          "state": "returned",
+          "stdout_bytes": 765350,
+          "stdout_sha256": "e2e104e4a176abb917908649bcaa41e8e80158857f981581d8eaccbadd762f5e",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-47fba0051f06aae90ed3"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/commits/207efa7bdf5023fe695cbd666a8a80d328af0ceb"
+          ],
+          "dispatch_at": "2026-12-10T16:06:32.499Z",
+          "exit_code": 0,
+          "id": "owner-4e405d399d7f7310f79b",
+          "returned_at": "2026-12-10T16:06:33.335Z",
+          "state": "returned",
+          "stdout_bytes": 2678,
+          "stdout_sha256": "4f7bcfb38b3de6f621adafaf87267ee6980b8ec8416fb535dc42528c9bdd0224",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-4e405d399d7f7310f79b"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memodb-io/memobase/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:11.775Z",
+          "exit_code": 0,
+          "id": "owner-4f4cd66a3c165abc266a",
+          "returned_at": "2026-12-10T16:07:12.623Z",
+          "state": "returned",
+          "stdout_bytes": 1810,
+          "stdout_sha256": "1e0bc13cc034d9171308674eeb3f370a05d6d423a02db54876f41722d11efc90",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-4f4cd66a3c165abc266a"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/thedotmack/claude-mem/compare/f8e3fb995fdd542a69e7fb08fee809a3ae575a10...19472b6abfe79a308849ae102cc9cfa4d8c25eb5"
+          ],
+          "dispatch_at": "2026-12-10T16:07:49.825Z",
+          "exit_code": 0,
+          "id": "owner-53c8583c8acc65cbb7ca",
+          "returned_at": "2026-12-10T16:07:51.755Z",
+          "state": "returned",
+          "stdout_bytes": 1406503,
+          "stdout_sha256": "454956271099812933b1e672e13e97495e71638fed86be95299a3f46e495cee6",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-53c8583c8acc65cbb7ca"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code/contents/packages/ts/memorax-code-adapter-common/test/personal-memory-context.test.mjs?ref=24fd5769a2cbb8602d82b07bfadfdc3ecfd8addc"
+          ],
+          "dispatch_at": "2026-12-10T16:20:47.624Z",
+          "exit_code": 0,
+          "id": "owner-5ae26496dfb79c46667b",
+          "returned_at": "2026-12-10T16:20:48.477Z",
+          "state": "returned",
+          "stdout_bytes": 24017,
+          "stdout_sha256": "4200189f3c53737c93d9cb02942ac321f98242740b0de0d6cf085ef9dcc85243",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-5ae26496dfb79c46667b"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/trees/13b49c5f5db6bf0a5aadb3c7b94dd50678194ba8?recursive=1"
+          ],
+          "dispatch_at": "2026-12-10T16:06:33.344Z",
+          "exit_code": 0,
+          "id": "owner-5cd9a08f10f6123e4eda",
+          "returned_at": "2026-12-10T16:06:34.493Z",
+          "state": "returned",
+          "stdout_bytes": 111623,
+          "stdout_sha256": "9f462729824b24fd0ffcdf5c83cc5a5f73653c28cfd2fefcf23e2ae72f5beba5",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-5cd9a08f10f6123e4eda"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/neo4j-labs/agent-memory/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:15.493Z",
+          "exit_code": 0,
+          "id": "owner-5d967efad96333e3f984",
+          "returned_at": "2026-12-10T16:07:16.480Z",
+          "state": "returned",
+          "stdout_bytes": 35622,
+          "stdout_sha256": "fd7cbf1c495935e9cb471b9c59f23ad2e129566b00b94ccca4d7c28e1fa49350",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-5d967efad96333e3f984"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/hindsightai/agent-memory-benchmark/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:20.839Z",
+          "exit_code": 0,
+          "id": "owner-602ef1f7bf50fee39228",
+          "returned_at": "2026-12-10T16:07:21.712Z",
+          "state": "returned",
+          "stdout_bytes": 1842,
+          "stdout_sha256": "4ca337e73957cd82a66f914402d3c12957dec984825fe4c054900b788694d128",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-602ef1f7bf50fee39228"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/MemTensor/MemRL/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:30.790Z",
+          "exit_code": 0,
+          "id": "owner-6093d55c8ea3f0ffbd84",
+          "returned_at": "2026-12-10T16:07:31.636Z",
+          "state": "returned",
+          "stdout_bytes": 1427,
+          "stdout_sha256": "52a82175edc712c944f4cc93c945a44098c09bd74f61d664a38edfbfdf0077f4",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-6093d55c8ea3f0ffbd84"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:06:39.318Z",
+          "exit_code": 0,
+          "id": "owner-60ddd97aa69bead22ac4",
+          "returned_at": "2026-12-10T16:06:40.453Z",
+          "state": "returned",
+          "stdout_bytes": 88928,
+          "stdout_sha256": "fef989f03deff64176e2bf6ab0f21915bdb6f9dc4235d22abbd77fce80f9680e",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-60ddd97aa69bead22ac4"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code"
+          ],
+          "dispatch_at": "2026-12-10T16:07:37.306Z",
+          "exit_code": 0,
+          "id": "owner-627da74be373872e7d75",
+          "returned_at": "2026-12-10T16:07:38.241Z",
+          "state": "returned",
+          "stdout_bytes": 8209,
+          "stdout_sha256": "e3496b07abce61aa9a81c4ff6109328c4abee70db452f51548101aef6ec45541",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-627da74be373872e7d75"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/thedotmack/claude-mem/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:47.642Z",
+          "exit_code": 0,
+          "id": "owner-648948fbf60e0b3d4989",
+          "returned_at": "2026-12-10T16:06:48.561Z",
+          "state": "returned",
+          "stdout_bytes": 1815,
+          "stdout_sha256": "4da1e0bc33bf8242e285c3d13dba3a698aa07e3b956a97fa305815644fd3c502",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-648948fbf60e0b3d4989"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/commits/d09e05a62eaf59ec70d9887497b5e865e354b31f"
+          ],
+          "dispatch_at": "2026-12-10T16:24:14.350Z",
+          "exit_code": 0,
+          "id": "owner-670828cd358b9183005a",
+          "returned_at": "2026-12-10T16:24:15.199Z",
+          "state": "returned",
+          "stdout_bytes": 2675,
+          "stdout_sha256": "0830d82474ba6a319227aac14e0163ec5e4bb91685683b0d333991e4b0490100",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-670828cd358b9183005a"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/tigerless-labs/agent-memory/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:35.479Z",
+          "exit_code": 0,
+          "id": "owner-683794cbdbe9fee5dbcb",
+          "returned_at": "2026-12-10T16:07:36.445Z",
+          "state": "returned",
+          "stdout_bytes": 1828,
+          "stdout_sha256": "2611f3aae6d5e91e65750bdc4ac71f32b96d0d4d818c92cfc2f59675e54bf711",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-683794cbdbe9fee5dbcb"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/blobs/39811ebbd7588b47ea08e8939d07a5a28fb34121"
+          ],
+          "dispatch_at": "2026-12-10T16:24:21.154Z",
+          "exit_code": 0,
+          "id": "owner-718f271bbc1867dcdb69",
+          "returned_at": "2026-12-10T16:24:22.012Z",
+          "state": "returned",
+          "stdout_bytes": 6146,
+          "stdout_sha256": "f0c5f05bf336c239b8546625739eef61a338a5c0d92a2d8fb2eabffa046f5f0a",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-718f271bbc1867dcdb69"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/MemTensor/MemOS/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:44.702Z",
+          "exit_code": 0,
+          "id": "owner-71b3e2d3de37b436de5c",
+          "returned_at": "2026-12-10T16:06:45.575Z",
+          "state": "returned",
+          "stdout_bytes": 1803,
+          "stdout_sha256": "843cc4f2b76195a0543a7f0cee3012d64b32de93f1bc9fc1f7e60c7f2e7e7ece",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-71b3e2d3de37b436de5c"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/hindsightai/agent-memory-benchmark"
+          ],
+          "dispatch_at": "2026-12-10T16:07:19.852Z",
+          "exit_code": 0,
+          "id": "owner-748a0876c2c0ea4c7266",
+          "returned_at": "2026-12-10T16:07:20.822Z",
+          "state": "returned",
+          "stdout_bytes": 8410,
+          "stdout_sha256": "a598da80267023b68e7c0d065d46da2389ee37f57b8a80082509394d96ce946b",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-748a0876c2c0ea4c7266"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/xiaowu0162/LongMemEval/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:50.710Z",
+          "exit_code": 0,
+          "id": "owner-753546909f606fe55c12",
+          "returned_at": "2026-12-10T16:06:51.574Z",
+          "state": "returned",
+          "stdout_bytes": 1817,
+          "stdout_sha256": "4cdcc80a7b1bc0e1a745d757f4f12624cb3ff6a40fd684b18cffdcd991d84ea6",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-753546909f606fe55c12"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/trees/f6822be5539810af88d9b570fe0d79fcf14d306d?recursive=1"
+          ],
+          "dispatch_at": "2026-12-10T16:24:15.212Z",
+          "exit_code": 0,
+          "id": "owner-7bee27bc78db88fbec86",
+          "returned_at": "2026-12-10T16:24:16.178Z",
+          "state": "returned",
+          "stdout_bytes": 112168,
+          "stdout_sha256": "3dda97ab32fadbc2d4f4bc3e91c28db18b401fb57858948dbc6f81c14611a3cd",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-7bee27bc78db88fbec86"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/obra/episodic-memory/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:32.567Z",
+          "exit_code": 0,
+          "id": "owner-7e60849c7a67a26bd74f",
+          "returned_at": "2026-12-10T16:07:33.373Z",
+          "state": "returned",
+          "stdout_bytes": 1813,
+          "stdout_sha256": "f7a695b3eb2b7fb95290febb18b4ea1482401001191fe0e197d7428518e5667a",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-7e60849c7a67a26bd74f"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:24:25.132Z",
+          "exit_code": 0,
+          "id": "owner-7ea0cf34f02195665923",
+          "returned_at": "2026-12-10T16:24:25.966Z",
+          "state": "returned",
+          "stdout_bytes": 1843,
+          "stdout_sha256": "e2fd9e7f359c78fd1e92e82ba10aefe321560caaa925ed1c537bcf38e67fbb4f",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-7ea0cf34f02195665923"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "ls-remote",
+            "--symref",
+            "origin",
+            "HEAD"
+          ],
+          "dispatch_at": "2026-12-10T16:18:27.728Z",
+          "exit_code": 0,
+          "id": "owner-8078981728a013a301ad",
+          "returned_at": "2026-12-10T16:18:30.246Z",
+          "state": "returned",
+          "stdout_bytes": 72,
+          "stdout_sha256": "3bc31ef4a09face114ad8d1a66f3dd93a5490ee0a6335ba8b4f55a294cf43d0a",
+          "tool": "git"
+        }
+      ],
+      "id": "owner-8078981728a013a301ad"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/hindsightai/hindsight"
+          ],
+          "dispatch_at": "2026-12-10T16:06:58.144Z",
+          "exit_code": 0,
+          "id": "owner-838311b3fb75dbc6a90e",
+          "returned_at": "2026-12-10T16:06:59.144Z",
+          "state": "returned",
+          "stdout_bytes": 8030,
+          "stdout_sha256": "4da9d831f7655002f8e1176d8059919d48b0368c8ac6c99b913c4cadc1824022",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-838311b3fb75dbc6a90e"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code/contents/packages/ts/memorax-code-adapter-common/src/hooks/memory-skill-reminder-policy.mjs?ref=24fd5769a2cbb8602d82b07bfadfdc3ecfd8addc"
+          ],
+          "dispatch_at": "2026-12-10T16:19:39.072Z",
+          "exit_code": 0,
+          "id": "owner-8805619a63bf3893e391",
+          "returned_at": "2026-12-10T16:19:39.891Z",
+          "state": "returned",
+          "stdout_bytes": 12616,
+          "stdout_sha256": "c62394f938c7d0131126958026b92a7e91456b37e9f9d518fef49a412b3c309a",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-8805619a63bf3893e391"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/agiresearch/A-mem/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:09.060Z",
+          "exit_code": 0,
+          "id": "owner-898cca06ac3fc481c71a",
+          "returned_at": "2026-12-10T16:07:09.892Z",
+          "state": "returned",
+          "stdout_bytes": 1807,
+          "stdout_sha256": "8035fd84e308d5f82e285f1fdadc0295d288bd9441e33d19c00cebbac9018b14",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-898cca06ac3fc481c71a"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "ls-remote",
+            "--symref",
+            "origin",
+            "HEAD"
+          ],
+          "dispatch_at": "2026-12-10T16:24:07.602Z",
+          "exit_code": 0,
+          "id": "owner-8bbc18a5f2d0059bce8c",
+          "returned_at": "2026-12-10T16:24:10.173Z",
+          "state": "returned",
+          "stdout_bytes": 72,
+          "stdout_sha256": "3bc31ef4a09face114ad8d1a66f3dd93a5490ee0a6335ba8b4f55a294cf43d0a",
+          "tool": "git"
+        }
+      ],
+      "id": "owner-8bbc18a5f2d0059bce8c"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta-code/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:06:57.000Z",
+          "exit_code": 0,
+          "id": "owner-8e49624b9bba1de50cbf",
+          "returned_at": "2026-12-10T16:06:58.125Z",
+          "state": "returned",
+          "stdout_bytes": 155416,
+          "stdout_sha256": "02eccd229c41fd1eac0ee5c4a1bd6f4c07c5b33bef6c166775748f76a9afe3ce",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-8e49624b9bba1de50cbf"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/getzep/graphiti/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:41.557Z",
+          "exit_code": 0,
+          "id": "owner-95bab82ea0585dc3f218",
+          "returned_at": "2026-12-10T16:06:42.526Z",
+          "state": "returned",
+          "stdout_bytes": 1803,
+          "stdout_sha256": "97f76b5ba9db1cc4d7b881660026bbb878eb706ed8ddd2e05313276193bbae98",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-95bab82ea0585dc3f218"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "fetch",
+            "--no-tags",
+            "origin",
+            "main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:26.010Z",
+          "exit_code": 0,
+          "id": "owner-967af2bc1491d7327de2",
+          "returned_at": "2026-12-10T16:06:28.613Z",
+          "state": "returned",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tool": "git"
+        }
+      ],
+      "id": "owner-967af2bc1491d7327de2"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/VectorSpaceLab/general-agentic-memory/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:07.172Z",
+          "exit_code": 0,
+          "id": "owner-9f373c0412e7a25affe9",
+          "returned_at": "2026-12-10T16:07:08.052Z",
+          "state": "returned",
+          "stdout_bytes": 1426,
+          "stdout_sha256": "0dea482962a26e2bc6d2a1564273db5f46b063b9212c56d2fc9bea67957578fb",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-9f373c0412e7a25affe9"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/neo4j-labs/agent-memory"
+          ],
+          "dispatch_at": "2026-12-10T16:07:13.502Z",
+          "exit_code": 0,
+          "id": "owner-a02d4aa5259ace442404",
+          "returned_at": "2026-12-10T16:07:14.580Z",
+          "state": "returned",
+          "stdout_bytes": 8313,
+          "stdout_sha256": "ec4819c4363eb1a10cbe2e8ee267f20f24571d3fe12b899ecbaa59e4bd57c14e",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-a02d4aa5259ace442404"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/volcengine/OpenViking"
+          ],
+          "dispatch_at": "2026-12-10T16:07:16.490Z",
+          "exit_code": 0,
+          "id": "owner-a15b5c76d6f9fd876259",
+          "returned_at": "2026-12-10T16:07:17.453Z",
+          "state": "returned",
+          "stdout_bytes": 8217,
+          "stdout_sha256": "94ebd488262059f1caa6b80c8bdfb3c67903f68510549a3a106c76ca1f228c04",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-a15b5c76d6f9fd876259"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/blobs/4ceff5ad027bf3295873babe41d2bb2b8c0ba3d6"
+          ],
+          "dispatch_at": "2026-12-10T16:24:19.294Z",
+          "exit_code": 0,
+          "id": "owner-a1d16d59ee64f4fda623",
+          "returned_at": "2026-12-10T16:24:20.179Z",
+          "state": "returned",
+          "stdout_bytes": 5096,
+          "stdout_sha256": "07a3e3a0a969d8fff878bb5f36ed5c6e92217fa58012b3e1ac58edbae69f700f",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-a1d16d59ee64f4fda623"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code/contents/docs/configuration.md?ref=24fd5769a2cbb8602d82b07bfadfdc3ecfd8addc"
+          ],
+          "dispatch_at": "2026-12-10T16:19:39.893Z",
+          "exit_code": 0,
+          "id": "owner-a217666b63f660ee8371",
+          "returned_at": "2026-12-10T16:19:41.064Z",
+          "state": "returned",
+          "stdout_bytes": 145778,
+          "stdout_sha256": "273fc63e60335db7587cb4481eabaf43d509bb4f597b2a98d55b447fc2642b10",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-a217666b63f660ee8371"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/Tin11Mn/chrono-hybrid-mem/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:44.835Z",
+          "exit_code": 0,
+          "id": "owner-a425d41286d925476234",
+          "returned_at": "2026-12-10T16:07:45.762Z",
+          "state": "returned",
+          "stdout_bytes": 5462,
+          "stdout_sha256": "cab4ee3ebaafea2c47eff361394e596cac7d1215330038576711bd5806d229b7",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-a425d41286d925476234"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/VectorSpaceLab/general-agentic-memory"
+          ],
+          "dispatch_at": "2026-12-10T16:07:05.361Z",
+          "exit_code": 0,
+          "id": "owner-a5281d25d44d29c1c539",
+          "returned_at": "2026-12-10T16:07:06.325Z",
+          "state": "returned",
+          "stdout_bytes": 8572,
+          "stdout_sha256": "f84c9d32879ea6ec91b6aadc042ab53d269a8876eb149c5249cd48a9197ecf93",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-a5281d25d44d29c1c539"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/mem0ai/mem0/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:06:36.438Z",
+          "exit_code": 0,
+          "id": "owner-a78993a5a82a2e8c35c1",
+          "returned_at": "2026-12-10T16:06:37.491Z",
+          "state": "returned",
+          "stdout_bytes": 81159,
+          "stdout_sha256": "e8f0a1e21f714531d44851bf34fef86aa2cccb57429f1b84ed0e42b20d6e8e82",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-a78993a5a82a2e8c35c1"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/neo4j-labs/agent-memory/contents/src/neo4j_agent_memory/embeddings/sentence_transformers.py?ref=ee64edf82050d41af41ee1c0e0b491df37c4112b"
+          ],
+          "dispatch_at": "2026-12-10T16:19:33.684Z",
+          "exit_code": 0,
+          "id": "owner-a91447919dbccb92d2af",
+          "returned_at": "2026-12-10T16:19:34.608Z",
+          "state": "returned",
+          "stdout_bytes": 11386,
+          "stdout_sha256": "165a44b8765d734dc40e5585e049762e340ab5c5167202e617678d2ab2194d62",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-a91447919dbccb92d2af"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code/compare/f706b56b7c762152c70da22286d7be25d0adca72...24fd5769a2cbb8602d82b07bfadfdc3ecfd8addc"
+          ],
+          "dispatch_at": "2026-12-10T16:18:40.602Z",
+          "exit_code": 0,
+          "id": "owner-aac0904f843b17ff68b9",
+          "returned_at": "2026-12-10T16:18:42.121Z",
+          "state": "returned",
+          "stdout_bytes": 231319,
+          "stdout_sha256": "1ea2a99ddc0044ae3141bd0d1e51c05f5efbb046cc56b2c8d275f6f79ad7d415",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-aac0904f843b17ff68b9"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/tigerless-labs/agent-memory/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:36.448Z",
+          "exit_code": 0,
+          "id": "owner-ad4d92e3ce7d939fc1d7",
+          "returned_at": "2026-12-10T16:07:37.298Z",
+          "state": "returned",
+          "stdout_bytes": 1427,
+          "stdout_sha256": "ec32b6120a9fb0d6ac212c557b4bba4d9b927ad18a95b4ff77f062279c756d2f",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-ad4d92e3ce7d939fc1d7"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/xiaowu0162/LongMemEval-V2/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:53.413Z",
+          "exit_code": 0,
+          "id": "owner-b2f1b9a5234369a9f7f1",
+          "returned_at": "2026-12-10T16:06:54.246Z",
+          "state": "returned",
+          "stdout_bytes": 1822,
+          "stdout_sha256": "6c0fbfd50363f0adf0716bb3b7f67b804a85b0ef8f219240b9c41ed69561cc4b",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-b2f1b9a5234369a9f7f1"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/mem0ai/mem0"
+          ],
+          "dispatch_at": "2026-12-10T16:06:34.525Z",
+          "exit_code": 0,
+          "id": "owner-b439232ce83a9f9fa223",
+          "returned_at": "2026-12-10T16:06:35.555Z",
+          "state": "returned",
+          "stdout_bytes": 7666,
+          "stdout_sha256": "895393384f8fa2a484165883a0f0e9410f740628a0e6aa660be441898138f3ea",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-b439232ce83a9f9fa223"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/hindsightai/agent-memory-benchmark/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:21.713Z",
+          "exit_code": 0,
+          "id": "owner-b4b0b27637f9043853d8",
+          "returned_at": "2026-12-10T16:07:22.705Z",
+          "state": "returned",
+          "stdout_bytes": 1426,
+          "stdout_sha256": "192fa75182f16b919aafac6a6940e505477c7700c6fcda0717fa732bbab130d5",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-b4b0b27637f9043853d8"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/blobs/70a19a89ae9c0a51ffbf12036822b74072cbecd2"
+          ],
+          "dispatch_at": "2026-12-10T16:24:24.083Z",
+          "exit_code": 0,
+          "id": "owner-b74ef409070683fcfe5d",
+          "returned_at": "2026-12-10T16:24:25.096Z",
+          "state": "returned",
+          "stdout_bytes": 178098,
+          "stdout_sha256": "e9c2b03f0b087e255ac8fda028f23fd49a8fd41c3f17cf914ba7eb8e759b87fe",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-b74ef409070683fcfe5d"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/JingxuanC/causal-memory/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:41.992Z",
+          "exit_code": 0,
+          "id": "owner-b8cb9d9ff111a0980273",
+          "returned_at": "2026-12-10T16:07:42.964Z",
+          "state": "returned",
+          "stdout_bytes": 44726,
+          "stdout_sha256": "c5b9bcf3082f59994778bcaba651fc7c84d71735758fa22d69c2e6965d5614f0",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-b8cb9d9ff111a0980273"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memodb-io/memobase"
+          ],
+          "dispatch_at": "2026-12-10T16:07:10.789Z",
+          "exit_code": 0,
+          "id": "owner-c2c9fdcf64cb9551b525",
+          "returned_at": "2026-12-10T16:07:11.757Z",
+          "state": "returned",
+          "stdout_bytes": 7927,
+          "stdout_sha256": "802b4626a9d01c9175bc6999f1c3094173f93c6c74e1217459e9bd64f7e62f75",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-c2c9fdcf64cb9551b525"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/TencentCloud/TencentDB-Agent-Memory/compare/ab3f56d8c754a1fded62fb57e6d4f465d077caf2...c9d02dc27fd1d4f49581bd096e1335956e69cb6f"
+          ],
+          "dispatch_at": "2026-12-10T16:07:54.883Z",
+          "exit_code": 0,
+          "id": "owner-c490fe472fecad9a11a6",
+          "returned_at": "2026-12-10T16:07:56.415Z",
+          "state": "returned",
+          "stdout_bytes": 358510,
+          "stdout_sha256": "a3c79db8b7f76231d0a8286b304d23fe266366f66122b686e9d6bd7b048c6a7c",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-c490fe472fecad9a11a6"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/hindsightai/hindsight/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:00.065Z",
+          "exit_code": 0,
+          "id": "owner-c6f8b6deb40b929905b0",
+          "returned_at": "2026-12-10T16:07:02.317Z",
+          "state": "returned",
+          "stdout_bytes": 2199587,
+          "stdout_sha256": "bd919f075e9cf991ee323d8f3841c79d7d77eea00e5982357824c5f32c09bd43",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-c6f8b6deb40b929905b0"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/Tin11Mn/chrono-hybrid-mem/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:43.927Z",
+          "exit_code": 0,
+          "id": "owner-cc17e3790b321fbe051b",
+          "returned_at": "2026-12-10T16:07:44.833Z",
+          "state": "returned",
+          "stdout_bytes": 1823,
+          "stdout_sha256": "2b9d66f226ad42af2635dab9880eb82009ebf6afcff3d572a1b6c654e3d8b06e",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-cc17e3790b321fbe051b"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta-code/git/ref/tags/v0.34.98"
+          ],
+          "dispatch_at": "2026-12-10T16:19:37.357Z",
+          "exit_code": 0,
+          "id": "owner-cc1996011ae5f4b1cf57",
+          "returned_at": "2026-12-10T16:19:38.185Z",
+          "state": "returned",
+          "stdout_bytes": 1821,
+          "stdout_sha256": "cd0dc6c3c438bc19c04a3411e6b4c01b6bd1e0d97e6d5ffdd6fac30d7bcafc1e",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-cc1996011ae5f4b1cf57"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta-code"
+          ],
+          "dispatch_at": "2026-12-10T16:06:55.128Z",
+          "exit_code": 0,
+          "id": "owner-cca00ee7615f881bdf5f",
+          "returned_at": "2026-12-10T16:06:56.104Z",
+          "state": "returned",
+          "stdout_bytes": 7903,
+          "stdout_sha256": "f484057d8e964cceb56c19c09ef66f26c114f6ee1d5a02a22c8ec795744d8744",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-cca00ee7615f881bdf5f"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/blobs/f571c11170525afb5c03336d2496e6d335698dfe"
+          ],
+          "dispatch_at": "2026-12-10T16:24:20.210Z",
+          "exit_code": 0,
+          "id": "owner-ce1e35763b837cb7405a",
+          "returned_at": "2026-12-10T16:24:21.124Z",
+          "state": "returned",
+          "stdout_bytes": 11370,
+          "stdout_sha256": "ebc456af4e0d69b1e13680461bd64d648a84bab4919a907a6bffb00bc0d95347",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-ce1e35763b837cb7405a"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/blobs/3d0e9357ac4df6c2200254baf13b2c44f705104c"
+          ],
+          "dispatch_at": "2026-12-10T16:24:22.983Z",
+          "exit_code": 0,
+          "id": "owner-ce85c6f64ce38991f90a",
+          "returned_at": "2026-12-10T16:24:24.045Z",
+          "state": "returned",
+          "stdout_bytes": 208896,
+          "stdout_sha256": "6e0834328c69057eee756c5f1c364c6674de9836c0d92aceef61feef424272d0",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-ce85c6f64ce38991f90a"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/obra/episodic-memory/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:33.374Z",
+          "exit_code": 0,
+          "id": "owner-d0a7b432ad87d2fb4911",
+          "returned_at": "2026-12-10T16:07:34.493Z",
+          "state": "returned",
+          "stdout_bytes": 42401,
+          "stdout_sha256": "da0399ab2bf3b8c526d683713385c9547b7ef35a87ffeb554400c558039c27cc",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-d0a7b432ad87d2fb4911"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta-code/compare/a5cbf98fcc5c58dde4f2a89228ed3d3c13140494...7800ce2eca6f8fd64a3502e74d4c6e7917498e3f"
+          ],
+          "dispatch_at": "2026-12-10T16:07:51.756Z",
+          "exit_code": 0,
+          "id": "owner-d1d7d8c91d16d064934b",
+          "returned_at": "2026-12-10T16:07:52.909Z",
+          "state": "returned",
+          "stdout_bytes": 52618,
+          "stdout_sha256": "95a0640c901c0fc2718e9ab2e0066a9ada47df627c67ce983db517cd1386650e",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-d1d7d8c91d16d064934b"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/blobs/79b8c730b9c99f2db121d5330f8f234aa854f8c3"
+          ],
+          "dispatch_at": "2026-12-10T16:24:22.043Z",
+          "exit_code": 0,
+          "id": "owner-d358883394ca09c7e47b",
+          "returned_at": "2026-12-10T16:24:22.954Z",
+          "state": "returned",
+          "stdout_bytes": 11366,
+          "stdout_sha256": "69e37b16689410e4de30ce8d52d490d4f8ffec42a7024c1abda6414ebc3ea9bd",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-d358883394ca09c7e47b"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/Tin11Mn/chrono-hybrid-mem"
+          ],
+          "dispatch_at": "2026-12-10T16:07:42.976Z",
+          "exit_code": 0,
+          "id": "owner-d3c185150429cff88361",
+          "returned_at": "2026-12-10T16:07:43.914Z",
+          "state": "returned",
+          "stdout_bytes": 7255,
+          "stdout_sha256": "d0d328c970cb62d30e74ac2e87bc38ae1d71aad8ef4df640133c3402b9071a75",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-d3c185150429cff88361"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta-code/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:56.125Z",
+          "exit_code": 0,
+          "id": "owner-db21ac22e177b505493c",
+          "returned_at": "2026-12-10T16:06:56.999Z",
+          "state": "returned",
+          "stdout_bytes": 1811,
+          "stdout_sha256": "6b7062da68faa5567bdd28acf988b9ba5d47d218b6518344a718d1eda45e3719",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-db21ac22e177b505493c"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta-code/contents/src/cli/subcommands/dream.ts?ref=17026e2fb2f4b04127477230577a0d5ad11e155d"
+          ],
+          "dispatch_at": "2026-12-10T16:20:45.977Z",
+          "exit_code": 0,
+          "id": "owner-dc490fc04ea0e48a62cb",
+          "returned_at": "2026-12-10T16:20:46.772Z",
+          "state": "returned",
+          "stdout_bytes": 6322,
+          "stdout_sha256": "3c71343bd881246ef3d11e9c625392db82b703936818349ce52f23adcf057be4",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-dc490fc04ea0e48a62cb"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/JingxuanC/causal-memory"
+          ],
+          "dispatch_at": "2026-12-10T16:07:40.238Z",
+          "exit_code": 0,
+          "id": "owner-de68cee81bb6048fd32d",
+          "returned_at": "2026-12-10T16:07:41.112Z",
+          "state": "returned",
+          "stdout_bytes": 7187,
+          "stdout_sha256": "2754ce7e96cec4f396eb632cca140c49affd38756df9b08be1f1fc733bd71d4b",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-de68cee81bb6048fd32d"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/thedotmack/claude-mem/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:06:48.562Z",
+          "exit_code": 0,
+          "id": "owner-e286ba59715d820e9cc0",
+          "returned_at": "2026-12-10T16:06:49.786Z",
+          "state": "returned",
+          "stdout_bytes": 177715,
+          "stdout_sha256": "bf0e36cbe9c3d87a98430e331e66e583fc51d32ea11de59edc2d12e6aec0a960",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-e286ba59715d820e9cc0"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code/contents/packages/ts/memorax-code-adapter-common/src/personal-memory/procedure-memory-context.mjs?ref=24fd5769a2cbb8602d82b07bfadfdc3ecfd8addc"
+          ],
+          "dispatch_at": "2026-12-10T16:19:38.189Z",
+          "exit_code": 0,
+          "id": "owner-e2f19d17c1c7fffb51d7",
+          "returned_at": "2026-12-10T16:19:39.070Z",
+          "state": "returned",
+          "stdout_bytes": 10470,
+          "stdout_sha256": "a6833fe523a2d48b3daddf857f09c2c3a9ad530eaec1f1260ad7ebffc780af4b",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-e2f19d17c1c7fffb51d7"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "search/repositories",
+            "-f",
+            "q=\"long-term memory\" in:name,description created:>=2026-11-10 archived:false fork:false",
+            "-f",
+            "page=1",
+            "-f",
+            "per_page=20",
+            "-f",
+            "sort=updated",
+            "-f",
+            "order=desc"
+          ],
+          "dispatch_at": "2026-12-10T16:07:47.431Z",
+          "exit_code": 0,
+          "id": "owner-e41dd13c94bef9ce1953",
+          "returned_at": "2026-12-10T16:07:49.098Z",
+          "state": "returned",
+          "stdout_bytes": 114484,
+          "stdout_sha256": "8960a4ffebebdead3b19c0148c0652382ffa1c3bfabfa6eda90932afafc2ee17",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-e41dd13c94bef9ce1953"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/topoteretes/cognee/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:27.578Z",
+          "exit_code": 0,
+          "id": "owner-e86b6f9fab14c8359ebc",
+          "returned_at": "2026-12-10T16:07:28.949Z",
+          "state": "returned",
+          "stdout_bytes": 369545,
+          "stdout_sha256": "e71a992fe657df73066a4db015550c63f6514d16a57077900ff1d479b87ad16d",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-e86b6f9fab14c8359ebc"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:06:38.469Z",
+          "exit_code": 0,
+          "id": "owner-eb2ee6005b1066c1fe7b",
+          "returned_at": "2026-12-10T16:06:39.317Z",
+          "state": "returned",
+          "stdout_bytes": 1801,
+          "stdout_sha256": "fe9f4192ea751fd4d340923179bc48ff0688b3838febbacdf23112d02d3c87eb",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-eb2ee6005b1066c1fe7b"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta-code/contents/src/cli/subcommands/dream-args.ts?ref=dd46a3c5e3e7b650e9063e66cca5675647fa4fb5"
+          ],
+          "dispatch_at": "2026-12-10T16:19:35.673Z",
+          "exit_code": 0,
+          "id": "owner-ecafc93e38cb152bb8b7",
+          "returned_at": "2026-12-10T16:19:36.537Z",
+          "state": "returned",
+          "stdout_bytes": 4958,
+          "stdout_sha256": "66fe59e671d10972feba4117c822f1ed87e0dbe5e13d34aa2a2a2ce2b27edcb6",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-ecafc93e38cb152bb8b7"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memodb-io/memobase/releases?per_page=30&page=1"
+          ],
+          "dispatch_at": "2026-12-10T16:07:12.624Z",
+          "exit_code": 0,
+          "id": "owner-f142548a5e996e943e88",
+          "returned_at": "2026-12-10T16:07:13.495Z",
+          "state": "returned",
+          "stdout_bytes": 1427,
+          "stdout_sha256": "40e2c04c23251de501ce2fc01f81edeadd7d58856dbe1dc7d6303cce838deaef",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-f142548a5e996e943e88"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/psiQAQ/agent-memory-github-trending/git/blobs/70a19a89ae9c0a51ffbf12036822b74072cbecd2"
+          ],
+          "dispatch_at": "2026-12-10T16:24:16.200Z",
+          "exit_code": 0,
+          "id": "owner-f19b70a1f07fd45e64f8",
+          "returned_at": "2026-12-10T16:24:17.320Z",
+          "state": "returned",
+          "stdout_bytes": 178098,
+          "stdout_sha256": "d32724e1c7537d2f19901663cde89d76e0421966b28f4bbd2897704bf8d53162",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-f19b70a1f07fd45e64f8"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/xiaowu0162/LongMemEval-V2"
+          ],
+          "dispatch_at": "2026-12-10T16:06:52.441Z",
+          "exit_code": 0,
+          "id": "owner-f23f95aec6581dc332d4",
+          "returned_at": "2026-12-10T16:06:53.397Z",
+          "state": "returned",
+          "stdout_bytes": 7079,
+          "stdout_sha256": "fcff3e96ba9fa251b5f9c18d0194d9f7a52474b6e54149da25620715386061c9",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-f23f95aec6581dc332d4"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/redis/agent-memory-server"
+          ],
+          "dispatch_at": "2026-12-10T16:07:22.715Z",
+          "exit_code": 0,
+          "id": "owner-f24192a6f8d246de4ac4",
+          "returned_at": "2026-12-10T16:07:23.752Z",
+          "state": "returned",
+          "stdout_bytes": 8008,
+          "stdout_sha256": "2f9966a470a02de520a34f9c345a51880a0ab45776ea65aaa4f9dd1eaef17b08",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-f24192a6f8d246de4ac4"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/letta-ai/letta"
+          ],
+          "dispatch_at": "2026-12-10T16:06:37.505Z",
+          "exit_code": 0,
+          "id": "owner-f45d0b1d190269029c20",
+          "returned_at": "2026-12-10T16:06:38.452Z",
+          "state": "returned",
+          "stdout_bytes": 7687,
+          "stdout_sha256": "fd8a6a1be2dd008ff7c3c587616823b8b8093f2c08ba01c7373c7e2556c1ff32",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-f45d0b1d190269029c20"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code/git/tags/d092bd768338f758e96ddb61ccea54c8c0fa906a"
+          ],
+          "dispatch_at": "2026-12-10T16:20:46.774Z",
+          "exit_code": 0,
+          "id": "owner-f553851938aae2337e92",
+          "returned_at": "2026-12-10T16:20:47.623Z",
+          "state": "returned",
+          "stdout_bytes": 2148,
+          "stdout_sha256": "9931447554e8556aca32906897d71b127aef8adccec3d03fc3def1bac549df45",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-f553851938aae2337e92"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/neo4j-labs/agent-memory/compare/9d45af5529ecb5f2fe352013468a11087f3163d4...ee64edf82050d41af41ee1c0e0b491df37c4112b"
+          ],
+          "dispatch_at": "2026-12-10T16:18:34.177Z",
+          "exit_code": 0,
+          "id": "owner-fa8fc10b76e42d730035",
+          "returned_at": "2026-12-10T16:18:36.625Z",
+          "state": "returned",
+          "stdout_bytes": 1140100,
+          "stdout_sha256": "3ea6a991532d9911a09fe32c1dc0298034f441793bbfaabc6e23171b738966fd",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-fa8fc10b76e42d730035"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/neo4j-labs/agent-memory/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:14.593Z",
+          "exit_code": 0,
+          "id": "owner-fae0a99e0493ca0505f5",
+          "returned_at": "2026-12-10T16:07:15.491Z",
+          "state": "returned",
+          "stdout_bytes": 1820,
+          "stdout_sha256": "d7b111bca5977300c99feda48aa5c6d37e07c99cb4823dabdaa98eae1bf1d4c0",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-fae0a99e0493ca0505f5"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/tigerless-labs/agent-memory"
+          ],
+          "dispatch_at": "2026-12-10T16:07:34.502Z",
+          "exit_code": 0,
+          "id": "owner-fb8f91282d1d999cf97d",
+          "returned_at": "2026-12-10T16:07:35.459Z",
+          "state": "returned",
+          "stdout_bytes": 8537,
+          "stdout_sha256": "f36f04c7da14034ddd368b87cb1b885cbbe3c812e329194151d5dabd92a0cf27",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-fb8f91282d1d999cf97d"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/MemTensor/MemOS"
+          ],
+          "dispatch_at": "2026-12-10T16:06:43.707Z",
+          "exit_code": 0,
+          "id": "owner-fd9adae8f4961b7409ea",
+          "returned_at": "2026-12-10T16:06:44.683Z",
+          "state": "returned",
+          "stdout_bytes": 8007,
+          "stdout_sha256": "36290146491f446b8b524d0db744df91a8bcfdd5b699c391eb9594e1856711cf",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-fd9adae8f4961b7409ea"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/memorax-ai/memorax-code/git/ref/heads/main"
+          ],
+          "dispatch_at": "2026-12-10T16:07:38.256Z",
+          "exit_code": 0,
+          "id": "owner-fdfa8b7354a881f99331",
+          "returned_at": "2026-12-10T16:07:39.089Z",
+          "state": "returned",
+          "stdout_bytes": 1820,
+          "stdout_sha256": "b9f826cf38ca284b56f13bc2a86d117f095a9d3084e1c93171e20202690fa34d",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-fdfa8b7354a881f99331"
+    },
+    {
+      "calls": [
+        {
+          "args": [
+            "api",
+            "--method",
+            "GET",
+            "--include",
+            "repos/topoteretes/cognee"
+          ],
+          "dispatch_at": "2026-12-10T16:07:25.680Z",
+          "exit_code": 0,
+          "id": "owner-ff97ba68a88f9dcdc48a",
+          "returned_at": "2026-12-10T16:07:26.705Z",
+          "state": "returned",
+          "stdout_bytes": 8192,
+          "stdout_sha256": "052a11ffe067ca5087a2eaeedaec2cd7da900385c6b4c01f03632326481c767f",
+          "tool": "gh"
+        }
+      ],
+      "id": "owner-ff97ba68a88f9dcdc48a"
+    }
+  ]
+}
