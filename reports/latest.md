@@ -1,51 +1,51 @@
-# Agent Memory 简报｜2026-12-10
+# Agent Memory 简报｜2026-12-11
 
-Memorax Code v0.1.27 新增 Pi 适配。显式启用后，符合条件的已保存会话可以自动写回记忆。
-Hindsight 修正了事实提取提示中的文档分块序号。Letta Code 更新了 Dream 的轨迹读取提示，v0.34.98 尚未包含该变更。
-准备在 Pi 中启用写回的用户，先用一个保存到磁盘的测试会话核对写回和跳过条件。
+Memorax Code v0.1.28 在提醒中提供 Procedure Memory 主题目录，匹配任务时再读取对应文件。
+Letta Code 已合入 Dream 自定义提示文件。Neo4j Agent Memory 已合入针对 Windows 本地嵌入冷启动的修复。
+依赖 Dream 自定义提示的用户先核对安装版本，v0.34.98 尚未包含该选项。
 
 ## 已确认合并/发布的变更
 
 | 项目 | 变化 | 状态 | 影响与行动 |
 | --- | --- | --- | --- |
-| [Memorax Code](https://github.com/memorax-ai/memorax-code/releases/tag/v0.1.27) | Pi 适配接入会话记忆写回 | 已发布 v0.1.27 | 启用适配后，先检查一次保存会话的写回结果。 |
-| [Hindsight](https://github.com/hindsightai/hindsight/commit/cda8717eafedc6d15b21d83df00055515466399a) | 事实提取提示标注分块在原文档中的位置 | 已合并，发行待核实 | 检查长文档追加或分批处理时的抽取提示。 |
-| [Letta Code](https://github.com/letta-ai/letta-code/commit/9a60a23ff847e703650e3b2ac29f73e173200f88) | Dream 提示引导自动识别轨迹格式并紧凑读取 | 已合并，v0.34.98 未包含 | 依赖这一提示的用户可先核对所用版本和 Python 环境。 |
+| [Memorax Code](https://github.com/memorax-ai/memorax-code/releases/tag/v0.1.28) | Procedure Memory 提醒改为主题目录 | 已发布 v0.1.28 | 为常用主题文件补齐标题和适用场景，便于按需匹配。 |
+| [Letta Code](https://github.com/letta-ai/letta-code/commit/dd46a3c5e3e7b650e9063e66cca5675647fa4fb5) | Dream 接受自定义提示文件 | 已合并，v0.34.98 未包含 | 选择包含该提交的版本后，再使用新的提示入口。 |
+| [Neo4j Agent Memory](https://github.com/neo4j-labs/agent-memory/commit/ee64edf82050d41af41ee1c0e0b491df37c4112b) | MCP CLI 在事件循环前预载本地嵌入依赖 | 已合并，发行待核实 | 在 Windows 使用本地嵌入时，先核对 MCP 启动方式与包含修复的版本。 |
 
-Pi 扩展先核对本机已启用的适配状态与对应版本，npm 包要求 Node.js 20 或更新版本。自动写回要求已保存的会话、唯一匹配的交互或 RPC 输入以及完成的助手输出。临时会话、切换分支和中断的轮次会跳过或以中断状态结束。后端接受排队后，仍需检查最终写回结果。
+支持原生提醒的会话按配置间隔收到目录索引，默认从首轮起每 5 轮触发一次。主题行取文件名、标题和适用场景，缺少场景时可取正文首行。构建器扫描全局记忆目录下的直接 Markdown 文件，最多检查 100 个文件，索引限 6,000 字符。目录缺失时不生成索引，跳过无法读取、符号链接或超过 64 KiB 的主题。发行注释 tag 指向已检查的提交。
 
-Hindsight 的实时和批量 LLM 提取都在提示中使用分块位置。普通分块按各自文档标为 i/n，追加沿用文档中的既有位置。超大文档分片处理时继续编号，文档总块数未计算时只显示当前块位置。
+`--prompt-file` 从指定路径读取 UTF-8 文件。默认提示和含 corpus 占位符的自定义提示都需要轨迹目录。入口将提供的目录解析为绝对路径再展开占位符，文件不可读或为空时退出。已检查的 v0.34.98 入口仍要求轨迹目录并使用内置模板。
 
-Letta Code 的 dream 命令将传入目录解析为绝对路径，再把它带入新 Agent 的 headless 提示。trajectory Python 包可用时，模板引导 Agent 自动识别轨迹格式并使用紧凑渲染。包不可用时，模板仍要求先建立文件索引再检查内容。版本依据是 v0.34.98 的 tag 和提交父链。
+MCP CLI 将显式指定的嵌入配置解析为 SentenceTransformersProvider 时，在启动事件循环前预载原生依赖。未安装该可选依赖时，预载跳过。后续模型加载和编码仍由执行器完成。直接在自己的异步服务中使用嵌入器时，源码指引在同步启动阶段调用预载函数。Windows 冷启动行为尚无本仓库独立复现。
 
 ## Star 变化
 
-以下时刻均为 UTC。相邻净变化按实际观测区间计算。7 日与 30 日取目标时刻前后 6 小时内最近的真实观测。
+时刻使用 UTC。相邻净变化使用实际观测间隔。7 日和 30 日都选择目标时刻前后 6 小时内最近的一次观测。
 
 | 项目 | 前次观测 | 本次观测 | 本次 Stars | 实际相邻区间及净变化 | 7 日基线及净变化 | 30 日基线及净变化 |
 | --- | --- | --- | ---: | --- | --- | --- |
-| Memorax Code | 12-08 16:05:43 | 12-09 16:00:30 | 2,298 | 23.91 小时，+4 | 12-02 15:59:32，168.02 小时，-6 | —（缺合格基线） |
-| Hindsight | 12-08 16:05:02 | 12-09 15:59:49 | 67,729 | 23.91 小时，+962 | 12-02 15:58:51，168.02 小时，+3,200 | 11-09 16:01:55，719.96 小时，+7,670 |
-| Letta Code | 12-08 16:04:59 | 12-09 15:59:46 | 3,992 | 23.91 小时，+13 | 12-02 15:58:47，168.02 小时，+40 | 11-09 16:01:51，719.97 小时，+186 |
+| Memorax Code | 12-09 16:00:30 | 12-10 16:07:38 | 2,306 | 24.12 小时，+8 | 12-03 16:00:44，168.12 小时，+4 | 缺合格基线 |
+| Letta Code | 12-09 15:59:46 | 12-10 16:06:56 | 3,996 | 24.12 小时，+4 | 12-03 15:59:57，168.12 小时，+36 | 11-10 16:08:03，719.98 小时，+183 |
+| Neo4j Agent Memory | 12-09 16:00:05 | 12-10 16:07:14 | 624 | 24.12 小时，+0 | 12-03 16:00:17，168.12 小时，+6 | 11-10 16:08:41，719.98 小时，+19 |
 
 ## 新候选线索对比
 
 | 线索 | 搜索描述所列方向 | 许可证（搜索元数据） | 待核实 |
 | --- | --- | --- | --- |
-| [yb-zhai/agent-memory](https://github.com/yb-zhai/agent-memory) | 本地记忆，描述列四路召回和 MCP | MIT | 召回实现及四路合并规则 |
-| [Aeron/memlite-mcp](https://github.com/Aeron/memlite-mcp) | 本地 MCP 与 CLI，描述列持久化和搜索 | Zlib | 存储载体、索引策略和并发写入 |
-| [pmok29/agent-memory](https://github.com/pmok29/agent-memory) | 带主张级引文的持久记忆，描述称使用 LongMemEval-S | MIT | 数据版本、引文对应关系和对照条件 |
-| [Unbo2nded/harness-kit](https://github.com/Unbo2nded/harness-kit) | 面向压缩后恢复的持久记忆，含 kit 格式与宿主适配 | MIT | 各宿主压缩后如何发现并加载前序记录 |
-| [himanshu748/memory-pr](https://github.com/himanshu748/memory-pr) | 通过 Git PR 维护 Markdown 记忆图，描述列合入前检查 | MIT | 图事实检查和冲突处理 |
-| [incordai/Inmem](https://github.com/incordai/Inmem) | 本地记忆与渐进召回，描述列守卫和审计 | 未核实 | 公开实现、许可证和审计事件范围 |
+| [GreenTeodoro839/TypechoMem](https://github.com/GreenTeodoro839/TypechoMem) | Typecho 上的记忆服务，描述列 MCP 和 REST | 未核实 | 修订存储、重复处理和并发写入 |
+| [raitoxlol/teresis](https://github.com/raitoxlol/teresis) | 多个 Agent 宿主共用本地 SQLite | Apache-2.0 | 各宿主接入方式与写入路径 |
+| [taberfin/memoryvault-lite](https://github.com/taberfin/memoryvault-lite) | Claude Code 的 Obsidian Markdown 记忆 | MIT | SessionStart 钩子的检索和加载规则 |
+| [JinShuXuan/dsh-memory](https://github.com/JinShuXuan/dsh-memory) | DeepSeek Harness 本地记忆，描述列 FTS5 与嵌入 | MIT | 索引模型与全文检索回退条件 |
+| [withabdul/eling](https://github.com/withabdul/eling) | Rust 本地记忆引擎，描述列多种编辑器与 MCP | Apache-2.0 | 存储格式、召回实现与宿主兼容范围 |
+| [faisalakbawi/agent-memory](https://github.com/faisalakbawi/agent-memory) | 带混合检索、维护及情景评测的长期记忆 | MIT | 可执行的评测材料、方案与对照条件 |
 
-元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询分别返回 19 条和 20 条，新项目查询只读取第一页。六条线索按搜索元数据初筛，登记池保持 50 项。技术结论来自三项固定源码审读，运行效果尚未独立复现。
+元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询各读取第一页、各返回 20 条。六条线索经过搜索元数据初筛，登记池为 50 项。三项技术结论来自固定源码审读，运行效果尚未独立复现。
 
 <details markdown="1"><summary>证据与时间</summary>
 
-- 批次 `20261209T155846Z-local`，快照观测截止 2026-12-09T16:00:41.832Z。 [本轮快照](../data/snapshots/2026/12/20261209T155846Z-local.json)
-- Memorax Code · code_inspected · 发布 2026-12-09T06:42:46Z，补充证据观测 2026-12-09T16:01:46.553Z 至 2026-12-09T16:03:37.872Z。 [发行](https://github.com/memorax-ai/memorax-code/releases/tag/v0.1.27) · [npm 入口与 Node 要求](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/npm/memorax-code/package.json#L41) · [启停判定](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-pi-adapter/src/runtime-observation.mjs#L7) · [会话入口](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-pi-adapter/src/extension.mjs#L96) · [写回判定](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-pi-adapter/src/extension.mjs#L167) · [后端](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-backend/src/clients/pi/memory-hook-runtime.ts#L128)
-- Hindsight · code_inspected · 合入 2026-12-09T11:13:37Z，补充证据观测 2026-12-09T16:01:42.018Z 至 2026-12-09T16:01:45.733Z。 [合入提交](https://github.com/hindsightai/hindsight/commit/cda8717eafedc6d15b21d83df00055515466399a) · [流式编号](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/hindsight_api/engine/retain/orchestrator.py#L3046) · [追加编号](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/hindsight_api/engine/retain/orchestrator.py#L5206) · [提示格式](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/hindsight_api/engine/retain/fact_extraction.py#L2061) · [批量请求](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/hindsight_api/engine/retain/fact_extraction.py#L3317) · [回归用例](https://github.com/hindsightai/hindsight/blob/cda8717eafedc6d15b21d83df00055515466399a/hindsight-api-slim/tests/test_chunk_position_label.py)
-- Letta Code · code_inspected · 合入 2026-12-08T19:21:01Z，补充证据观测 2026-12-09T16:01:40.245Z 至 2026-12-09T16:03:37.077Z。 [合入提交](https://github.com/letta-ai/letta-code/commit/9a60a23ff847e703650e3b2ac29f73e173200f88) · [命令入口](https://github.com/letta-ai/letta-code/blob/9a60a23ff847e703650e3b2ac29f73e173200f88/src/cli/subcommands/dream.ts#L29) · [提示模板](https://github.com/letta-ai/letta-code/blob/9a60a23ff847e703650e3b2ac29f73e173200f88/src/cli/subcommands/dream/dream-prompt.md) · [v0.34.98 的实际提交](https://github.com/letta-ai/letta-code/commit/17026e2fb2f4b04127477230577a0d5ad11e155d) · [版本对比](https://github.com/letta-ai/letta-code/compare/17026e2fb2f4b04127477230577a0d5ad11e155d...9a60a23ff847e703650e3b2ac29f73e173200f88)
+- 批次 `20261210T160600Z-local`，快照观测截至 2026-12-10T16:07:49.098Z。[本轮快照](../data/snapshots/2026/12/20261210T160600Z-local.json)
+- Memorax Code · code_inspected · 发布 2026-12-10T02:45:00Z，补充证据观测 2026-12-10T16:19:39.070Z 至 2026-12-10T16:20:48.477Z。 [主要来源](https://github.com/memorax-ai/memorax-code/releases/tag/v0.1.28) · [目录构建](https://github.com/memorax-ai/memorax-code/blob/24fd5769a2cbb8602d82b07bfadfdc3ecfd8addc/packages/ts/memorax-code-adapter-common/src/personal-memory/procedure-memory-context.mjs#L13) · [提醒配置](https://github.com/memorax-ai/memorax-code/blob/24fd5769a2cbb8602d82b07bfadfdc3ecfd8addc/docs/configuration.md#L1359) · [v0.1.28 注释 tag](https://api.github.com/repos/memorax-ai/memorax-code/git/tags/d092bd768338f758e96ddb61ccea54c8c0fa906a)
+- Letta Code · code_inspected · 合入 2026-12-09T22:30:17Z，补充证据观测 2026-12-10T16:19:36.537Z 至 2026-12-10T16:20:46.772Z。 [主要来源](https://github.com/letta-ai/letta-code/commit/dd46a3c5e3e7b650e9063e66cca5675647fa4fb5) · [参数解析](https://github.com/letta-ai/letta-code/blob/dd46a3c5e3e7b650e9063e66cca5675647fa4fb5/src/cli/subcommands/dream-args.ts#L35) · [Dream 入口](https://github.com/letta-ai/letta-code/blob/dd46a3c5e3e7b650e9063e66cca5675647fa4fb5/src/cli/subcommands/dream.ts#L37) · [v0.34.98 入口](https://github.com/letta-ai/letta-code/blob/17026e2fb2f4b04127477230577a0d5ad11e155d/src/cli/subcommands/dream.ts#L33)
+- Neo4j Agent Memory · code_inspected · 合入 2026-12-10T00:11:11Z，补充证据观测 2026-12-10T16:19:34.608Z 至 2026-12-10T16:20:45.975Z。 [主要来源](https://github.com/neo4j-labs/agent-memory/commit/ee64edf82050d41af41ee1c0e0b491df37c4112b) · [MCP CLI 启动与分支](https://github.com/neo4j-labs/agent-memory/blob/ee64edf82050d41af41ee1c0e0b491df37c4112b/src/neo4j_agent_memory/cli/main.py#L1029) · [预载与依赖探测](https://github.com/neo4j-labs/agent-memory/blob/ee64edf82050d41af41ee1c0e0b491df37c4112b/src/neo4j_agent_memory/embeddings/sentence_transformers.py#L24) · [异步嵌入入口](https://github.com/neo4j-labs/agent-memory/blob/ee64edf82050d41af41ee1c0e0b491df37c4112b/src/neo4j_agent_memory/embeddings/sentence_transformers.py#L121)
 
 </details>

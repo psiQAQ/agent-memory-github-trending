@@ -35,3 +35,10 @@ Release 记录用于建立跟踪基线。每日采集将分别记录元数据、
 Pi 扩展先核对本机已启用的适配状态与对应版本，npm 包要求 Node.js 20 或更新版本。自动写回要求已保存的会话、唯一匹配的交互或 RPC 输入以及完成的助手输出。临时会话、切换分支和中断的轮次会跳过或以中断状态结束。后端接受排队后，仍需检查最终写回结果。
 
 Memorax Code · code_inspected · 发布 2026-12-09T06:42:46Z，补充证据观测 2026-12-09T16:01:46.553Z 至 2026-12-09T16:03:37.872Z。 [发行](https://github.com/memorax-ai/memorax-code/releases/tag/v0.1.27) · [npm 入口与 Node 要求](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/npm/memorax-code/package.json#L41) · [启停判定](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-pi-adapter/src/runtime-observation.mjs#L7) · [会话入口](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-pi-adapter/src/extension.mjs#L96) · [写回判定](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-pi-adapter/src/extension.mjs#L167) · [后端](https://github.com/memorax-ai/memorax-code/blob/f706b56b7c762152c70da22286d7be25d0adca72/packages/ts/memorax-code-backend/src/clients/pi/memory-hook-runtime.ts#L128)
+
+
+## 2026-12-11 补充核对
+
+Procedure Memory 提醒改为主题目录。已发布 v0.1.28。支持原生提醒的会话按配置间隔收到目录索引，默认从首轮起每 5 轮触发一次。主题行取文件名、标题和适用场景，缺少场景时可取正文首行。构建器扫描全局记忆目录下的直接 Markdown 文件，最多检查 100 个文件，索引限 6,000 字符。目录缺失时不生成索引，跳过无法读取、符号链接或超过 64 KiB 的主题。发行注释 tag 指向已检查的提交。
+
+- 证据等级 `code_inspected`。发布 2026-12-10T02:45:00Z，来源观测 2026-12-10T16:19:39.070Z 至 2026-12-10T16:20:48.477Z。 [主要来源](https://github.com/memorax-ai/memorax-code/releases/tag/v0.1.28) · [目录构建](https://github.com/memorax-ai/memorax-code/blob/24fd5769a2cbb8602d82b07bfadfdc3ecfd8addc/packages/ts/memorax-code-adapter-common/src/personal-memory/procedure-memory-context.mjs#L13) · [提醒配置](https://github.com/memorax-ai/memorax-code/blob/24fd5769a2cbb8602d82b07bfadfdc3ecfd8addc/docs/configuration.md#L1359) · [v0.1.28 注释 tag](https://api.github.com/repos/memorax-ai/memorax-code/git/tags/d092bd768338f758e96ddb61ccea54c8c0fa906a)
