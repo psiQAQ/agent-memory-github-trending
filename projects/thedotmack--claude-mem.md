@@ -372,3 +372,10 @@ PR #6869 于 2026-12-07T14:06:40Z 合入。v17.2.5 于 2026-12-07T15:06:10Z 发�
 OpenCode V2 插件收到成功压缩事件后，在后续请求的上下文中提醒调用 `work_state_write`。`CLAUDE_MEM_WORK_STATE_ENABLED` 默认开启。一次压缩最多给两次提醒，观察到写工具返回非错误时清除待提醒状态。工作状态仍取决于后续工具执行；压缩期间只生成摘要。
 
 - Claude-Mem · `code_inspected` · 发布 2026-12-07 19:10:42 UTC，剥离发行 tag 并读取固定源码于 2026-12-08 16:09:07 至 16:10:01 UTC。 [事件与提醒入口](https://github.com/thedotmack/claude-mem/blob/e84edc8b6a02eefe1faf6d7323d117b4bea5b62a/src/integrations/opencode-plugin/v2.ts) · [提醒次数](https://github.com/thedotmack/claude-mem/blob/e84edc8b6a02eefe1faf6d7323d117b4bea5b62a/src/integrations/opencode-plugin/compaction-save.ts) · [开关](https://github.com/thedotmack/claude-mem/blob/e84edc8b6a02eefe1faf6d7323d117b4bea5b62a/src/shared/work-state-setting.ts)
+
+## 2026-12-12 · Claude-Mem v17.3.5 手动记忆脱敏
+
+`save_memory` 使用 `CLAUDE_MEM_REDACT_ENABLED`，默认关闭。开启时，在本地写入和同步通知之前按规则清理正文、标题及内容型元数据。项目名与用于路由或去重的字符串标识原样传递。新笔记的正文超过 1,048,576 字符时拒绝保存，已存在的重放记录仍可返回原 ID。设置文件损坏但此前已开启时，配置读取沿用上次有效设置或内置规则，显式环境变量关闭仍优先。
+
+- 证据等级为 code_inspected。事件时间 2026-12-11T00:43:21Z，证据观测截至 2026-12-11T16:09:09.935Z。[发行记录](https://github.com/thedotmack/claude-mem/releases/tag/v17.3.5) · [保存与同步](https://github.com/thedotmack/claude-mem/blob/aaf94e1535175a74003f723f398a9cfa79d868dc/src/services/memory/save-memory.ts#L28) · [配置回退](https://github.com/thedotmack/claude-mem/blob/aaf94e1535175a74003f723f398a9cfa79d868dc/src/utils/redaction.ts#L489) · [tag 指向](https://api.github.com/repos/thedotmack/claude-mem/git/tags/8e2f992ac7f8c60cbc56460b2ddcb89dda39de0b)
+- [当轮简报](../reports/briefs/20261211T160331Z-local.md)

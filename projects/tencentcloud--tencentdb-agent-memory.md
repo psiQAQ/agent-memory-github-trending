@@ -49,3 +49,10 @@ v2.0.3-beta.1 新增可替换的决策服务，集中处理 Skill 选择与 Memo
 - 记录的默认分支 HEAD：`084bed45cad6bb7f877455082cee82835d65671a`，采样 UTC 2026-10-26T16:12:34.326Z；不是实时最新版本，也不表示其他提交已经逐项审查。
 
 </details>
+
+## 2026-12-12 · 腾讯团队 Wiki 外部页面导入
+
+外部来源导入先读取当前目录，再按所选页面 ID 筛选，对不存在的 ID 和目录分别返回失败项。省略页面列表时仍导入所有非目录页面，空列表导入零页。批量拉取失败后可逐页尝试，目标 Wiki 正在处理时跳过相应写入批次并给出警告。面板接收导入条数、失败项与警告。 变更已合并，本轮未观察到对应 Release。
+
+- 证据等级为 code_inspected。事件时间 2026-12-11T09:18:31Z，证据观测截至 2026-12-11T16:08:13.058Z。[合并提交](https://github.com/TencentCloud/TencentDB-Agent-Memory/commit/8dd01fedd2741b75503a1c0b8acd3beb69e97a50) · [导入路由](https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/8dd01fedd2741b75503a1c0b8acd3beb69e97a50/MemoryKnowledge/src/wiki-source/routes.ts#L135) · [筛选与写入](https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/8dd01fedd2741b75503a1c0b8acd3beb69e97a50/MemoryKnowledge/src/wiki-source/import-runner.ts#L97) · [面板结果](https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/8dd01fedd2741b75503a1c0b8acd3beb69e97a50/MemoryPanel/web/src/pages/WikiPage/hooks/useWikiSources.ts#L155)
+- [当轮简报](../reports/briefs/20261211T160331Z-local.md)
