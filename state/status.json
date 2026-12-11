@@ -780,7 +780,7 @@
       "completed": 3,
       "due": 3,
       "full_change_ranges_reviewed": false,
-      "note": "元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询各读取第一页、各返回 20 条。六条线索经过搜索元数据初筛，登记池为 50 项。三项技术结论来自固定源码审读，运行效果尚未独立复现。"
+      "note": "元数据、HEAD 和完整增量 Release 均覆盖 24 个仓库。两条无 Star 门槛的查询各取一页，各返回 20 条。五条候选只核对仓库元数据，登记池维持 50 项。三项技术变更来自固定版本的源码审读，运行效果仍待实测。"
     },
     "releases": {
       "expected": 24,
@@ -791,8 +791,8 @@
       "partial": 0,
       "scope": "incremental_from_previous_success_release_id_or_collection_exhaustion"
     },
-    "semantic_review": "元数据、HEAD 和完整增量 Release 各覆盖 24 个仓库。两条无 Star 门槛的查询各读取第一页、各返回 20 条。六条线索经过搜索元数据初筛，登记池为 50 项。三项技术结论来自固定源码审读，运行效果尚未独立复现。",
-    "source_run_id": "20261210T160600Z-local",
+    "semantic_review": "元数据、HEAD 和完整增量 Release 均覆盖 24 个仓库。两条无 Star 门槛的查询各取一页，各返回 20 条。五条候选只核对仓库元数据，登记池维持 50 项。三项技术变更来自固定版本的源码审读，运行效果仍待实测。",
+    "source_run_id": "20261211T160331Z-local",
     "total_observation_pool": 50,
     "tracked": 23,
     "unreviewed_candidates": 26
@@ -1468,10 +1468,10 @@
     "technical_events": 0,
     "unit_tests": 25
   },
-  "last_completed_run_id": "20261210T160600Z-local",
-  "last_successful_collection_at": "2026-12-10T16:07:49.098Z",
-  "last_verified_collection_at": "2026-12-10T16:07:49.098Z",
-  "last_verified_data_commit_sha": "d09e05a62eaf59ec70d9887497b5e865e354b31f",
+  "last_completed_run_id": "20261211T160331Z-local",
+  "last_successful_collection_at": "2026-12-11T16:05:44.026Z",
+  "last_verified_collection_at": "2026-12-11T16:05:44.026Z",
+  "last_verified_data_commit_sha": "3d2a1056e813d46e9e54c194f00d0f0f2992182b",
   "latest_interactive_run": {
     "data_commit_sha": "4b8c330688dd7815eb945e10710749bba7d5b080",
     "data_readback": "passed",
@@ -1551,8 +1551,8 @@
     }
   },
   "latest_local_run": {
-    "observed_at": "2026-12-10T16:07:49.098Z",
-    "run_id": "20261210T160600Z-local",
+    "observed_at": "2026-12-11T16:05:44.026Z",
+    "run_id": "20261211T160331Z-local",
     "runtime_mode": "local_git",
     "scope": "owner_collection_agent_review",
     "trigger_verification": "unverified"
@@ -1679,7 +1679,7 @@
       "instrumentation_complete": false,
       "unit": "observable_github_connector_invocations"
     },
-    "data_commit_sha": "d09e05a62eaf59ec70d9887497b5e865e354b31f",
+    "data_commit_sha": "3d2a1056e813d46e9e54c194f00d0f0f2992182b",
     "data_readback": {
       "expected_paths": 8,
       "status": "passed",
@@ -1697,10 +1697,10 @@
       "instrumentation_complete": false,
       "unit": "observable_gh_and_git_network_invocations"
     },
-    "measured_at": "2026-12-10T16:24:51.952Z",
+    "measured_at": "2026-12-11T16:13:43.668Z",
     "measurement_scope": "bootstrap_through_data_readback",
-    "path": "state/run-metrics/2026/12/20261210T160600Z-local.json",
-    "run_id": "20261210T160600Z-local",
+    "path": "state/run-metrics/2026/12/20261211T160331Z-local.json",
+    "run_id": "20261211T160331Z-local",
     "run_type": "interactive",
     "schema_version": "1.0",
     "source_coverage": {
@@ -1721,8 +1721,8 @@
       }
     },
     "trigger_evidence": {
-      "capture_id": "20261210T160600Z-local-owner-handoff",
-      "captured_at": "2026-12-10T16:06:00.646Z",
+      "capture_id": "20261211T160331Z-local-owner-handoff",
+      "captured_at": "2026-12-11T16:03:32.005Z",
       "conflicts": [],
       "identity_presence": {
         "automation_id": false,
@@ -1771,7 +1771,7 @@
     "structured_events_queued": 3,
     "technical_events": 0
   },
-  "latest_snapshot_path": "data/snapshots/2026/12/20261210T160600Z-local.json",
+  "latest_snapshot_path": "data/snapshots/2026/12/20261211T160331Z-local.json",
   "manual_end_to_end_verification": {
     "changed_data_blobs_verified": 3,
     "data_commit_sha": "e356a9c8225e293a411674bd071e9390bdbc1763",
@@ -6773,6 +6773,71 @@
       "reason": "新项目查询只读第一页。六条线索仍须核实公开实现、评测或依赖后再决定是否收录。",
       "returned": 20,
       "run_id": "20261210T160600Z-local",
+      "type": "bounded_discovery_followup"
+    },
+    {
+      "full_name": "getzep/graphiti",
+      "reason": "依赖替换的运行时覆盖与 Release 待核。",
+      "repository_id": 840056306,
+      "run_id": "20261211T160331Z-local",
+      "source_url": "https://github.com/getzep/graphiti/commit/d34b01a4c3931ee320ced9ac72756075f970d3d1",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "letta-ai/letta-code",
+      "reason": "Dream worker 预算与默认工具集等待入口和发行包含关系核对。",
+      "repository_id": 1082960574,
+      "run_id": "20261211T160331Z-local",
+      "source_url": "https://github.com/letta-ai/letta-code/commit/5b775ffa489a038b3e5b40e123a44f3f808760fc",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "neo4j-labs/agent-memory",
+      "reason": "会话蒸馏与混合检索的调用条件和存储依赖待核。",
+      "repository_id": 1129311820,
+      "run_id": "20261211T160331Z-local",
+      "source_url": "https://github.com/neo4j-labs/agent-memory/commit/12631f86621187241b626f9add156ce953302807",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "volcengine/OpenViking",
+      "reason": "OVPack 账户备份与还原的 CLI、SDK、权限及发行状态待核。",
+      "repository_id": 1128123594,
+      "run_id": "20261211T160331Z-local",
+      "source_url": "https://github.com/volcengine/OpenViking/commit/92241fbee9db247ce3ae7032c84b7d4749bda136",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "thedotmack/claude-mem",
+      "reason": "OpenCode MCP 注册及重复项提示另待审读。",
+      "repository_id": 1048065319,
+      "run_id": "20261211T160331Z-local",
+      "source_url": "https://github.com/thedotmack/claude-mem/commit/91828f4bdf58908c64ad0700a9e39147b381664f",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "hindsightai/hindsight",
+      "reason": "OpenMausBot 集成文档与示例的实际覆盖待审读。",
+      "repository_id": 1086419061,
+      "run_id": "20261211T160331Z-local",
+      "source_url": "https://github.com/hindsightai/hindsight/commit/39f2204fab1b1d5801ac631f084a55012e022cd5",
+      "type": "head_change_followup"
+    },
+    {
+      "full_name": "TencentCloud/TencentDB-Agent-Memory",
+      "reason": "团队资产列表分页范围待审读。",
+      "repository_id": 1203558071,
+      "run_id": "20261211T160331Z-local",
+      "source_url": "https://github.com/TencentCloud/TencentDB-Agent-Memory/commit/c2f9968ef3b7bbf210a5b441015f00835e347eb4",
+      "type": "head_change_followup"
+    },
+    {
+      "observed_at": "2026-12-11T16:05:44.026Z",
+      "page": 1,
+      "query": "\"episodic memory\" in:name,description created:>=2026-11-11 archived:false fork:false",
+      "reason": "发现页外与候选的具体公开实现尚未审读。",
+      "returned": 20,
+      "run_id": "20261211T160331Z-local",
       "type": "bounded_discovery_followup"
     }
   ],
